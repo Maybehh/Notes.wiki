@@ -15,7 +15,7 @@ Function.prototype.apply = function (ctx, arr) {
 }
          
 Function.prototype.call = function() {
-     var ctx = arguments[0] || window;
+     var ctx = arguments[0] || window;    //null的话指向的是window
      ctx.fn = this;
      var args = [];
      for(var i = 1; i < arguments.length; i++) {
