@@ -11,7 +11,7 @@ Function.prototype.apply = function (ctx, arr) {
          var result = eval('ctx.fn(' + args.join(',') + ')');
      }
      delete ctx.fn;
-     return result;
+     return result;    //函数执行没有需要返回内容的话会返回undefined
 }
          
 Function.prototype.call = function() {
