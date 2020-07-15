@@ -50,4 +50,9 @@ for(var i = 0; i < 10000; i++) {
 }
 oUl.innerHTML = str;
 
-六、cdn
+六、cdn缓存服务器
+七、断点调试
+在代码处打debugger或者在控制台点击行数位置，就打了断点了
+执行的时候会停在debugger位置，这个时候可以按Paused in debugger下一步执行，一步一步执行，看运行情况
+
+八、typeof (new Array)._proto_.constructor(); 结果是"object"，即先执行new Array，然后new Array._proto_.constructor()，最后才是typeof
