@@ -5,4 +5,4 @@
 document.compatMode可以查看是怪异模式还是标准模式（CSS1Compat是标准，BackCompat是怪异等）
 除了这三条都会被当成怪异模式解析（根据具体浏览器解析，也可能不会怪异）
 
-怪异模式下：盒模型的width判定不同、span可以设置宽高等
+怪异模式下：盒模型的width判定不同、span可以设置宽高、margin居中可能无效等
