@@ -56,3 +56,41 @@ oUl.innerHTML = str;
 执行的时候会停在debugger位置，这个时候可以按Paused in debugger下一步执行，一步一步执行，看运行情况
 
 八、typeof (new Array)._proto_.constructor(); 结果是"object"，即先执行new Array，然后new Array._proto_.constructor()，最后才是typeof
+new Array创建了一个数组对象， new Array._proto_是Array.prototype对象，new Array._proto_.constructor是Array函数，new Array._proto_.constructor()执行Array函数，最后return一个数组对象，因此typeof的值是"object"
+
+九、封装ByClassName方法
+ByID和ByTagName兼容性好，而ByClassName不好，因此自己封装一个以兼容
+Array.prototype.slice = function (a, b) {    //数组方法
+    var newArr = [];
+    if(arguments.length > 1) {
+      for(var i = a; i < b; i++) {
+         newArr.push(this[i]);
+      } 
+    } else {
+      for(var i = a; i < this.length; i++) {
+         newArr.push(this[i]);
+      }
+    }
+    return newArr;
+}
+
+Document.prototype.getByClassName = function (className) {
+    var allDomArr = Array.prototype.slice.call(document.getElementsByTagName("*"), 0);    //因为document.getElementsByTagName("*")得到的是类数组，想用slice 
+                                                                                            数组方法得先转换成数组
+    var filterArr = [];
+    function dealClass(dom) {
+        var reg = /\s+/g;    //  \s是空白字符
+        var arrClassName = dom.className.replace(reg, " ").trim();
+        return arrClassName;
+    }
+    allDomArr.forEach(function (ele, index) {
+        var itemClassArr = dealClass(ele).split(" ");  //用数组不用indexOf是因为有可能demo itemdemo这种情况，itemdemo也会找到，但itemdemo不是所要的，还得去处理
+        for(var i = 0; i < itemClassArr.length; i++) {
+             if(itemClassArr[i] == className) {
+                  filterArr.push(ele);
+                  break;    //找到类名后就不再查找同一个元素的其他后续类名了
+             }
+        }
+    });
+    return filterArr;
+}
