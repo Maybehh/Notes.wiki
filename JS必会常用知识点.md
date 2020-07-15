@@ -1,4 +1,4 @@
-三种标准模式的写法：
+一、三种标准模式的写法：
 1、<!DOCTYPE html>
 2、<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
 3、<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml-strict.dtd">
@@ -6,3 +6,48 @@ document.compatMode可以查看是怪异模式还是标准模式（CSS1Compat是
 除了这三条都会被当成怪异模式解析（根据具体浏览器解析，也可能不会怪异）
 
 怪异模式下：盒模型的width判定不同、span可以设置宽高、margin居中可能无效等
+
+二、js操控的是dom元素，页面里的是html元素
+更改dom元素可以映射到html元素（dom中更改的属性是html原有的属性就可以直接加在html元素上，但如果dom加的属性是自行定义的，如ds等，是不能加在html元素上的，只能通过setAttribute，同样，dom想获取html的属性，不能通过.，得用getAttribute），这类不是原本定义好的属性叫作特性
+
+三、淘宝图片不是一点一点显示图片的，而是会显示整张，是因为图片资源加载完成才显示
+img.src是不会一直等加载完再执行后续代码的，而是异步的
+
+图片预加载：（等图片加载完再显示，而不是一边加载一边显示）
+var oImg = new Image();
+oImg.src = "...";
+oImg.onload = function () {
+    document.body.appendChild(oImg);
+}
+
+图片懒加载：（等滑到了需要才去请求才会加载图片）
+淘宝是图片预加载和图片懒加载：等滑到了再预加载
+
+四、Math.random()([0, 1))
+生成0-4：Math.random() * 5;  [0, 5)
+再根据生成的数字作为数组索引，然后拼接，可以做到随机数组元素拼接
+生成2-4：Math.random() * 3 + 2; [2, 5)  * 差值加1 + 最小值
+
+根据生成值的大小判断得奖，如num < 0.0001 是一等奖
+
+五、文档碎片
+生成一个li插入页面一次，页面就需要渲染一次，可以用一个div在dom中接收，然后只插入div在页面中，这样就一次，就不会耗性能。但在页面中多加了一层，破坏了结构，因此改用文档碎片
+var oUI = document.getElementByTagName("ul")[0];
+var ofrag = document.createDocumentFragment();
+for(var i = 0; i < 10000; i++) {
+    var oLi = document.createElement("li");
+    oLi.innerHTML = i;
+    ofrag.appendChild(oLi);
+}
+oUl.appendChild(ofrag);
+文档碎片的作用和div差不多，都用来接收li，但是不会添加一层div
+
+也可以使用拼接字符串的方式：
+var oUI = document.getElementByTagName("ul")[0];
+var str = "";
+for(var i = 0; i < 10000; i++) {
+    str += "<li>" + i + "</li>";
+}
+oUl.innerHTML = str;
+
+六、cdn
