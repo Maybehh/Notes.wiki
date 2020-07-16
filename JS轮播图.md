@@ -71,20 +71,20 @@ position: absolute会把提到一个更高的层次，所以绝对定位后的�
                          index = 0;
                          sliderPage.style.left = "0px";
                      }
+                     changeIndex(index);
                      lock = true;
                      timer = setTimeout(autoMove, 1500);       //第一张显示的1.5s后再调用
-                     changeIndex(index);
                 });
            } else if(direction == "right->left") {
                 if(sliderPage.offsetLeft == 0) {
                      sliderPage.style.left = - num * moveWidth + "px";
-                     index = num + 1;
+                     index = num;
                 }
                 index--;
+                changeIndex(index);
                 startMove(sliderPage, {left: sliderPage.offsetLeft + moveWidth}, function () {
                      lock = true;
                      timer = setTimeout(autoMove, 1500);
-                     changeIndex(index);
                 }
            }
       }
