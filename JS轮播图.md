@@ -51,8 +51,7 @@ position: absolute会把提到一个更高的层次，所以绝对定位后的�
            oSpanArray[i].onclick = function () {
                 lock = false;
                 clearTimeout(timer);
-                index = myIndex;
-                startMove(sliderPage, {left: - index * moveWidth}, function () {
+                startMove(sliderPage, {left: - myIndex * moveWidth}, function () {
                     lock = true;
                     timer = setTimeout(autoMove, 1500);
                 });
