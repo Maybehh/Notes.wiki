@@ -125,7 +125,7 @@ function startMove(obj, iSpeedX, iSpeedY) {
    clearInterval(obj.timer);   //避免在运动过程中又点击导致定时器出错
    var g = 6;   //加速度
    obj.timer = setInterval(function () {
-      iSpeedY += g;
+      iSpeedY += g;      //其中会经过一次从负到正，这个时候的位置不一定在边界，就可以实现从上升变成下降，再加上后续的磨损速度(*0.8)，所以可以模拟出重力场
       var newLeft = obj.offsetLeft + iSpeedX;
       var newTop = obj.offsetTop + iSpeedY;
       if(newTop >= document.documentElement.clientHeight - obj.offsetHeight) {
