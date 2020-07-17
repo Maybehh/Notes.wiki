@@ -28,7 +28,7 @@ forEach的function(ele,index){}中写break、return都对源码中的for循环�
          return arr;
      }
 
-三、map 筛选
+三、map 筛选(默认下是浅拷贝的)
 返回的是return的内容组成的新数组
 用法：var newArr = personArr.map(function(ele, index) {
            if(ele.sex == "f") {
@@ -87,11 +87,40 @@ function deepClone(target, option) {
               return arr;
            }
 
-四、reduce 
+四、reduce 返回最后一次的结果
 var arr = [1, 2, 3, 4, 5];
 arr.reduce(function (preValue, ele, index, array) { //preValue是上一次返回的值，一开始可传参确定，如果一开始没有就会是数组第一个值，相应地会return 2, 即从第2开 
                                                       始执行，会少执行一次
      console.log(preValue);
      return ele;
-}(10));   //传参会打印 10 1 2 3 4    没有传参会打印1 2 3 4
+}, 10);   //传参会打印 10 1 2 3 4    没有传参会打印1 2 3 4
 
+可做累加器，计算和, 效率极高，因此不用for循环
+var value = arr.reduce(function (preValue, ele, index, array) {
+     return preValue + ele;
+});
+
+源码：Array.prototype.myReduce = function(func, init) {
+          var previous = init, k = 0;
+          if(init === undefined) {
+              previous = this[0];
+              k = 1;
+          }
+          for(k; k < this.length; k++) {
+             previous = func(previous, this[k], k);
+          }
+          return previous;
+     }
+
+五、reduceRight 从右向左的reduce
+源码：Array.prototype.myReduceRight = function(func, init) {
+          var previous = init, k = this.length - 1;
+          if(init === undefined) {
+              previous = this[k];
+              k = this.length - 2;
+          }
+          for(k; k >= 0; k--) {
+             previous = func(previous, this[k], k);
+          }
+          return previous;
+     }
