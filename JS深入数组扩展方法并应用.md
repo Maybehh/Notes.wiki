@@ -124,3 +124,4 @@ var value = arr.reduce(function (preValue, ele, index, array) {
           }
           return previous;
      }
+
