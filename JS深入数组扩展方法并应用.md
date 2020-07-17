@@ -87,7 +87,7 @@ function deepClone(target, option) {
               return arr;
            }
 
-四、reduce 返回最后一次的结果
+四、reduce 返回循环的最后一次return的结果
 var arr = [1, 2, 3, 4, 5];
 arr.reduce(function (preValue, ele, index, array) { //preValue是上一次返回的值，一开始可传参确定，如果一开始没有就会是数组第一个值，相应地会return 2, 即从第2开 
                                                       始执行，会少执行一次
