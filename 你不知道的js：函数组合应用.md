@@ -37,7 +37,8 @@ function compose() {
              }, x);
    }
 }
-参数自左向右执行（通道）
+
+使用reduce，参数自左向右执行（通道）
 function compose() {
    var args = Array.prototype.slice.call(arguments);
    return function(x) {
@@ -47,5 +48,6 @@ function compose() {
    }
 }
 传参的时候顺序得反过来
+
 四、es6写法
 const compose = (...args) => x => args.reduceRight((res, cb) => cb(res), x);
