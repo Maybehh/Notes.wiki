@@ -6,7 +6,7 @@ console.timeEnd('first');
 f(5)的结果
 first: 执行f(5)所用的时间
 
-通过闭包实现：
+通过闭包实现，节省开销
 function factorial(n) {
    if(n == 0 || n == 1) {
        return 1;
