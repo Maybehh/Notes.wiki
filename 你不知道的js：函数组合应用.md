@@ -51,3 +51,4 @@ function compose() {
 
 四、es6写法
 const compose = (...args) => x => args.reduceRight((res, cb) => cb(res), x);
+
