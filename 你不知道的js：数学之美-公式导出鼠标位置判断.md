@@ -1,10 +1,30 @@
 function bindEvent () {
-   oBox.onmouseenter = function () {
-       getDer(e);
+   oBox.onmouseenter = function (e) {
+       get(e, 'in');
    }
    
-   oBox.onmouseleave = function () {
-       getDer(e);
+   oBox.onmouseleave = function (e) {
+       get(e, 'out');
+   }
+   
+   function get(event, state) {
+       var d = getDer(event);
+       var dir = '';
+       switch(d) {
+          case 0: 
+             dir = '-top';
+             break;
+          case 1: 
+             dir = '-right';
+             break;
+          case 2: 
+             dir = '-bottom';
+             break;
+          case 3: 
+             dir = '-left';
+             break;
+        }
+        console.log(state + dir);
    }
 
    function getDer(event) {
@@ -14,9 +34,10 @@ function bindEvent () {
        var h = oBox.offsetHeight;
        var l = oBox.offsetLeft;
        var t = oBox.offsetTop;
-       var x = event.clientX - l - w / 2;
-       var y = event.clientY - t - h / 2;
-    
+       var x = (event.clientX - l - w / 2) * (w > h ? (h / w) : 1);   //缩放为正方形
+       var y = (event.clientY - t - h / 2) * (h > w ? (w / h) : 1);   //缩放为正方形
+       return d = (Math.round((Math.tan2(y, x) * (180 / Math.PI) + 180) / 90) + 3) % 4;
+
        //对正方形来说：
        //Math.tan2(y, x) * 180 / Math.PI;得到的结果是-180~180°，转换成0~360
        //象限中：top: -45~135° right: 0~45, -45~0  bottom: 45~135  left: -180~-135 135~180
@@ -25,10 +46,6 @@ function bindEvent () {
        //数值个数不一，同加3：top: 4 right: 5 bottom: 6 left: 3, 7
        //模4：top: 0 right: 1 bottom: 2 left: 3
        //top: 0 right: 1 bottom: 2 left: 3来表示
-
-       d = (Math.round((Math.tan2(y, x) * (180 / Math.PI) + 180) / 90) + 3) % 4;
-       
+       //不是正方形就进行缩放使之成为正方形
    }
-   
-   
 }
