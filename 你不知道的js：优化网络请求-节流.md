@@ -24,6 +24,6 @@ function throttle (handler, wait) {
 function buy(e) {
    oDiv.innerText = parseInt(oDiv.innerText) + 1;
 }
-
-oBtn.onclick = throttle(buy, 1000);
+//要保证this指向和事件对象的正确
+oBtn.onclick = throttle(buy, 1000);    //绑定事件后，系统会传入事件对象e，要保证事件对象e传到要执行的函数buy
 
