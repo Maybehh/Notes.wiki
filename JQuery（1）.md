@@ -82,8 +82,143 @@ $('li').click(function() {
 
 七、addClass()和removeClass()
 removeClass()清除该元素所有类名，removeClass('active')仅清除该元素的active类名
+addClass()和removeClass()参数可以是函数
 
 $('li').click(function() {
    $('.active').removeClass('active');
    $(this).addClass('active');
 })
+
+$('li').addClass(function(index) {   //index是每个li在获取的jquery类数组中的索引
+   if(index % 3 == 0) {
+       return 'aaa';
+   }
+} 
+
+八、toggleClass()
+$('li').eq(0).toggleClass('aaa'); 有这个类名就帮你删除，没有这个类名就帮你增加
+点一下颜色变再点一下颜色恢复
+
+九、A.insertBefore(B) A插入到B前   A.before(B) A的前面是B
+$('li').eq(4).insertBefore($('li').eq(0)); (剪切地移位，即位置改变)
+$('li').eq(0).before($('li').eq(4)); (剪切地移位，即位置改变)
+
+返回的元素不同：
+insertBefore返回的是$('li').eq(4)
+before返回的是$('li').eq(0)
+因此后续链式调用的操作对象也不同
+
+after和insertAfter类似
+
+十、C.appendTo(D) C插入到D中 C.append(D) D插入到C  （子元素都是加在父级的最后一个子元素后）
+C.appendTo(D)返回C
+C.append(D)返回C
+
+十一、prependTo和prepend类似，不过是把子元素加在父级的第一个子元素前
+
+十二、remove()和detach() 把元素删除后返回被删除的元素
+remove()删除后返回的是dom元素，而detach()删除后返回的是dom元素以及绑定的事件
+
+$('.item1').click(function () {
+   item1 = $(this).remove();
+})  
+$('.item2').click(function () {
+   item2 = $(this).detach();
+})
+$('p').click(function () {
+   $('.wrapper').append(item1).append(item2);
+}) 
+整个过程中item1和item2是dom结构中的那一个，多次点击只会覆盖（每一次点击都会覆盖），而不会增加新的
+重新增加后，再次点击item1就不会消失了，因为这时item1仅仅只是dom元素，并没有绑定事件
+
+十三、on()和off()
+1、$('.item1').on('click', {name: 'dg'}, function (e) {  //中间的{name: 'dg'}是函数的参数，是第三个参数
+    console.log(e.data);  //e.data就是参数{name: 'dg'}
+})
+
+$('.item1').on('click', 'a', 'a', function (e) {   //第二个参数是事件源，判断点击是否在item1中的a标签，写成
+    console.log(e.data);  //e.data就是'a'            写成字符串'a'被认为是事件源
+    console.log($(this).html());   //this指的是a标签 
+})
+
+$('<div class="item">div3</div>').appendTo($('.wrapper'));
+$('<div class="item">div3</div>')创建了一个div元素
+事件都是事先绑好的：
+事件绑定在.wrapper上，因此动态添加的div点击也可以执行
+但如果绑定在单独.item上，则新增加的div无法执行点击事件
+
+2、解除绑定off()
+$('.item').off('click');
+$('.wrapper').on('click', '.item', function(e) {})
+事件是绑定在.wrapper上的，而不是.item上的，因此$('.item').off('click');解绑是无效的
+$('.wrapper').off('click'); 才正确
+
+$('.wrapper').off('click', '.item1'); '.item1'是解绑源，仅解除.wrapper点击事件中的.item1的触发源
+
+function a() {}
+function b() {}
+$('.wrapper').on('click', '.item1', a);
+$('.wrapper').on('click', '.item1', b);
+$('.wrapper').off('click', '.item1', a);
+
+十四、one()
+$('.wrapper').one('click', '.item1', a); 绑定后只监听一次后就解绑
+
+十五、scrollTop()  获取滚出去的高度   scrollLeft() 
+$(window).scroll(function () {
+   $('.wrapper').css('top', $(window).scrollTop() + 100 + 'px');
+})
+
+十六、innerWidth、outerWidth
+innerWidth: content + padding（记得左右都加的）
+outerWidth: content + padding + border 当参数是true时，求出的是content + padding + border + margin
+$('div').outerWidth(true);
+
+$('div').width(); 获得width属性（内容区）
+
+十七、创建标签
+$('</div>')不能创建标签（</div>叫做伪标签）
+$('<div>')、$('<div/>')可以创建一个div单标签，但是不能创建带内容的标签
+$('<div>div</div>')创建带内容的标签必须写全开闭标签
+
+$('<div class="wrapper"><p><span></span></p></div>').appendTo($('body'));
+
+十八、
+$('body').click(function(e) {
+   console.log(e.pageY);    //相对文档的距离
+   console.log(e.clientY);  //相对窗口的距离
+   console.log(e.screenY);  //相对于电脑屏幕的距离
+})
+
+$('input').keydown(function () {
+   console.log(e.which);    //键盘位置键值
+})
+      
+$('input').on('mousedown contextmenu', function (e) {
+   e.preventDefault();
+   console.log(e.which);    //鼠标位置键值 1 2 3
+})
+
+$('input').on('mousedown contextmenu', function (e) {
+   e.preventDefault();
+   console.log(e.button);   //鼠标按钮键值 0 1 2
+})
+
+十九、stopPropagation()
+<p>pppp
+  <span>span</span>
+</p>
+
+$('span').click(function (e) {
+  e.stopPropagation();
+  e.preventDefault();
+  //既想取消冒泡又想取消默认，可以直接写return false; 即上面两行可以简写为return false; 后面的console就不执行了
+  console.log('span');
+})
+$('p').click(function () {
+  console.log('p');
+})
+
+二十、offset()和position()
+offset()是相对于文档的，position()是相对于最近的已定位父级元素，返回的是一个对象，内含位置信息
+offset().left/top，position().left/top
