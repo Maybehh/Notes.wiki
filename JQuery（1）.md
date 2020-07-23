@@ -222,3 +222,7 @@ $('p').click(function () {
 二十、offset()和position()
 offset()是相对于文档的，position()是相对于最近的已定位父级元素，返回的是一个对象，内含位置信息
 offset().left/top，position().left/top
+
+二十一、parent() offsetParent() parents()
+parent()返回离他直接父级元素
+parent('p')如果直接父元素是p，则会返回
