@@ -281,3 +281,7 @@ $('li').wrapInner(function(index) {
      return '<span>';
    }
 }
+
+$('li').wrapAll('div');  把所有的li包裹在一个div里， 位置不同的会被移到第一个li出现的位置，然后包裹（仅包裹li，不会包裹其他元素，中间有夹杂其他元素则后续的li会进行移位，因此移位的过程中会破坏html结构）
+
+
