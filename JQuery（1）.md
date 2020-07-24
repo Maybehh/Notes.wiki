@@ -289,3 +289,11 @@ $('li:eq(0)').unwrap()解除包裹，返回的是$('li:eq(0)')，解除其上一
 兄弟元素也会被解除包裹，会破坏html结构
 .unwrap().unwrap()解除两次，body和html等结构化元素不能被解除
 $('li').unwrap()是对每一个li逐一进行解除的
+
+二十八、add()
+$('li').eq(0).add($('li').eq(4)).add(..).css()
+对$('li').eq(0)和$('li').eq(4)进行操作
+
+二十九、slice()
+$('li').slice(0, 2).css() 算头不算尾 即截取0和1
+
