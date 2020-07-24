@@ -18,6 +18,7 @@ $(document).click(function () {
    $('#demo').stop(true, true);
    $('#demo').stop(true, false);
 })
+finish()停止当前运动并且达到最后运动的目标点
 
 三、delay()
 $('#demo').animate({left: 300px}, 1000, 'swing').delay(3000).animate({top: 300px}, 1000, 'swing');
@@ -32,7 +33,3 @@ $(document).click(function () {
 
 六、fadeIn()和fadeOut() 淡入和淡出，参数可以传变化时间 改变opacity
 七、fadeToggle()
-
-
-
-
