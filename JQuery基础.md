@@ -311,3 +311,24 @@ $('input:eq(2)').click(function (e) {
    e.preventDefault();
    $('form').serialize();/serializeArray();
 }) //username=aimee&age=18/变成一个类数组，每一个数组元素有name和value
+
+三十二、自定义事件
+trigger()主动触发自定义或者系统的事件，可以为事件传参
+trigger()触发事件是会事件冒泡 触发li会冒泡到ul
+
+$('#demo').on('eat', function (event, a) {
+   //console.log(a);  //打印100
+   $(this).animate({width: $(this).width() + a});
+})  
+var timer = setInterval(function () {
+   if($('#demo').width() > 300) {
+       $('#demo').remove();
+       clearInterval(timer);
+   }else {
+       $('#demo').trigger('eat', [100]);   //触发一次eat事件，参数必须是以数组形式传入
+                                             [100, 200]中a是100，必须再传一个参数function(event, a, b)
+                                             此时b是200，argument[0]是event
+   }
+}, 500)
+
+
