@@ -297,3 +297,17 @@ $('li').eq(0).add($('li').eq(4)).add(..).css()
 二十九、slice()
 $('li').slice(0, 2).css() 算头不算尾 即截取0和1
 
+三十、empty()
+清空html内容：$('ul').empty()  即$('ul').html('')
+
+三十一、serialize串联表单数据 serializeArray串联数据成数组
+<form action=''>
+   <input type="text" name="username">
+   <input type="text" name="age">
+   <input type="submit">
+</form>
+
+$('input:eq(2)').click(function (e) {
+   e.preventDefault();
+   $('form').serialize();/serializeArray();
+}) //username=aimee&age=18/变成一个类数组，每一个数组元素有name和value
