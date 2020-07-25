@@ -31,3 +31,12 @@ jQuery('demo').css();才有效
    function jQuery() {}
 })
 jquery('div').css().html();
+
+三、结构化
+(function(global, factory) {
+   factory(global);
+})(this, function(window) {}); //即factory的作用域是可以自行传参决定的
+
+四、选中模块
+$('<li>', {html: 123, dg: ds});  对象里的参数：若是方法存在就执行，没有就被当成属性加在li上
+$($()) 参数可以是jquery对象
