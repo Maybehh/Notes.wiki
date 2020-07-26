@@ -43,12 +43,19 @@ $($()) 参数可以是jquery对象
 
 context就是执行期上下文  $('li', 'ul'/dom/$()); 'ul'/dom/$()这部分就是执行期上下文，默认传window
 ?:是忽略此子表达式（?:写在该子表达式里的前面）的意思
+id的情况不能传context
+
+rootjQuery = jQuery(document);
 
 obj1 = {0: 1, 1: 2, length: 2};
 arr = [3, 4, 5]; 
 $.merge(obj1, arr);   //有索引值的都能够合并，把arr合并到obj1并返回obj1
 
+$().ready(function() {})  //ready()在dom文档加载完执行，在jQuery是用setTimeout写的，因此有可能会比window.onload慢
+
 jQuery.parseHTML('<li></li><script></script>', document, true);
 生成[li, script]数组
 jQuery.parseHTML('<li></li><script></script>', document, false);
 生成[li]数组
+
+return jQuery.makeArray( selector, this);  //把selector变成数组后，以this的形式返回
