@@ -331,4 +331,6 @@ var timer = setInterval(function () {
    }
 }, 500)
 
-
+三十三、get()
+获取dom元素
+$('div').get(0)获取jquery对象（类数组）中的0索引，并返回该dom元素
