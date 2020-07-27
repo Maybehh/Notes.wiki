@@ -237,7 +237,7 @@ closest()返回最近的祖先以及自己指定元素：$('span').closest('div'
 
 二十二、val() 返回该元素的value值
 
-二十三、each(function(index, ele) {}) 循环遍历该jquery对象
+二十三、each(function(index, ele) { return false;}) 循环遍历该jquery对象，如果有return false就执行到return false就停止
 
 二十四、end()回退到上一次选择出来的
 $('li').eq(0).css(..).end().eq(4).css()就回到$('li')选出来的状态的对象而不是.eq(0)选出来的元素
@@ -334,3 +334,8 @@ var timer = setInterval(function () {
 三十三、get()
 获取dom元素
 $('div').get(0)获取jquery对象（类数组）中的0索引，并返回该dom元素
+
+三十四、pushStack()
+$('li').pushStack($('li:eq(0)'))把li:eq(0)压入到栈中，然后返回li:eq(0)这个jQuery对象
+ret.prevObject = this;
+return ret;
