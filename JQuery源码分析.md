@@ -58,4 +58,4 @@ jQuery.parseHTML('<li></li><script></script>', document, true);
 jQuery.parseHTML('<li></li><script></script>', document, false);
 生成[li]数组
 
-return jQuery.makeArray( selector, this);  //把selector变成数组后，以this的形式返回
+return jQuery.makeArray(selector, this);  //把selector变成数组后（类数组变成新数组的下一号索引，数组变成新数组的数组元素长度的下几号索引元素），merge拼接在this后，返回最后的拼接后的数组
