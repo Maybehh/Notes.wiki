@@ -212,3 +212,6 @@ $.when(cb1, cb2)
 当cb1和cb2均为resolve()才会触发done执行
 出现reject()触发fail
 出现notify()不触发
+
+十二、轻级js库：zepto.js
+touch.js：click事件有300ms延时、touch事件支持多点触摸、手势操作
