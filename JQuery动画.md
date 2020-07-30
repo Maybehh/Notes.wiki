@@ -22,6 +22,7 @@ finish()停止当前运动并且达到最后运动的目标点
 
 三、delay()
 $('#demo').animate({left: 300px}, 1000, 'swing').delay(3000).animate({top: 300px}, 1000, 'swing');
+delay()只会影响后续链接的一个动作，再后续的并不会产生影响
 
 四、slideDown()滑动往下显示元素   slideUp()滑动往上隐藏元素  （效果类似于下拉表单的出现和收起）改变height
 五、slideToggle()切换
