@@ -22,6 +22,8 @@ tj.58.com   在该页面的脚本下写document.domain = '58.com'
    var oScript = document.createElement('script');
    oScript.src = './index.txt?cb=aa';   //异步加载，加载完成后在body添加了一个<script>aa(data);</script>
                                           data是后台根据需要处理后返回的数据，最后执行aa(data);语句
+                                          .src是异步加载的，而<script src="">是会阻塞的，只有加载完才能继续 
+                                          往下解析
    document.body.appendChild(oScript);
 
    function aa(data) {
