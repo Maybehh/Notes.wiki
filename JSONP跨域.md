@@ -30,3 +30,9 @@ tj.58.com   在该页面的脚本下写document.domain = '58.com'
       console.log(data);
    }
 </script>
+
+百度接口：
+关键字联想：https://sp0.baidu.com/5a1Fazu8AA54nxGko9WTAnF6hhy/su?wd=value&cb=callback
+跳转：https://www.baidu.com/s?wd=value
+
+接口网址：https://www.bejson.com/knownjson/webinterface/
