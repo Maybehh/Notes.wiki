@@ -71,8 +71,64 @@ document.cookie可以获得cookie的字符串形式
 http://www.baidu.com/web/index.html
 path下写的就是/web
 
+设置路径：
+document.cookie = '...;path=/web';
+设置路径只能往外层设置，而不能再往内层设，即http://www.baidu.com/web/aa/index.html
+可以设置为document.cookie = '...;path=/web';
+不可以设置为document.cookie = '...;path=/web/aa/vv';
+
+路径窄的可以获取到其上级路径的cookie（同domain规则）
+如www.baidu.com/web/aa/index.html可以获取www.baidu.com/web/的cookie
+
 八、Expires/Max-Age 保质期
 默认值Session：意思是当前cookie的有效范围是当前窗口
 
 document.cookie = 'age=18;max-age=1000';
 document.cookie = 'name=amiee';    //写一句document.cookie设置一条cookie
+
+Expires的值是日期格式（到日期为止），max-age的值格式是秒（1000：从现在开始1000s内有效）
+getDate() setDate(date.getDate() + 3)
+document.cookie = 'name=amiee;expires=' + oDate;
+
+九、document.cookie = 'age=18;max-age=1000;name=amiee;expires=' + oDate;
+这样子写只有age=18这一个cookie项，在;后的东西都是对;前的键值对的描述信息
+document.cookie = 'name=ami;ee;expires=' + oDate;   ee也是对name=ami;的描述信息
+但因为只显示domain、path、max-age等信息，所以ee不会显示出来
+
+十、对已存在的同路径同domain的cookie，更改值会在原cookie基础上修改，而不是新增一条cookie
+
+十一、增、删、改、查
+增：document.cookie = '...';
+改：document.cookie = '...';
+删：修改max-age或expires document.cookie = '...max-age=-1';
+查：通过对document.cookie字符串的split('; ')获取字符串数组后再split('=')，根据具体需求获取需要的cookie值（因为cookie无法直接获取path，有同name的根据具体的获取方法去判断获取哪一个）
+
+封装方法：
+var manageCookie = {
+    setCookie: function (name, value, time) {
+       document.cookie = name + '=' + value + ';max-age=' + time;
+       return this;   //实现链式调用
+    },
+    removeCookie: function (name) {
+       return this.setCookie(name, '', -1);
+    },
+    getCookie: function (name, callback) {
+       var allCookieArr = document.cookie.split('; ');
+       for(var i = 0; i < allCookieArr.length; i++) {
+           var itemCookieArr = allCookieArr[i].split('=');
+           if(itemCookieArr[0] == name) {
+                callback(itemCookieArr[1]);
+                return this;
+           }
+           callback(undefined);   //找不到时是undefined
+           return this;
+       }
+}
+
+manageCookie
+   .setCookie('color', 'orange', 10000)
+   .setCookie('teacher', 'aimee', 10000)
+   .removeCookie('teacher')
+   .getCookie('age', function (data) {
+       console.log(data);
+   });
