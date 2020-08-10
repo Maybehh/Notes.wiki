@@ -60,7 +60,6 @@ align-content多根轴线的对齐方式
 结构顺序是123， 结果是123变成321
 
 十、flex-wrap: nowrap默认 | wrap | wrap-reverse
-设置flex-grow时wrap失效
 flex-shrink值失效
 wrap: 换行，第一行在上方
 wrap-reverse: 换行，第一行在下方(每一行都是从左边开始)
