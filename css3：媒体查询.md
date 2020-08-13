@@ -37,3 +37,9 @@ width/height：使用documentElement.clientWidth/Height即viewport的值
 
 五、响应式布局
 在css中写入 @meida来实现不同尺寸的不同样式
+使用rem、em、百分比
+
+rem: 是对根标签（html等）的font-size
+em: 是对父元素的font-size
+
+@media 写在后面的条件、包含的 同样会执行或覆盖前面的，因此要注意顺序，内部也要注意写覆盖
