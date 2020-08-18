@@ -4,7 +4,7 @@ getCurrentPosition()  // 获取当前的位置信息
 watchPosition() // 监视位置变化，和1参数一样
 clearWatch() // 清除位置监视
 
-1、getCurrentPosition(s, e, p)
+1、getCurrentPosition(s, e, p) //获取的是路由器即网络所在地而不是自己的位置
 success回调  (必须)
 error回调
 options参数
@@ -28,7 +28,7 @@ var options = {
 }
 window.navigator.geolocation.getCurrentPosition(success, options);
 
-2、Geoposition对象  //获取的是路由器即网络所在地而不是自己的位置
+2、Geoposition对象
 latitude 纬度
 longitude 经度
 altitude 海拔
@@ -42,21 +42,21 @@ speed 速度
 获取不到 code = 2
 连接超时 code = 3
 
-4、watchPosition 
+4、watchPosition  //不停地取用户的地理位置信息，不停地更新用户的位置信息。
 var id = geolocation.watchPosition() 用于注册监听器，在设备的地理位置发生改变的时候自动被调用。参数与 getCurrentPosition 相同
 clearWatch(id) 使用 clearWatch 清除监听
 
-二、devicemotion监听加速度变化
+二、devicemotion监听加速度变化  //摇一摇
 window.addEventListener('devicemotion', function(event){
        console.log(event);
 });
-1.accelerationIncludingGravity （包括重心引力）重力加速度
+1.accelerationIncludingGravity （包括重心引力，z轴方向加了9.8，在x, y方向上的值两者相同）重力加速度
 2.acceleration 重力加速度（需要陀螺仪支持）
 3.rotationRate(alpha, beta, gamma)旋转速率
 4.interval // 获取的时间间隔
 均为只读属性
 
-三、deviceorientation监听设备在方向上的变化
+三、deviceorientation监听设备在方向上的变化  //指南针
 window.addEventListener(deviceorientation, function(event){
        console.log(event);
 });
