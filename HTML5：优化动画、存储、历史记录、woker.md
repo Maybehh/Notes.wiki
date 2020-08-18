@@ -60,7 +60,7 @@ encodeURIComponent() //中文的转码
 decodeURIComponent() //中文的解码
 
 三、管理历史记录
-通过修改hash和hashchange事件来实现历史纪录管理
+通过修改hash和hashchange事件来实现历史纪录管理 //这两种方法是不刷新页面的，只是地址栏换了
 1、pushState
 history.pushState(state, title, url); 添加一条历史记录
 2、replaceState
@@ -75,7 +75,7 @@ url：新的网址，必须与当前页面处在同一个域。浏览器的地�
 调用history.pushState()或者history.replaceState()不会触发popstate事件
 
 4、hashchange事件
-当页面的hash值改变的时候触发，常用于构建单页面应用
+当页面的hash值改变的时候触发，常用于构建单页面应用(SPA)
 
 借助popstate以及管理历史记录实现ajax回退到上次访问的位置（不仅仅是回退到上次访问的页面，还具体到位置）
 
