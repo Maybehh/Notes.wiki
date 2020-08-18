@@ -4,7 +4,7 @@ getCurrentPosition()  // 获取当前的位置信息
 watchPosition() // 监视位置变化，和1参数一样
 clearWatch() // 清除位置监视
 
-1、getCurrentPosition(s, e, p) //获取的是路由器即网络所在地而不是自己的位置
+1、getCurrentPosition(s, e, p) //获取的是网络所在地而不是自己的位置
 success回调  (必须)
 error回调
 options参数
