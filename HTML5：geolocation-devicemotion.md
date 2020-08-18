@@ -28,7 +28,7 @@ var options = {
 }
 window.navigator.geolocation.getCurrentPosition(success, options);
 
-2、Geoposition对象
+2、Geoposition对象  //获取的是路由器即网络所在地而不是自己的位置
 latitude 纬度
 longitude 经度
 altitude 海拔
