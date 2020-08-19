@@ -45,9 +45,10 @@ readAsArrayBuffer(file)​​​​​​​ 将文件读取为arraybuffer
 onloadstart 读取开始时触发
 onprogress 读取中
 onloadend 读取完成触发，无论成功或失败
-onload 文件读取成功完成时触发
+onload 文件读取成功完成时触发  //分帧上传的话每一帧上传成功都会触发
 onabort 中断时触发
 onerror 出错时触发
+onsuccess 所有上传结束后成功时触发
 
 3、获取读取的结果
 fr.onload = function() {  
