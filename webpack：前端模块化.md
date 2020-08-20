@@ -8,10 +8,25 @@
 在最开始的阶段，Js并没有这些模块机制，各种Js到处飞，也就是你们现在的野生代码，得不到有效妥善的管理。后来前端圈开始制定规范，最开始是commonjs，nodejs就是基于commonjs规范的产物。但是由于commonjs同步加载更适合服务端，所以迫切需要最客户端的规范，即又出现了很多客户端规范，耳熟能详的AMD。
 
 二、模块化的实现
-函数
-对象写法
-匿名函数、返回对象
-依赖传入实参
+1、函数
+2、对象写法
+3、匿名函数、返回对象
+   var obj = (function () {
+       var len = 3;
+       function add(a, b) {
+          return a + b;
+       }
+       return {
+          add: add;
+       }
+   })();
+4、依赖传入实参
+(function (a, b) {
+   b(a);
+})(window, function (window) {
+   window.jQuery = jQuery;
+   function jQuery() {}
+})
 
 以上缺点依赖关系不好处理，需要按顺序加载，会阻塞页面
 
