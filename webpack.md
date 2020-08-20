@@ -1,0 +1,6 @@
+注意点：
+在package.json文件中dependencies是生产过程中各插件的版本号
+而devDependencies是开发过程中各插件的版本号
+^是大于该版本号的意思
+
+代码合成打包的时候不需要将插件给打包进去，拿到代码的人使用npm init就可以将package.json中的插件安装完毕
