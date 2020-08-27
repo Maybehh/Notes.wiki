@@ -119,3 +119,5 @@ function Person (name, age = 18) {}  先看传给age的参数，如果不是unde
 8、this指向window
 
 9、没有arguments形参
+
+10、可嵌套
