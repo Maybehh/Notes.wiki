@@ -1,0 +1,254 @@
+一、class
+1、(1)class Person {  //不能有,分隔开
+        constructor(name='dg', age='60') {
+              this.name = name;
+              this.age = age;
+        }
+        showMsg() { //所有的方法都是写在原型上的，即Person.prototype.showMsg = function () {}
+              console.log(this.age, this.name)
+        }
+        print() {
+              console.log('xxx');
+        }
+   }
+   console.log(typeof Person);   //是function
+
+   var p = new Person();
+   p.showMsg == Person.prototype.showMsg;  //结果是true
+
+(2)class表达式
+const Person = class {
+    construtor(name) {
+        this.name = 'xm';
+    }
+var p = new Person();
+
+(3)立即执行class
+var p = new class {}
+
+(4)不具有提升
+
+2、实例属性、实例方法
+class A {
+    constructor() {
+        this.name = 'xm';
+    }
+}
+
+var a = new A();
+//a.name => 'xm'
+实例化使用的（方法其实是原型上的，只是实例后从原型拿）
+
+3、this指向 
+class Person {
+    constructor () {
+        this.name = 'xm';
+    }
+    showName () {
+        this.print(`my name is ${this.name}`);
+    }
+    print (data) {
+        console.log(data);
+    }
+}
+var p = new Person();
+var {showName} = p;  //解构
+
+showName()的结果是my name is undefined  //分析一下this指向window
+解决：
+(1)constructor () {
+        this.name = 'xm';
+        this.showName = this.showName.bind(this);  //绑定了this给p，因此showName得到的是 
+                                                     this指向p的showName函数
+   }
+
+(2)箭头函数（本身就有绑定this即bind的功能）
+constructor () {
+    this.name = 'xm';
+    this.showName = () => this.print(`my name is ${this.name}`);
+}
+print (data) {
+    console.log(data);
+}
+箭头本身没有this，按照规则绑定一个this点（父级的作用域）
+
+function F() {  
+    var name = 123;
+    var fn = () => console.log(this.name);
+    fn();
+}
+fn是在F的作用域下的，则它父级作用域是window
+
+本例中constructor是当级作用域，则this的指向是class Person{}（因此是new后的p）
+
+4、静态属性 静态方法
+class A {
+  static fn () {}
+}
+
+A.fn()  //添加到A上（原型上的）
+A.abc = 123;  //属性是可以在属性前加static，但浏览器并未实现，因此只能通过这种方式实现
+
+5、继承
+(1)super当函数
+class A {
+   constructor (name='dengxuming') {
+        this.name = name;
+   }
+   print () {
+        console.log(this.name);
+   }
+}
+class B extends A {  //子类是没有this的，需要借用super()后产生this后绑定到自己身上
+   constructor (name) {
+        super(name);  //一定要super()，并且是最先，执行super就默认调用父级的constructor
+        this.name = 'B';
+   }
+}
+
+var b= new B('dengxiaobao');
+b.print()结果是B
+
+(2)super当对象
+class A {
+   constructor (name='dengxuming') {
+        this.name = name;
+   }
+   print () {
+        console.log(this.name);
+   }
+}
+class B extends A {  //super将this绑定到子类
+   constructor (name) {
+       super(name);
+   }
+   print () {  //super找的是父类原型对象上的
+       super.print();   //结果是dengxiaobao  super找的是父类原型对象
+       console.log(super.name);   //undefined   只能找父级类原型上的 A.prototype.name的就可以
+   }
+}
+var b = new B ();
+
+6、class A {}
+   class B extends A {}
+
+(1)子类__proto__表示构造函数的继承
+    B.__proto__ == A
+(2)子类__proto__.prototype 表示方法的继承
+    B.__proto__.prototype == A.prototype
+
+7、不能直接 A() 会报错的
+   构造函数 F() 就可以
+
+二、promise
+1、console.dir(promise);  //.dir可以打印出属性和方法等
+
+2、三种状态
+pending 就绪状态
+resolved 成功状态
+rejected 失败状态
+
+pending 就绪状态 => resolved 成功状态 //参数是获得到数据
+pending 就绪状态 => rejected 失败状态  //参数是获得到数据
+一旦生成结果是无法再改变的
+
+3、实例方法Promise.prototype.then
+(1)var p = new Promise(function (resolved, rejected) {
+     var num = Math.random() * 100;
+     if(num < 50) {
+        resolved(num); //pending => resolved
+     }else {
+        rejiected('太大了'); //pending => rejected
+     }
+   })
+
+   p.then(function (data) {console.log(data);}, function (err) {console.log('err');});
+   //第一个函数处理resolved状态的事情，第二个函数处理rejected状态的事情
+
+(2)支持链式调用
+   p  //第二次调用的时候看第一次返回的是什么，如果是常量（除promise对象）默认状态是resolved，
+        如果是promise对象则根据它的状态触发第二次
+   .then(data => data, err => err)  //触发第二次的resolved
+   .then(data => console.log(data + 'sec'), err => console.log(data + 'sec'), 
+
+   p //触发第二次的resolved
+   .then(data => new Promise((resolved, rejected) => resolved(123)), err => err)
+   .then(data => console.log(data + 'sec'), err => console.log(err + 'err'));
+
+   p //触发第二次的rejected
+   .then(data => new Promise((resolved, rejected) => rejected(123)), err => err)
+   .then(data => console.log(data + 'sec'), err => console.log(err + 'err'));
+
+4、Promise.all Promise.race
+(1)Promise.all
+var p1 = new Promise((resolved, rejected) => {
+     var num = Math.random() * 100;
+     if(num < 50) {
+        resolved(num + 'p1'); //pending => resolved
+     }else {
+        rejiected('太大了'); //pending => rejected
+     }
+})
+var p2 = new Promise((resolved, rejected) => {
+     var num = Math.random() * 100;
+     if(num < 50) {
+        resolved(num + 'p2'); //pending => resolved
+     }else {
+        rejiected('太大了'); //pending => rejected
+     }
+})
+var p3 = new Promise((resolved, rejected) => {
+     var num = Math.random() * 100;
+     if(num < 50) {
+        resolved(num + 'p3'); //pending => resolved
+     }else {
+        rejiected('太大了'); //pending => rejected
+     }
+})
+
+Promise.all 全部都是resolved才会触发resolved，否则就是rejected（等所有结果都返回才执行then）
+Promise.all([p1, p2, p3]).then(data => console.log(data), err = console.log(err));
+返回的信息(data)有多个则是数组形式    //data或err就是resolved或rejected里的参数
+
+(2)Promise.race
+var p1 = new Promise((resolved, rejected) => {
+     setTimeout(function () {
+          resolved('p1');
+     }, Math.random() * 5000);
+})
+var p2 = new Promise((resolved, rejected) => {
+     setTimeout(function () {
+          resolved('p2');
+     }, Math.random() * 5000);
+})
+var p3 = new Promise((resolved, rejected) => {
+     setTimeout(function () {
+          resolved('p3');
+     }, Math.random() * 5000);
+})
+
+Promise.race([p1, p2, p3]).then(data => console.log(data), err = console.log(err));
+//看第一个返回的的状态就执行，其他的就不管了（只会返回一个）
+
+5、封装常用方法
+(1)异步加载图片
+const loadUrl = url => new Promise((rejected, resolved) => {
+     let img = new Image();
+     img.src = url;
+     img.onload = () => resolved(img);
+     img.onerror = () => rejected(new Error('can not load image'));
+})
+
+(2)ajax
+const myAjax = (type='GET', data={}, url) => {
+     new Promise((resolved, rejected) => {
+         $.ajax({
+            type,
+            url,
+            data,
+            success: data => resolved(data),
+            error: err => rejected(err)
+         })
+     })
+}
+再利用then就可以实现改变了
