@@ -28,7 +28,7 @@ function myPromise(fn) {
         }, 0)
      }
      
-     fn(resloved, rejected);
+     fn(resolved, rejected);
 }
 
 myPromise.prototype.then = function (onResolved, onRejected) {
@@ -67,7 +67,7 @@ myPromise.prototype.then = function (onResolved, onRejected) {
                                   resolved(res);
                                }   
                           }
-                  })(onResolved)
+                  })(onResolved))
 
                   self.rejectedArr.push((function (onRejected) {  //存储函数，因为是新的promise
                                                                     对象，因此不会在数组中累加
@@ -79,7 +79,7 @@ myPromise.prototype.then = function (onResolved, onRejected) {
                                   resolved(res);
                                }   
                           }
-                  })(onRejected)
+                  })(onRejected))
             })
      }
 }
