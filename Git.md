@@ -6,8 +6,19 @@ SVN是集中化的版本控制系统（代码全部在一个服务器），大�
 
 Git是分布式存储管理（多个服务器？代码在每一个端均有，每一个都是完整镜像），客户端存的是原始代码的完整镜像，存储到本地，也就是说每一个客户端的代码仓库都是一样的，任何部分代码出现问题，可以使用其他客户端代码进行修复
 
+二、github
+1、在~目录下
+$ ssh-Keygen：生成密钥
+$ ls
+$ cd .ssh
+$ ls
+在id_rsa里
+打开github SSH and GPG keys settings里认证
 
+本地环境配置
+git config --global user.name 'xxx'
+git config --global user.email example@xx.com
 
-
-
-
+2、在工程目录下git进行命令控制
+本地分支与远程分支建立关联
+git remote add origin xxx（github地址）
