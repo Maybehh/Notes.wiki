@@ -37,7 +37,8 @@ myPromise.prototype.then = function (onResolved, onRejected) {
             return new myPromise(function (resolved, rejected) {  //有new所以是执行后返回
                   var res = onResolved(self.data);
                   if(res instanceof myPromise) {  //最后得到一个promise对象
-                       res.then(resolved, rejected);  //执行后改变了当前return的new myPromise的status
+                       res.then(resolved, rejected);  //传的是当前promise的resolved等参数，self指向的是该promise，因此
+                                                        执行后改变了当前return的new myPromise的status
                   } else {
                        resolved(res);
                   }
