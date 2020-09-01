@@ -64,10 +64,11 @@ git reset --mixed HEAD~1（回退部分到当前版本add之前）
 解决冲突 git add <pathspec>     git commit -m "...” 
 25、克隆仓库拉到本地  git clone <repository>（地址）
 
+（放到堆栈中而不是缓存区）
 26、添加改动到stash   git stash save -a "message"
 27、查看stash列表  git stash list 
 28、恢复改动 git stash pop <stash@{id}>
 29、删除暂存 git stash drop <stash@{id}>
 30、删除全部暂存 git stash clear 
 
-
+四、博客hexo
