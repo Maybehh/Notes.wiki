@@ -26,3 +26,48 @@ git config --global user.email example@xx.com
 1、git init
 2、本地分支与远程分支建立关联
 git remote add origin xxx（github地址）
+
+三、git指令
+1、查看远程仓库    git remote –v
+2、添加源仓库地址为远程仓库  git remote add <name>(服务端仓库名) <remote>(服务端仓库地址)
+3、远程仓库重命名   git remote rename  old  new
+
+4、查看当前文件的状态 git status
+5、提交到暂存区   git add <pathspec>（提交的文件名  .代表当前目录下的所有文件）
+6、提交到本地仓库  git commit -m “...”（…是备注信息）
+7、提交内容到远程仓库  
+git push <remote>（远程仓库名） <branch>（远程仓库分支）:<branch>（本地仓库分支）
+（远程仓库没有相应分支就会自动创建）
+远端拉到本地：git pull <remote>（远程仓库名） <branch>（远程仓库分支）:<branch>（本地仓库分支）
+master分支一般不允许pull，有权限，只能拉自己的分支
+8、撤销工作区修改  git checkout -- <file>（-- 文件名）
+9、暂存区文件撤销(不覆盖工作区) git reset HEAD <file>(HEAD^1回到上一次add之前的状态）
+10、版本回退
+git reset --(soft | mixed | hard)  <HEAD~(num)>  | <commit ID>
+git reset --hard HEAD~1（回退全部即回退一个版本）
+git reset --soft HEAD~1（回退部分到当前版本commit之前）
+git reset --mixed HEAD~1（回退部分到当前版本add之前）
+11、查看日志  git log <fileName>（可不加文件名）
+12、查看历史操作记录  git reflog
+13、比较工作区与暂存区 git diff
+14、比较工作区与本地版本库中最近一次commit的内容  git diff HEAD
+15、比较暂存区与本地版本库中最近一次commit的内容  git diff -- cached
+16、比较两个commit之间的差异  git diff <commit-id> <commit-id>
+17、查看分支 git branch（本地）
+18、创建新分支 git branch <name> （该分支和当前所在分支具有相同的内容）
+19、切换分支 git checkout <name> 
+20、创建并切换分支 git checkout –b <name>
+21、删除本地分支 git branch –d <name>
+22、删除远程分支 git push -d <origin> <branch>
+23、无冲突合并 git merge <branch>（当前分支合并<branch>分支）      Icode操作
+24、有冲突合并 git merge <branch> （选择更改信息）
+解决冲突 git add <pathspec>     git commit -m "...” 
+25、克隆仓库拉到本地  git clone <repository>（地址）
+
+26、添加改动到stash   git stash save -a "message"
+27、查看stash列表  git stash list 
+28、恢复改动 git stash pop <stash@{id}>
+29、删除暂存 git stash drop <stash@{id}>
+30、删除全部暂存 git stash clear 
+
+
