@@ -72,3 +72,14 @@ git reset --mixed HEAD~1（回退部分到当前版本add之前）
 30、删除全部暂存 git stash clear 
 
 四、博客hexo
+1、hexo官网初始化指令（在桌面git）
+2、hexo文档部分找git的部署
+3、部署部分：改yml文件后还得改yml文件的17行的位置
+4、上传：hexo g
+        hexo d
+5、刷新github该仓库
+6、更改该仓库settings里的 GitHub Pages 的Source位置为master branch（相应分支）后save，此时该位置会刷新为你的博客地址，复制地址即可访问
+7、写博客：
+指令 hexo new post 博客名
+根据地址找到位置撰写博客（md语法）
+8、再执行 hexo g 和 hexo d 刷新博客地址即可更新
