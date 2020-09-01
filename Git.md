@@ -23,5 +23,6 @@ git config --global user.name 'xxx'
 git config --global user.email example@xx.com
 
 2、在工程目录下git进行命令控制
-本地分支与远程分支建立关联
+1、git init
+2、本地分支与远程分支建立关联
 git remote add origin xxx（github地址）
