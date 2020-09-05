@@ -138,7 +138,7 @@ vm：view-model视图模型（M、V层中间，也就是vue所要做的事）
 </script>
 
 style和class的绑定方式一样
-v-if会频繁触发重排重绘（适合不频繁切换状态）
+v-if会频繁触发重排重绘（适合不频繁切换状态）（但好像display也会触发重排重绘，因此if和show都会触发重排重绘，看具体要求选择if还是show）
 v-show适合频繁切换状态
 
 生命周期图
