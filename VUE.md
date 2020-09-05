@@ -82,5 +82,41 @@ vElement.prototype.render = function () {
 四、mvvm模式
 M：model数据模型
 V：view视图模板
-vm：view-model视图模型
+vm：view-model视图模型（M、V层中间，也就是vue所要做的事）
 
+五、vue实例
+(1)构造器
+在实例化Vue时，需要传入一个选项对象，它可以包含数据、模板、挂载元素、方法、生命周期钩子等选项
+(2)vue的属性和方法
+每个vue实例都会代理其data对象里所有的属性
+
+1、CDN引入
+<script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+
+<div id="demo">
+   <span v-bind:data="message" v-bind:id="id" v-bind:class="[myClass1, myClass2]" 或者v-bind:class="{class1:ifClass}">{{name}}</span> 
+   //message、id均是变量
+   {{changeName}}
+</div>
+<script>
+   var vm = new Vue({  //创建入口点
+       el: '#demo',  //挂载使用vue的节点（仅有#demo节点使用vue模式）
+       data: {
+           name: 'll',
+           message: '123',
+           id: 'demo1',
+           myClass1: 'C234',  //绑定多个用数组形式
+           myClass1: 'C345',
+           ifClass: true, //结果是class="class1"
+           ifClass: false, //结果是class  class没有值
+       },
+       computed: {  //计算属性 监控变量 this.name变化则changeName也变
+           changeName: function () {
+                return this.name + 123;
+           }
+   });
+   console.log(vm);
+   console.log(vm.name); //结果是ll，即是直接绑定在vue实例vm上的
+</script>
+
+style和class的绑定方式一样
