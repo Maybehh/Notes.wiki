@@ -94,8 +94,12 @@ vm：view-model视图模型（M、V层中间，也就是vue所要做的事）
 <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
 
 <div id="demo">
-   <span v-bind:data="message" v-bind:id="id" v-bind:class="[myClass1, myClass2]" 或者v-bind:class="{class1:ifClass}">{{name}}</span> 
+   <span v-bind:data="message" v-bind:id="id" v-bind:class="[myClass1, myClass2]" 或者v-bind:class="{class1:ifClass}" v-show="ifShow" v-if="ifShow">{{name}}</span> 
    //message、id均是变量
+   <div v-for="item in m">{{item.title}}</div>  //遍历，同wx:for
+   <button v-on:click="click">点击</button> //绑定事件，其他事件类似
+   <input type="text" name="" v-on:keyup.enter="keyup"/> //事件修饰符，只有点击enter按键才会触发绑定的keyup事件函数
+   <input type="text" name="" v-model="value" v-on:keyup="keyup"/> //双向绑定，js改value则input会变成value值，input改则js层value也会跟着改
    {{changeName}}
 </div>
 <script>
@@ -109,10 +113,24 @@ vm：view-model视图模型（M、V层中间，也就是vue所要做的事）
            myClass1: 'C345',
            ifClass: true, //结果是class="class1"
            ifClass: false, //结果是class  class没有值
+           ifShow: true/false, //v-show通过display:none来控制元素是否显示（一定存在），v-if是元素是否会存在
+           m: [{title: "18"}, {title: "10"}],
+           value: 123
+       },
+       beforeCreate: function () {
+           console.log('beforeCreate');
        },
        computed: {  //计算属性 监控变量 this.name变化则changeName也变
            changeName: function () {
                 return this.name + 123;
+           }
+       }，
+       methods: {  //事件绑定
+           click: function () {
+               console.log(1);
+           },
+           keyup: function () {
+               console.log(this.value);
            }
    });
    console.log(vm);
@@ -120,3 +138,7 @@ vm：view-model视图模型（M、V层中间，也就是vue所要做的事）
 </script>
 
 style和class的绑定方式一样
+v-if会频繁触发重排重绘（适合不频繁切换状态）
+v-show适合频繁切换状态
+
+生命周期图
