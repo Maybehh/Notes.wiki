@@ -113,7 +113,7 @@ vm：view-model视图模型（M、V层中间，也就是vue所要做的事）
            myClass1: 'C345',
            ifClass: true, //结果是class="class1"
            ifClass: false, //结果是class  class没有值
-           ifShow: true/false, //v-show通过display:none来控制元素是否显示（一定存在），v-if是元素是否会存在
+           ifShow: true/false, //v-show通过display:none来控制元素是否显示（一定存在），v-if是元素是否会存在（会删除节点）
            m: [{title: "18"}, {title: "10"}],
            value: 123
        },
@@ -138,7 +138,7 @@ vm：view-model视图模型（M、V层中间，也就是vue所要做的事）
 </script>
 
 style和class的绑定方式一样
-v-if会频繁触发重排重绘（适合不频繁切换状态）（但好像display也会触发重排重绘，因此if和show都会触发重排重绘，看具体要求选择if还是show）
+v-if会频繁触发重排重绘（适合不频繁切换状态）（但好像display也会触发重排重绘，因此if和show都会触发重排重绘，看具体要求选择if还是show）删除节点和添加属性相比，添加属性的性能更高，因此更适用
 v-show适合频繁切换状态
 
 生命周期图
