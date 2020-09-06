@@ -67,7 +67,7 @@ v-once
     }
 </script>
 
-3、render函数（接近底层的方法，性能比较高）
+3、render函数（接近底层的方法，性能比较高）  //注意render函数中没有v-等指令
 var vm = new Vue({
      el: "#demo",
      render(createElement) {
@@ -86,3 +86,4 @@ var vm = new Vue({
          return dom;
      }
 })
+看render函数官方文档
