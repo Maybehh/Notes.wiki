@@ -1,0 +1,88 @@
+一、声明式渲染
+命令式编程：命令“机器”如何去做事情(how)，这样不管你想要的是什么(what)，它都会按照你的命令实现。
+声明式编程：告诉“机器”你想要的是什么(what)，让机器想出如何去做(how)
+
+二、vue指令
+指令是带有v-前缀的特殊属性。指令属性的值预期是单一javascript表达式
+v-text       v-html
+v-show       v-if
+v-else       v-else-if
+v-for        v-on
+v-bind       v-model
+v-pre        v-cloak
+v-once
+
+三、html模板  字符串模板  render函数
+1、html模板
+<div v-html="message"></div>
+<script> 
+    var vm = new Vue({
+        el: "#demo",
+        data: {
+            message: "<div>hello world</div>"
+        },
+        methods: {
+            add() {...}   //因为是直接绑定在vue实例上的，因此add函数中的this指向vue实例
+        }
+    })
+结果的结构是
+<div>
+   <div>hello world</div>    //会按html的结构渲染，没有v-html就只是一串字符串
+</div>
+
+2、字符串模板
+(1)<div id="demo">
+   <div v-bind:class="{vue1:id}"></div>
+   {{message}}
+   <div v-html="message"></div>
+</div>
+<script>
+   var vm = new Vue({
+      el: "#demo",
+      data: {
+          message: "<div>hello world{{id}}</div>",
+          id: "true"
+      },
+      template: `<div>
+                   hello world{{id}}
+                </div>`
+   }
+</script>
+则结果的结构是
+<div>hello world{{id}}</div>
+最终显示：hello worldtrue
+
+会把demo这个结构全部覆盖改用成template里的，然后按照vue的规则进行渲染
+
+(2)在script写模板
+<script type="x/template" id="template1">
+     <div v-bind:xx="xx">
+         hello world{{id}}
+     </div>
+</script>
+<script>
+    var vm = new Vue({
+         el: "#demo",
+         template: "#template1"
+    }
+</script>
+
+3、render函数（接近底层的方法，性能比较高）
+var vm = new Vue({
+     el: "#demo",
+     render(createElement) {
+         var dom = createElement("div", {
+             attrs: {
+                 id: "1"
+             },
+             class: {
+                 vue1: true,
+                 vue2: false
+             },
+             dompros: {   //该dom元素的innerHTML就是"<div>html</div>"，后面写再多也是无效的
+                 innerHTML: "<div>html</div>"
+             }
+         },["hello", createElement("p", ["world"])]);
+         return dom;
+     }
+})
