@@ -94,6 +94,7 @@ new Vue({
 会成功按缩写结构渲染（table内包裹my-component）
 
 四、组件内可以写数据
+(1)
 Vue.component("my-component", {
     template: `<div>我是一个组件{{count}}</div>`,
     data: function () {  //要写成函数的形式，局部，只在该组件内有效
@@ -102,3 +103,95 @@ Vue.component("my-component", {
        }
     }
 })
+
+(2)
+var data = {  //这样子data是全局变量，改变的count是data下的，因此会点击一个该组件所有的该组件都改变
+    count: 0;
+}
+Vue.component("my-component", {
+    template: `<div>
+    <button @click="count++">{{count}}</button>
+    </div>`,
+    data: function () {
+        return data;
+    }
+})
+
+五、自定义属性props
+<div id="demo">
+   <my-component :name="name"></my-component>
+</div>
+Vue.component("my-component", {
+    template: `<div>
+    <button @click="count++">{{count}}</button>
+    {{name}}
+    </div>`,
+    data: function () {
+        return {
+           count: 0;
+        }
+    },
+    props: ["name"]  //获取name
+    //设置权限的版本
+    props: {
+        name: {
+           type: String,  //限制必须是字符串类型
+           default: "llw",   //设置默认值（就算标签里没有写name属性也会自动加上的）
+           required: true  //必须在标签里写name属性，否则报错
+        }
+    }
+})
+
+new Vue({
+    el: "#demo",
+    data: {
+       name: "llw"  //设置name
+    }
+})
+
+六、避免获取props变量后直接添加使用渲染
+<div id="demo">
+   <button @click="clickShow">点击显示</button>
+   <my-component :name="num1" v-show="ifShow"></my-component> //点击隐藏后再点击出现会重新渲染，此时传0
+   <my-component :name="num2"></my-component>
+</div>
+Vue.component("my-component", {
+    template: `<div>
+    <button @click="name++">{{name}}</button>  //能执行但会报错，应该避免props获取变量后直接添加
+    </div>`,
+    data: function () {
+        return {
+           count: 0;
+        }
+    },
+    props: {
+        name: {
+           type: Number,
+           default: 0
+        }
+    }
+})
+
+new Vue({
+    el: "#demo",
+    data: {
+       num1: 0,
+       num2: 1,
+       ifShow: true
+    },
+    methods: {
+       clickShow: function () {
+           this.ifShow = !this.ifShow
+       }
+    }
+})
+
+改进：避免了直接获取props的属性后直接用作变量，也避免了重新渲染的问题
+<button @click="count++">{{count}}</button>
+data: function () {
+      return {
+         count: this.name;
+      }
+}
+
+七、
