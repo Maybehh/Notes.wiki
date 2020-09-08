@@ -266,3 +266,71 @@ div是父组件（vue实例所绑定的元素），两个my-component都是子�
 </script>
 
 2、slot
+(1)无内容
+<div id="demo">
+   <llw></llw>
+</div>
+<script>
+   Vue.component("llw", {
+      template: `
+         <div>
+           <slot>
+             <p>我是1p标签</p>
+             <p>我是2p标签</p>
+             <p>我是3p标签</p>
+           </slot>
+         </div>
+      `
+   })
+</script>
+当组件<llw></llw>里无内容时，会正常渲染（但不会渲染显示slot标签，slot里的内容会显示的）
+
+(2)有内容
+<div id="demo">
+   <llw>
+      <div>我是一个div</div>
+      <div>我是二个div</div>
+      <div>我是三个div</div>
+   </llw>
+</div>
+<script>
+   Vue.component("llw", {
+      template: `
+         <div>
+           <slot>
+             <p>我是1p标签</p>
+             <p>我是2p标签</p>
+             <p>我是3p标签</p>
+           </slot>
+         </div>
+      `
+   })
+</script>
+当组件<llw></llw>里有内容时，<llw></llw>里的内容会替换掉<slot>标签所有东西（包括slot标签）
+
+(3)变换顺序渲染
+<div id="demo">
+   <llw>
+      <div slot="one">我是一个div</div>
+      <div slot="three">我是二个div</div>
+      <div slot="two">我是三个div</div>
+   </llw>
+</div>
+<script>
+   Vue.component("llw", {
+      template: `
+         <div>
+           <slot name="one">
+             <p>我是1p标签</p>
+           </slot>
+           <slot name="two">
+             <p>我是2p标签</p>
+           </slot>
+           <slot name="three">
+             <p>我是3p标签</p>
+           </slot>
+         </div>
+      `
+   })
+</script>
+<div slot="one">会替换<slot name="one">里的东西（先渲染template，然后看组件是否有内容，再进行替换）
