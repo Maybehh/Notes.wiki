@@ -186,7 +186,7 @@ new Vue({
     }
 })
 
-改进：避免了直接获取props的属性后直接用作变量，也避免了重新渲染的问题
+改进：避免了直接获取props的属性后直接用作变量（即不要改props获得的属性值），也避免了重新渲染的问题
 <button @click="count++">{{count}}</button>
 data: function () {
       return {
@@ -194,4 +194,75 @@ data: function () {
       }
 }
 
-七、
+七、父子组件及其传值
+<div id="demo">
+   <my-component :name="num1" v-show="ifShow"></my-component>
+   <my-component :name="num2" v-show="ifShow"></my-component>
+</div>
+
+div是父组件（vue实例所绑定的元素），两个my-component都是子组件
+
+(1)父组件传子组件值（通过props）
+(2)子组件传父组件值（通过自定义事件）
+<div id="demo">
+   {{total}}
+   <llw v-on:addtotal="add"></llw>
+   <llw v-on:addtotal="add"></llw>
+</div>
+<script>
+    Vue.component("llw", {
+         template: `<div>
+                        <button @click="addCount">{{count}}</button>
+                    </div>`,
+         data: function () {
+             return {
+                 count: 0
+             }
+         },
+         methods: {
+              addCount() {
+                 this.count++;
+                 this.$emit("addtotal");  //触发addtotal事件，不能addTotal，会被认为是驼峰式，解析成属性就变成了add-total了
+              }
+         }
+    })
+   
+    new Vue({
+         el: "#demo",
+         data: {
+             total: 0
+         },
+         methods: {
+             add() {
+                this.total++;
+             }
+         }
+    })
+</script>
+
+(3)渲染dom节点
+1、麻烦的方式：
+<div id="demo">
+   <llw name="<div>我是div</div>"></llw>
+</div>
+<script>
+    Vue.component("llw", {
+         template: `
+             <div v-html="name">
+                <p>我是1p标签</p>
+                <p>我是2p标签</p>
+                <p>我是3p标签</p>
+             </div>
+          `,
+         props: ["name"]
+    })
+
+    new Vue({
+        el: "#demo",
+        data: {
+            total: 0
+        }
+    })
+</script>
+
+2、slot
