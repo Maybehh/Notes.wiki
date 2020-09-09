@@ -29,7 +29,7 @@ function resolve(dir) {
    })
 
 (2)在router文件夹的index.js下写所有组件
-在main.js写import router from './router'
+在main.js写import router from './router' //import的文件会执行然后获得export出来的
 
 router文件夹的index.js：
 import Vue from 'vue';
@@ -47,4 +47,3 @@ var router = new vueRouter({
 })
 
 export default router;
-
