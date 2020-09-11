@@ -150,7 +150,7 @@ user.vue
 routes: [{
    path: '/',
    name: 'home',
-   meta: {  //注意有子路由的要精确给子路由设置meta
+   meta: {  //注意有子路由的要精确应该给子路由设置meta
       index: 0
    },
    component: home
@@ -159,6 +159,83 @@ routes: [{
 路由改变meta就会变
 
 App.vue:
+data() {
+   return { 
+      msg: 'llw',
+      name: 'left'
+   }
+}
 watch: {
-   this.$route() {
-      
+   $route(to, from) {  //监测url
+      if(to.meta.index < from.meta.index) {
+         this.name = 'right';
+      }else {
+         this.name = 'left';
+      }
+   }
+}
+
+七、路由栈
+1、$router
+methods() {
+   go() {
+      this.$router.forward();
+   },
+   back() {
+      this.$router.back();
+   },
+   push() {
+      this.$router.push('/about');
+   },
+   replace() { //替换当前路由
+      this.$router.replace('/user');
+   }
+}
+   
+八、钩子函数$router
+1、全局
+var router = new vueRouter({
+   routes: [{
+       
+});
+router.beforeEach(function(to, from, next){
+   if(to.meta.login) {  //要跳转的得有login才能判断跳转
+      next();  //有next()才会有跳转，不写就不会跳转
+   }else {
+      next('/about');  //跳转到/about
+   }
+})
+
+2、局部
+在路由里写
+var router = new vueRouter({
+   routes: [{
+      path: '/about',
+      component: about,
+      beforeEnter(to, from, next) {
+         next();  //允许其他页面可以跳转到about页面
+      } 
+   }]
+});
+
+3、在组件里写
+export default {
+   beforeRouteEnter(to, from, next) {  //因为是在组件创建之前执行的，因此找不到this，通过传回调函数给next来访问组件实例，在导航变化时执行回调，把组件实例作为回调方法的参数
+      next(vm => {  //vm是当前组件的实例
+          console.log(vm);
+      })
+   }
+}
+
+九、渲染两个不同的组件
+<router-view name="slider"></router-view>
+<router-view></router-view>
+
+在routes: [{
+   path: '/about',
+   ...,
+   components: {
+      slider: slider,  //有name会自动匹配相应的组件
+      default: about   //没有写name的默认会渲染default的about组件
+   }
+}]
