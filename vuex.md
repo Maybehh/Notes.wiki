@@ -65,4 +65,244 @@ export default {
     }
 }
 
-4、
+4、改state
+var store = new Vue.Store({
+    state: {
+       count: 100;
+    },
+    mutations: {
+       addMutations(state, payload) { //是上面的局部的state
+           state.count += payload.a;
+       }
+    }
+})
+
+组件里：
+export default {
+  methods: {
+      add() {
+        this.$store.commit('addMutations', {a: 5})
+      }
+  }
+}
+
+5、mutations里面写的函数必须是同步的，才可以正确跟踪
+
+6、actions实现异步函数提交
+组件里：
+export default {
+  methods: {
+      add() {
+        this.$store.dispatch('addActions')
+      }
+  }
+}
+
+store文件下的index.js
+var store = new Vue.Store({
+    state: {
+       count: 100;
+    },
+    mutations: {
+       addMutations(state, payload) { //是上面的局部的state
+           state.count += payload.a;
+       }
+    },
+    actions: {
+       addActions(context) {
+           setTimeout(() => {
+              context.commit('addMutations', {a: 5});
+              context.dispatch('ajaxAction', {name: 'llw'});  //再触发一次异步请求
+           }, 1000)
+       },
+       ajaxAction(context, obj) {
+           console.log(obj);
+       }
+    }
+})
+
+7、getters
+store文件下的index.js
+var store = new Vue.Store({
+    state: {
+       count: 100;
+    },
+    getters: {
+       filterCount(state) {
+          return state.count > 220 ? 220 : state.count
+       }
+    }
+})
+
+组件中
+<span>{{num}}</span>
+<script>
+export default {
+  computed: {
+      num() {
+         return this.$store.getters.filterCount
+      }
+  },
+  methods: {
+      add() {
+        this.$store.dispatch('addActions')
+      }
+  }
+}
+</script>
+
+六、辅助函数
+1、mapState
+在组件中：
+import {mapState} from 'vuex'  //mapstate()后返回一个对象
+(1)
+export default {
+   computed: mapState({
+      num: 'count'  //会去state中获取count后赋给num
+   })
+}
+
+(2)
+export default {
+   computed: mapState({
+      num(state) { //是该页面中的唯一的那个state
+         return state.count + 100;
+      }
+   })
+}
+
+(3)
+export default {
+   computed: mapState({
+      count: 'count'  //获取state里的count赋给该组件的count变量
+   })
+}
+
+(4)
+export default {
+   computed: mapState(['count', 'list'])  //获取state里的count赋给该组件的count变量
+}
+
+2、...
+export default {
+   computed: {
+      ...mapState(['count']),  //把mapState()后的对象里的属性放到computed中
+      name() {}
+   }
+}
+
+3、mapGetters
+import {mapState, mapGetters} from 'vuex'
+export default {
+   computed: {
+      ...mapState(['count']),
+      ...mapGetters(['filterCount'])
+   }
+}
+
+4、mapMutations
+export default {
+   methods: {
+      ...mapMutations({
+          de: 'deMutations'
+      })
+   }
+}
+
+传参就只能是de去传参了
+@click="de({n: 20})"
+
+5、mapActions
+export default {
+   methods: {
+      ...mapMutations({
+          de: 'deMutations'
+      }),
+      ...mapActions({
+          add: 'addActions'
+      })
+   }
+}
+
+七、实例
+以往传数据是需要一父多子组件之间配合后相互传来传去，比较复杂
+
+使用vuex就会比较方便
+
+八、axios //get后返回promise对象
+store的index.js中：（要先npm i axios --save）
+import axios from 'axios'
+var store = new Vue.Store({
+    state: {
+       list: []
+    },
+    mutations: {
+       listMutations(state, list) {
+           state.list = list
+       }
+    },
+    actions: {
+       addActions(context) {
+           setTimeout(() => {
+              context.commit('addMutations', {a: 5});
+              context.dispatch('ajaxAction', {name: 'llw'});  //再触发一次异步请求
+           }, 1000)
+       },
+       ajaxAction(context, obj) {
+           console.log(obj);
+       },
+       getList({commit}) {
+          axios.get('...').then(function (data) {
+              commit('listMutations', data.data);
+          })
+       }
+    }
+})
+
+组件里：
+<li v-for="item in listData" ...></li>
+
+computed: {
+    listData() {
+        return this.$store.state.list
+    }
+},
+created() {
+    this.$store.dispatch('getList');
+}
+
+九、模块化
+store的index.js
+var selectModule = {   //一个组件中所用的store模块
+    state: {...},
+    mutations: {...},
+    actions: {...}
+}
+
+在store中：
+var store = new Vue.Store({
+    modules: {
+       a: selectModule,
+       b: ....
+       c: ....
+    }
+})
+
+在组件中：
+获取需要改为：
+computed: {
+   listData() {
+       return this.$store.state.a.list
+   }
+}
+
+触发mutations不用改，因为触发时所用数据state是局部的对应相应组件store模块里的state
+
+十、分离文件
+把每个组件的store模块放在一个独立的js文件(store文件夹下)后导出
+import axios from 'axios'
+var selectModule = new Vue.Store({});
+export default selectModule;
+
+在store的index.js
+import selectModule from './selectModule'
