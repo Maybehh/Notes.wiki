@@ -7,8 +7,8 @@ var event = require('event');
 var event1 = new event();
 
 (1)on：添加事件
-event1.on('call', function() {
-   console.log('calling1');
+event1.on('call', function(name, age) {
+   console.log('calling1', name, age);
 })
 event1.on('call', function() {
    console.log('calling2');
@@ -20,7 +20,7 @@ event1.on('show', function() {
    console.log('show');
 })
 
-event1.emit('call');  //会依次执行call事件队列里的函数，即打印calling1, calling2, calling3
+event1.emit('call', 'lw', '18');  //会依次执行call事件队列里的函数，即打印calling1, calling2, calling3
 event1.emit('show');
 
 (2)once：添加只触发一次的事件
@@ -55,7 +55,19 @@ function eventEmitter() {
 }
 
 eventEmitter.prototype.on = function (eventname, cb) {
-    
+    if(!this.eventList[eventname]) {
+         this.eventList[eventname] = [];
+    }
+    this.eventList[eventname].push(cb);
+}
+
+eventEmitter.prototype.emit = function (eventname, ...arg) {
+    //var arg = Array.prototype.slice.call(arguments, 1);
+    var arr = this.eventList[eventname];
+    var self = this;
+    arr.forEach(function (item) {
+        item.apply(self, arg);
+    }
 }
 
 
