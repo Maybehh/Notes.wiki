@@ -139,3 +139,73 @@ fs.readdir('./dir2', function(err, data) {
    })
 })
 (4)fs.readdirSync(path[, options])
+
+3、遍历
+var fs = require('fs');
+
+function bfs(dirPath) {
+    var state = fs.statSync(dirPath);
+    if(state.isFile()) {
+       console.log(dirPath);
+       return;
+    }
+    if(!state.isDirectory()) {
+       return;
+    }
+    fs.readdir(dirPath, function (err, data) {
+       data.forEach((item) => {
+            bfs(dirPath + '/' + item);
+       })
+    })
+}
+
+bfs('./dir');
+
+4、流操作
+(1)fs.createReadStream(path[, options])
+(2)fs.createWriteStream(path[, options])
+
+var rs = fs.createReadStream('./index.txt', {start: 10, end: 20, encoding: 'utf-8'); //三位为一个汉字，因此不是3的整数倍就会有乱码
+
+rs.on('data', function (data) {  //一块一块读取，大概是64k一块，即每读64k触发一次事件
+   console.log(data);
+})
+
+rs.on('end', function () {  //全部读结束后才触发，整个过程只会触发一次
+   console.log('end');
+})
+
+var chunk = '';
+rs.on('readable', function () {  //有数据就触发，也是大概读64k触发一次
+   var data = rs.read();  //需要自己手动读取
+   if(data) {
+       chunk += data;
+   }
+})
+
+(3)rs.pause()和rs.resume()
+rs.on('data', function (data) {
+   console.log(data);
+})
+rs.pause();
+setTimeout(function () {
+   rs.resume();
+}, 1000);
+
+(4)读写
+var rs = fs.createReadStream('./index.txt');
+var ws = fs.createWriteStream('./dest.txt', {
+     defaultEncoding: 'utf-8',
+     flags: 'a'   //不会覆盖，会接着写在后面
+});
+//原始写法
+rs.on('data', function (data) {
+   ws.write(data);
+})
+rs.on('end', function () {
+    ws.end();
+})
+//提供方法
+rs.pipe(ws);
+
+(5)watch
