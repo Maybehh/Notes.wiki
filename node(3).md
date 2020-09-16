@@ -115,4 +115,14 @@ var server = http.createServer(function (req, res) {
     }
 })
 
+function render(fileName, res) {
+    fs.readFile('./views/' + fileName, function (err, data) {
+        if(err) {
+            res.statusCode = 500;
+            res.end('500');
+        }
+        res.end(data);
+    })
+}
+
 12、<a href="/taobao"></a>  //    /taobao是该项目根目录下的taobao  目录结构是web/view/index....等html文件，即会变成web/taobao，在web开启了node服务器，就变成了localhost:3000/taobao，再经过解析
