@@ -209,3 +209,25 @@ rs.on('end', function () {
 rs.pipe(ws);
 
 (5)watch
+fs.watch('./data.txt', 'utf-8', function (eventname, data) {
+   console.log(eventname, data);  //改变就是change data.txt
+})
+
+改变会触发一次，保存操作也会触发一次，因此整个修改过程中不会触发，当保存后会打印两个change data.txt
+
+(6)前缀插件 autoprefixer
+var fs = require('fs');
+var postcss = require('postcss');
+var autoprefixer = require('autoprefixer');
+
+fs.watch('./index.css', function (eventname) {
+   fs.readFile('index.css', (err, css) => { 
+      postcss([autoprefixer])
+          .process(css)
+          .then(result => {   //把result.css写到新的dest.css里
+              fs.writeFile('./dest.css', result.css, function () {
+                   console.log('success');
+              })
+          })
+   })
+})
