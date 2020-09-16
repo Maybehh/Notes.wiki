@@ -89,9 +89,30 @@ var app = new epx();
 app.use('/taobao', function (req, res) {
     render('taobao.html', res);
 })
-app.use('/taobao', function (req, res) {
-    render('taobao.html', res);
+app.use('/baidu', function (req, res) {
+    render('baidu.html', res);
 })
-app.use('/taobao', function (req, res) {
-    render('taobao.html', res);
+app.use('/form', function (req, res) {
+    render('form.html', res);
 })
+app.use('/index', function (req, res) {
+    render('index.html', res);
+})
+app.use('/api', function (req, res) {
+    var query = req.query || {};
+    if(query.user === 'llw' && query.pd === '123456') {
+       res.end('login success')
+    }else {
+       res.end('login fail')
+    }
+})
+var server = http.createServer(function (req, res) {
+    if(app.handle(req, res)) {
+        return;
+    }else {
+       res.end('404');
+       res.statusCode = 404;
+    }
+})
+
+12、<a href="/taobao"></a>  //    /taobao是该项目根目录下的taobao  目录结构是web/view/index....等html文件，即会变成web/taobao，在web开启了node服务器，就变成了localhost:3000/taobao，再经过解析
