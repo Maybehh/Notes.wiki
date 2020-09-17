@@ -126,3 +126,107 @@ function render(fileName, res) {
 }
 
 12、<a href="/taobao"></a>  //    /taobao是该项目根目录下的taobao  目录结构是web/view/index....等html文件，即会变成web/taobao，在web开启了node服务器，就变成了localhost:3000/taobao，再经过解析
+
+13、引入静态文件（css，js等）
+在node中引入css等文件也是发一个请求的（也是一个路由，在html中写link时会发请求，没有请求到就不会引入）
+html中：
+<link href="/bootstrap.css'></link>
+
+index.js下：
+var regExp = /(\.js|css)$/;
+var server = http.createServer(function (req, res) {
+    if(regExp.test(req.pathName)) {
+        serverStatic(req, res);
+        return;   //得return
+    }
+}
+
+function serverStatic(req, res) {
+    fs.readFile(path.join(__dirname, 'static', req.pathName), function (err, data) {
+      if(err) {
+          res.statusCode = 500;
+          res.end('500');
+      }
+      res.end(data);
+    });
+}
+
+不使用流：读取会占内存，文件过大时会占用内存（流的话读取一块后就会释放内存再去读）
+var rs = fs.createReadStream(path.join(__dirname, 'static', req.pathName));
+rs.pipe(res); //res继承了writeStream
+
+14、模拟数据
+var user = module.exports = {};
+function delay(ms) {
+   return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+var lsit = [{
+   user: 'llw',
+   pd: '123456'
+}, {
+   user: 'llw2',
+   pd: '123456'
+}]
+
+user.ifAccount = function (account) {
+   return delay(500).then(function () {
+       for(var i = 0; i < list.length; i++) {
+           if(list[i].user === account) {
+               return list[i].pd
+           }
+       }
+       return false;
+   }
+}
+
+在apiRoute.js中调用：
+var user = require('../aql/user');
+function apiRoute(req, res) {
+    var query = req.query || {};
+    user.ifAccount(query, user).then(function (password) {
+        if(password === query.pd) {
+             res.setHeader('location', '/index');
+             res.statusCode = 302;
+             res.end();
+        }else {
+             res.end('password is wrong');
+        }
+    })
+}
+
+15、cookie
+function parseCookie(req, res) {
+   var cookie = req.headers['cookie'];
+   req.cookie = cookie ? cookie.split(';').reduce(function(ret, item) {
+       var arr = item.split('=');
+       ret[arr[0].trim()] = arr[1].trim();
+       return ret;
+   }, {}) : {};
+}
+
+var server = http.createServer(function (req, res) {
+    parseCoookie(req, res);
+}
+
+indexRoute.js：
+function indexRoute(req, res) {
+    if(req.cookie['duyi']) {
+       render('index.html', res);
+       return;
+    }
+    res.statusCode = 302;
+    res.setHeader('location', '/form');
+    res.end();   //记得要end()，不end()的话在请求其他路由时会一直加载无法请求（url不会变，因此也就请求不到）
+}
+
+user.ifAccount(query, user).then(function (password) {
+        if(password === query.pd) {
+             res.setHeader('location', '/index');
+             res.setHeader('Set-Cookie', 'duyi=123456');
+             res.statusCode = 302;
+             res.end();
+        }else {
+             res.end('password is wrong');
+        }
+})
