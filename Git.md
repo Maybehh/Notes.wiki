@@ -53,10 +53,11 @@ git reset --mixed HEAD~1（回退部分到当前版本add之前）
 14、比较工作区与本地版本库中最近一次commit的内容  git diff HEAD
 15、比较暂存区与本地版本库中最近一次commit的内容  git diff -- cached
 16、比较两个commit之间的差异  git diff <commit-id> <commit-id>
+git diff master../...demo01 比较master和demo01两个分支的不同
 17、查看分支 git branch（本地）
 18、创建新分支 git branch <name> （该分支和当前所在分支具有相同的内容）
 19、切换分支 git checkout <name> 
-20、创建并切换分支 git checkout –b <name>
+20、创建并切换分支 git checkout –b <name>（是在当前分支下创建分支，比如当前在demo01下，则git checkout -b demo02的这个demo02分支是在demo01的基础上创建的（demo02位置是隶属于demo01分支））
 21、删除本地分支 git branch –d <name>
 22、删除远程分支 git push -d <origin> <branch>
 23、无冲突合并 git merge <branch>（当前分支合并<branch>分支）      Icode操作
