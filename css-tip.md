@@ -6,6 +6,7 @@
 3、属性百分数的根据
 text-indent：根据父元素的宽度
 font-size：根据父元素的font-size
+vertical-align: 根据本元素的line-height
 其他属性的都是根据自己的font-size属性的值来百分比
 
 4、继承一般都是继承计算值
