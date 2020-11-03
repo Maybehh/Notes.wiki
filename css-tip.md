@@ -8,6 +8,8 @@ text-indent：根据父元素的宽度
 font-size：根据父元素的font-size
 vertical-align: 根据本元素的line-height
 其他属性的都是根据自己的font-size属性的值来百分比
+上下外边距是根据父元素的width而不是height
 
 4、继承一般都是继承计算值
 line-height: 1; 继承的就是1而不是计算值，继承的元素（即当前元素）的line-height是根据自己的font-size缩放的（1就是一样大小缩放）
+
