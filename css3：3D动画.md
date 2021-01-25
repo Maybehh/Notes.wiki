@@ -32,7 +32,7 @@ translateZ()后的景深不变
 
 注意：当有多个变形元素时，第一种只有一个透视点（在第一个那里），第二种每一个变形元素都有一个透视点(视点perspective-origin)，因此绘制的结果不同
 
-五、backface-visibility: visible | hidden   在元素运动过程中，能否展示元素的背面
+五、backface-visibility: visible | hidden   在元素运动过程中，能否展示元素的背面（能否通过背面看到前面的内容，即透不透明，玻璃和木板的区别）
 
 六、3d变化是二人转：元素在转，坐标轴其实也在转
 eg:两个相同的元素, 其中一个设置了rotateY(180deg), 然后同时设置translateZ(100px)；这时, 他们在空间的距离是200px, 而不是0;
