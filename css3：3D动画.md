@@ -16,6 +16,8 @@ perspective: 600px ;默认值none
 
 translateZ()后的景深不变
 
+0和负值无效
+
 三、perspective-origin:默认值是50% 50% 即从中间看物体
 可以变换角度，perspective-origin: top等
 
