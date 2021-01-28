@@ -339,3 +339,20 @@ $('div').get(0)获取jquery对象（类数组）中的0索引，并返回该dom�
 $('li').pushStack($('li:eq(0)'))把li:eq(0)压入到栈中，然后返回li:eq(0)这个jQuery对象
 ret.prevObject = this;
 return ret;
+
+三十五、原始书写格式
+即window.onload = function () {}
+1、$(document).ready(function () {
+    $('div').addClass('div');
+});
+在document准备好时执行函数
+
+2、$().ready(function () {
+    $('div').addClass('div');
+});
+1的简写格式
+
+3、$(function () {
+    $('div').addClass('div');
+});
+另一种简写
