@@ -36,6 +36,8 @@ $('li').find('p') 在li中找p，修改的是p
 
 $('li').eq(1).is('.demo') 判断li中第二个li是不是带类名demo
 
+返回的至少是一个空的对象，不会返回undefined或null
+
 二、函数式写法（在原型上添加了一系列方法，调用一次后返回的是对象，因此可以再链式调用）
 $('li').eq(1).css().html()
 $('li').eq(1).click(function () {
