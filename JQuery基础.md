@@ -32,6 +32,8 @@ $('ul>li:nth-last-of-type(even)')
 $('ul:nth-last-of-type(2n+1)')
 $('ul:only-of-type')
 
+$('li').filter(object) object是jq对象，以匹配当前元素
+$('li').filter(element) dom元素，以匹配当前元素
 $('li').filter('.demo') 筛选有demo类名的li
 $('li').filter(function (index) {  //返回true才会筛选出来
     return index % 3 == 0;
@@ -290,9 +292,10 @@ $('li')（第一层选出来的）默认是从document选出来的
 $(document)jquery对象中没有prevObject属性
 
 二十五、
-siblings()当前元素节点的所有兄弟节点
+siblings()当前元素节点的所有兄弟节点（不包括自己）
 prevAll()当前元素节点前面的所有兄弟节点
 nextAll()当前元素节点后面的所有兄弟节点
+eq(-8)为倒数第8个
 
 $('li:eq(2)').prevUntil($('li:eq(0)')).css();  选中$('li:eq(0)')和$('li:eq(2)')之间的所有元素，即
 $('li:eq(1)')设置css
