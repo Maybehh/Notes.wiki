@@ -63,6 +63,17 @@ $('[class*=tool]')
 $('[src][type]') 复合属性
 $('[class][class^=tool][class*=lang]') 同时满足多个要求
 
+表单：
+$(':input') 可以选择<input>, <textarea>, <select>(不会选中option), <button>
+$(':text') 匹配所有的单行文本框，和input[type='text']一样
+类似的有其他input的type: :password/:radio/:checkbox/:image/:reset/:button/:file
+
+表单状态：
+$(':enabled')
+$(':disabled')
+$(':checked') 也会把selected选中，如果是select中的只会选中option
+$(':selected') 只会选中option
+
 返回的至少是一个空的对象，不会返回undefined或null
 
 选取出来的顺序都是按照html文档里的顺序
@@ -387,3 +398,10 @@ return ret;
     $('div').addClass('div');
 });
 另一种简写
+
+三十六、find()和children()
+1、$('aside').find('.javascript');  //找包含在aside标签里含有的类名为javascript的子或孙子元素，并返回后代元素的集合
+2、$('aside').children('.javascript');  //找包含在aside标签里含有的类名为javascript的子元素(只有子元素)，并返回子元素的集合
+3、dom.parent()返回dom的父元素（返回的同样是一个类数组）
+
+三十七、jq有隐式迭代，在对一个类数组使用方法会对类数组中的每个元素使用方法
