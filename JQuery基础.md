@@ -12,6 +12,7 @@ $('div').attr()会默认找获取的第一个(索引0)div的attr(..)
 $(null/undefined)返回的是空的jquery对象
 $(function(){})会执行函数
 
+$('p, div, span')将每一个选择器匹配到的元素合并后一起返回，顺序是按照html里的元素顺序依次选取而不是按照$()里写的选取顺序 多项选择器
 $('p', '#demo')找#demo下的p
 
 $('ul>li:first') ul下的第一个li
