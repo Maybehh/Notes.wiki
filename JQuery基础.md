@@ -422,3 +422,5 @@ return ret;
 三十九、键盘事件
 1、$(document).keydown()/.keyup()/.keypress()
 得获得焦点的元素进行相关操作才能触发相应事件，document是文档，你所有操作在当前文档进行的（你在当前文档代表文档已聚焦）都会触发相应事件
+2、先keydown后keypress
+3、三者区别见csdn收藏
