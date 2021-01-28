@@ -408,3 +408,17 @@ return ret;
 3、dom.parent()返回dom的父元素（返回的同样是一个类数组）
 
 三十七、jq有隐式迭代，在对一个类数组使用方法会对类数组中的每个元素使用方法
+
+三十八、鼠标事件
+1、双击会触发单击和双击事件
+2、mouseup等是对左键点击来说的（键盘或鼠标）
+3、hover([over,] out) 第一个函数是鼠标进入的触发函数，第二个是鼠标离开的触发函数
+4、mouseover和mouseout 鼠标进入或移出指定元素及其子元素时触发
+   mouseenter和mouseleave则不会
+5、mousemove 元素上移动即有
+6、scroll 中间滚轮 
+   $('div').scroll(function () {}) 在div上滚动（不一定滚轮，拖动滚动条也可以）
+
+三十九、键盘事件
+1、$(document).keydown()/.keyup()/.keypress()
+得获得焦点的元素进行相关操作才能触发相应事件，document是文档，你所有操作在当前文档进行的（你在当前文档代表文档已聚焦）都会触发相应事件
