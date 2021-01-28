@@ -17,12 +17,20 @@ $('p', '#demo')找#demo下的p
 
 $('ul>li:nth-child(2)')
 $('ul>li:nth-last-child(2)')
+$('ul>li:nth-last-child(even)')
 $('ul>li:only-child')
 $('ul>li:first-child') ul下的第一个li
 $('ul>li:last-child') ul下的最后一个li
 $('ul>li:eq(2)') ul下的第三个li（索引从0开始） $('li').eq(1) li中第二个li
 $('ul>li:odd') ul下的奇数索引li  $('li').odd() 无这种方法
 $('ul>li:even') ul下的偶数索引li
+
+$('ul:first-of-type')
+$('ul:last-of-type')
+$('ul:nth-of-type(2)')
+$('ul>li:nth-last-of-type(even)')
+$('ul:nth-last-of-type(2n+1)')
+$('ul:only-of-type')
 
 $('li').filter('.demo') 筛选有demo类名的li
 $('li').filter(function (index) {  //返回true才会筛选出来
