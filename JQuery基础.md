@@ -15,8 +15,11 @@ $(function(){})会执行函数
 $('p, div, span')将每一个选择器匹配到的元素合并后一起返回，顺序是按照html里的元素顺序依次选取而不是按照$()里写的选取顺序 多项选择器
 $('p', '#demo')找#demo下的p
 
-$('ul>li:first') ul下的第一个li
-$('ul>li:last') ul下的最后一个li
+$('ul>li:nth-child(2)')
+$('ul>li:nth-last-child(2)')
+$('ul>li:only-child')
+$('ul>li:first-child') ul下的第一个li
+$('ul>li:last-child') ul下的最后一个li
 $('ul>li:eq(2)') ul下的第三个li（索引从0开始） $('li').eq(1) li中第二个li
 $('ul>li:odd') ul下的奇数索引li  $('li').odd() 无这种方法
 $('ul>li:even') ul下的偶数索引li
@@ -38,6 +41,19 @@ $('li').find('p') 在li中找p，修改的是p
 $('li').eq(1).is('.demo') 判断li中第二个li是不是带类名demo
 
 $('*')通配符选择器
+
+层级选择器：（还有后代和直接后代两个一起）
+$('p + span') 紧接span兄弟  next选择器
+$('p ~ span') 后所有span兄弟
+属性选择器：
+$('[class]') 属性名选择器
+$('[class=tool]') 属性值选择器
+$('[class!=tool]') 非属性值选择器
+$('[class^=tool]')
+$('[class$=tool]')
+$('[class*=tool]')
+$('[src][type]') 复合属性
+$('[class][class^=tool][class*=lang]') 同时满足多个要求
 
 返回的至少是一个空的对象，不会返回undefined或null
 
