@@ -8,8 +8,10 @@ $('#demo').animate({left: 300px}, 1000, 'swing', function () {
    $(this).animate({top: 300px}, 1000, 'swing');
 })
 
+链式执行是会一步一步执行，会等当前的执行完成（如动画会等动画完成，delay会等待相应的时间）再继续执行后续的链式
+
 二、stop() 不传参数默认两个都是false， 未传的参数默认是false
-例：$('#demo').animate({left: 300px}, 1000, 'swing').animate({top: 300px}, 1000, 'swing');
+例：$('#demo').animate({left: '300px'}, 1000, 'swing').animate({top: '300px'}, 1000, 'swing');
 $(document).click(function () {
    //第一个参数：是否停止后续所有运动， false：不停止，继续运动   true：停止后续运动
    //第二个参数：是否立即到达当前目标点， false：不到达 true：到达
