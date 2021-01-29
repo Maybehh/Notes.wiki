@@ -428,3 +428,18 @@ return ret;
 四十、resize()
 当调整浏览器窗口的大小时，发生resize事件，绑定在window上
 $(window).resize()
+
+四十一、focus()和blur()
+
+四十二、change() value改变触发（确定输入后才会改变value，根据具体的input类型确定其value改变的时机)
+
+四十三、select()
+输入框(textarea和input)可选文本被选中后触发
+
+四十四、submit()
+1、form表单里的input type='button' 没有提交功能，而<button>和input type='submit'有
+
+$('form').submit(function () {return false;}); //返回假值就无法提交了
+$('input[type=button]').click(function () {$('form').submit();}); //这样子input type='button' 就有提交功能
+
+
