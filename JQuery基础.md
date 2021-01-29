@@ -424,3 +424,7 @@ return ret;
 得获得焦点的元素进行相关操作才能触发相应事件，document是文档，你所有操作在当前文档进行的（你在当前文档代表文档已聚焦）都会触发相应事件
 2、先keydown后keypress
 3、三者区别见csdn收藏
+
+四十、resize()
+当调整浏览器窗口的大小时，发生resize事件，绑定在window上
+$(window).resize()
