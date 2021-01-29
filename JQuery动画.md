@@ -36,3 +36,7 @@ $(document).click(function () {
 
 六、fadeIn()和fadeOut() 淡入和淡出，参数可以传变化时间 改变opacity
 七、fadeToggle()
+八、show(1000) show('slow') show('fast') 从左上角出现和消失
+slow大概600ms
+九、hide()
+十、toggle()：在show()和hide()之间切换
