@@ -8,6 +8,13 @@ ajax引擎在客户端运行，承担了一部分本来由服务器承担的工�
 安全问题  ajax暴露了与服务器交互的细节
 对搜索引擎的支持比较弱
 
-3、转换数据也可用eval
+3、转换数据也可用eval 不推荐
 eval("(" + xhr.responseText + ")");
 会把内容转换成js可识别的形式
+
+四、跨域
+同源：域名、协议、端口都相同
+1、跨域资源共享CORS
+2、jsonp
+3、document.domain
+4、window.name
