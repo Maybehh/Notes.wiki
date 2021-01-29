@@ -191,6 +191,10 @@ $('<div class="item">div3</div>')创建了一个div元素
 事件绑定在.wrapper上，因此动态添加的div点击也可以执行
 但如果绑定在单独.item上，则新增加的div无法执行点击事件
 
+可一次绑定多个事件：
+$('div').on({mouseout: function(){}},{mouseover: function(){}}, 'a');
+//两个事件的事件源都是a标签，事件源只能写一个元素，不存在组合事件源
+
 2、解除绑定off()
 $('.item').off('click');
 $('.wrapper').on('click', '.item', function(e) {})
@@ -442,4 +446,8 @@ $(window).resize()
 $('form').submit(function () {return false;}); //返回假值就无法提交了
 $('input[type=button]').click(function () {$('form').submit();}); //这样子input type='button' 就有提交功能
 
+四十五、live()现已删除，性能消耗大
+1、动态js加进去的元素对其绑定事件.mouseover()等是无效的，必须是html里写有的元素
+解决方法：使用live绑定
+2、后推出了on方法.on('mouseover', 'a', function() {}) 利用第二个参数事件源即可为动态添加的元素加上处理事件（不是直接绑定在新添加的元素上的，而是通过事件源触发事件，on的绑定元素还是html中有写的）
 
