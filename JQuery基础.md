@@ -209,6 +209,11 @@ $('.wrapper').on('click', '.item1', a);
 $('.wrapper').on('click', '.item1', b);
 $('.wrapper').off('click', '.item1', a);
 
+3、jq事件绑定都是dom2级
+绑定执行顺序：自身绑定的优先于事件源绑定   on('click')绑定和click()绑定优先级一样，谁先绑定谁先执行
+
+4、匿名绑定函数无法解绑该函数，只能通过全部解绑来解绑该函数
+
 十四、one()
 $('.wrapper').one('click', '.item1', a); 绑定后只监听一次后就解绑
 
