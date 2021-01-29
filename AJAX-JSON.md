@@ -18,3 +18,5 @@ eval("(" + xhr.responseText + ")");
 2、jsonp
 3、document.domain
 4、window.name
+
+5、src和href都可以跨域访问
