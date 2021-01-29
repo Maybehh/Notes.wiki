@@ -20,3 +20,9 @@ eval("(" + xhr.responseText + ")");
 4、window.name
 
 5、src和href都可以跨域访问
+6、封装
+function getJSONP (url, callback) {
+   if(!url) {
+      return;
+   }
+}
