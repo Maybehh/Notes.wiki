@@ -4,6 +4,7 @@
 
 二、一些属性
 1、autoplay 自动播放
+谷歌对video不会自动播放
 <audio src="成都.mp3" autoplay></audio>
 
 2、controls 设置控件
@@ -19,9 +20,14 @@ auto 浏览器应当加载它认为适量的媒体内容
 4、loop 是否循环播放音/视频
 <audio src="成都.mp3" autoplay controls loop preload="auto"></audio>
 
-5、poster (video 独有)
+5、poster (video 独有，只有在视频刚加载未播放的时候才会出现，视频播放后不管怎么调都不会出现)
 当视频不可用时，使用一张图片替代，否则是空白（而且该属性设置的图片作为视频开始前的封面，不管视频是否有效，都是作为封面）
 <video src="成都.mp4" poster="封面.jpg" controls></video>
+
+6、width、height单独设置一个会成比例缩放，都设置会根据设定决定video的大小，但视频的比例不会变，会根据实际增加空白等，视频始终处于中间位置
+
+7、muted: 规定视频的音频输出应该被静音
+谷歌video加了该属性后autoplay有效了但没有声音
 
 三、多类型资源
 <audio id="music">  （这两种格式均可以，写前面的优先）
@@ -50,7 +56,7 @@ currentSrc 资源链接，媒体数据的url地址  //没有audio.onload，因�
 注意：window.onload
 
 六、方法
-1、play() 方法
+1、play() 方法（谷歌不允许带声的视频自动播放，因此直接写play()无效，但是加了事件使用play()就不是自动播放了，就会生效）
 2、pause() 方法
 3、load()方法  重新加载视频/音频元素，用于在更改来源或其他设置后对音频/视频元素进行更新（重播功能，重新从该资源第一帧开始播放）
 
@@ -132,3 +138,9 @@ MediaError对象的code属性返回一个数字值，它表示音频/视频的�
 2 = MEDIA_ERR_NETWORK 当下载时发生错误
 3 = MEDIA_ERR_DECODE 当解码时发生错误
 4 = MEDIA_ERR_SRC_NOT_SUPPORTED 不支持音频/视频
+
+十七、duration
+<video id='myVideo'></video>
+var myVideo = document.get....Id('myVideo');
+myVideo.duration  获取视频长度 秒
+/60得分 %60得秒
