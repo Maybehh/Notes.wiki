@@ -167,3 +167,6 @@ videoNode.webkitRequestFullscreen()
 videoNode.mozRequestFullScreen()
 
 二十三、canplay() 视频已经加载好 具备开始播放条件的触发事件
+
+二十四、谷歌现在支持把视频第一帧作为加载后的封面而不是空白了
+video相当于行内块级元素，默认是基线对齐，因此设置完后video元素的底边会和文本行的基线对齐，因此会多出一点空白在video元素下方，想要去除可用font-size: 0;在父级元素设置
