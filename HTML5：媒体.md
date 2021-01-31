@@ -61,7 +61,7 @@ currentSrc 资源链接，媒体数据的url地址  //没有audio.onload，因�
 六、方法
 1、play() 方法（谷歌不允许带声的视频自动播放，因此直接写play()无效，但是加了事件使用play()就不是自动播放了，就会生效）
 2、pause() 方法
-3、load()方法  重新加载视频/音频元素，用于在更改来源或其他设置后对音频/视频元素进行更新（重播功能，重新从该资源第一帧开始播放）
+3、load()方法  重新加载视频/音频元素(页面不刷新），用于在更改来源或其他设置后对音频/视频元素进行更新（重播功能，重新从该资源第一帧开始播放）
 
 七、音量 volume属性 
 表示播放音量，介于0(静音)~1(最大音量)之间，默认1。将muted属性设置为true则会进入静音模式，设置为false则会恢复之前指定的音量继续播放。
@@ -153,4 +153,17 @@ myVideo.duration  获取视频长度 秒
 十九、timeupdate 可以监听视频目前的播放状态，当目前的播放位置已更改时触发
 .addEventListener('timeupdate', function(){} ); 可以做播放时间
 
-二十、seeked 当用户对视频的进度条并且已经完成操作时会触发的事件
+二十、都得用onxxx = function () {}
+1、seeked 当用户对视频的进度条并且已经完成操作时会触发的事件(较seeking触发频率更高）
+.onseeked = function () {}
+2、seeking 当用户对视频的进度条开始操作时会触发的事件
+.onseeking = function () {}
+
+二十一、volumechange 声音发生改变触发，必须用on
+
+二十二、requestFullscreen() 全屏
+实验性属性要加前缀，用在事件里，不能直接写
+videoNode.webkitRequestFullscreen()
+videoNode.mozRequestFullScreen()
+
+二十三、canplay() 视频已经加载好 具备开始播放条件的触发事件
