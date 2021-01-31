@@ -30,6 +30,8 @@ auto 浏览器应当加载它认为适量的媒体内容
 谷歌video加了该属性后autoplay有效了但没有声音
 js设置后不会出现在html标签里，但会生效
 
+8、ended: 返回视频是否播放结束
+
 三、多类型资源
 <audio id="music">  （这两种格式均可以，写前面的优先）
      <source src="成都.mp3" type="audio/mpeg">
@@ -49,7 +51,7 @@ var audio = document.createElement('video');
 五、设置属性
 controls/loop/preload/autoplay属性
 audio.controls = true;
-audio.loop = 'loop';
+audio.loop = true;
 audio.preload = 'auto';
 audio.autoplay = true;
 
@@ -147,3 +149,8 @@ myVideo.duration  获取视频长度 秒
 /60得分 %60得秒
 
 十八、currentSrc 返回src资源地址 加载完后能播放的才会有值，不能赋值只能取值
+
+十九、timeupdate 可以监听视频目前的播放状态，当目前的播放位置已更改时触发
+.addEventListener('timeupdate', function(){} ); 可以做播放时间
+
+二十、seeked 当用户对视频的进度条并且已经完成操作时会触发的事件
