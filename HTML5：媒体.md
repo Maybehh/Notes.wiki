@@ -28,6 +28,7 @@ auto 浏览器应当加载它认为适量的媒体内容
 
 7、muted: 规定视频的音频输出应该被静音
 谷歌video加了该属性后autoplay有效了但没有声音
+js设置后不会出现在html标签里，但会生效
 
 三、多类型资源
 <audio id="music">  （这两种格式均可以，写前面的优先）
@@ -128,9 +129,9 @@ audio.onended = function () {
 十五、networkState 属性返回音频的当前网络状态
 表示音频元素的当前网络状态：
 0 = NETWORK_EMPTY 音频尚未初始化
-1 = NETWORK_IDLE 音频是活动的且已选取资源，但并未使用网络
+1 = NETWORK_IDLE 音频是活动的且已获取资源，但并未使用网络
 2 = NETWORK_LOADING 浏览器正在下载数据
-3 = NETWORK_NO_SOURSE 未找到音频来源
+3 = NETWORK_NO_SOURSE 未找到音频来源 （在一开始的情况下，不会立即找到资源）
 
 十六、error 事件在音频/视频(audio/video)加载发生错误时触发
 MediaError对象的code属性返回一个数字值，它表示音频/视频的错误状态：
@@ -144,3 +145,5 @@ MediaError对象的code属性返回一个数字值，它表示音频/视频的�
 var myVideo = document.get....Id('myVideo');
 myVideo.duration  获取视频长度 秒
 /60得分 %60得秒
+
+十八、currentSrc 返回src资源地址 加载完后能播放的才会有值，不能赋值只能取值
