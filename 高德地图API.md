@@ -116,3 +116,21 @@ AMap.service(['AMap.PlaceSearch'], function () {
    }).search('电影院');
 });
 ```
+##### 3、结合
+###### **3.1**
+```
+var searchNode = new AMap.Autocomplete({
+    input: 'searchText'   //searchText是input框id
+});
+
+var placeSearch = new AMap.PlaceSearch({
+    map: map 
+});
+
+AMap.event.addListener(searchNode, 'select', function (e) {  //被选择的元素的相关信息
+     placeSearch.search(e.poi.name);
+})
+```
+###### **3.2**
+```
+```
