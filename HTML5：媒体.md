@@ -30,7 +30,7 @@ auto 浏览器应当加载它认为适量的媒体内容
 <video src="成都.mp4" poster="封面.jpg" controls></video>
 
 6、width、height单独设置一个会成比例缩放，都设置会根据设定决定video的大小，但视频的比例不会变，会根据实际增加空白等，视频始终处于中间位置
-
+audio无效，在style标签里写就有效，宽度会变，高度不会变，但会增加空白
 
 7、muted: 规定视频的音频输出应该被静音
 谷歌audio不会有声音
@@ -69,6 +69,7 @@ currentSrc 资源链接，媒体数据的url地址  //没有audio.onload，因�
 1、play() 方法（谷歌不允许带声的视频自动播放，因此直接写play()无效，但是加了事件使用play()就不是自动播放了，就会生效）谷歌audio同video，要与文档交互才能播放
 2、pause() 方法
 3、load()方法  重新加载视频/音频元素(页面不刷新），用于在更改来源或其他设置后对音频/视频元素进行更新（重播功能，重新从该资源第一帧开始播放）
+src属性更改也会重新加载
 
 七、音量 volume属性 
 表示播放音量，介于0(静音)~1(最大音量)之间，默认1。将muted属性设置为true则会进入静音模式，设置为false则会恢复之前指定的音量继续播放。
@@ -160,11 +161,12 @@ myVideo.duration  获取视频长度 秒
 十九、timeupdate 可以监听视频目前的播放状态，当目前的播放位置已更改时触发
 .addEventListener('timeupdate', function(){} ); 可以做播放时间
 
-二十、都得用onxxx = function () {}
-1、seeked 当用户对视频的进度条并且已经完成操作时会触发的事件(较seeking触发频率更高）
-.onseeked = function () {}
+二十、
+1、seeked 当用户对视频的进度条并且已经完成操作时会触发的事件(较seeking触发频率更低）
+.onseeked/.add = function () {}
 2、seeking 当用户对视频的进度条开始操作时会触发的事件
-.onseeking = function () {}
+.onseeking/.add = function () {}
+3、audio两者触发频率一样
 
 二十一、volumechange 声音发生改变触发，必须用on
 
@@ -173,7 +175,13 @@ myVideo.duration  获取视频长度 秒
 videoNode.webkitRequestFullscreen()
 videoNode.mozRequestFullScreen()
 
+使用audio对象则全屏无效
+
 二十三、canplay() 视频已经加载好 具备开始播放条件的触发事件
 
 二十四、谷歌现在支持把视频第一帧作为加载后的封面而不是空白了
 video相当于行内块级元素，默认是基线对齐，因此设置完后video元素的底边会和文本行的基线对齐，因此会多出一点空白在video元素下方，想要去除可用font-size: 0;在父级元素设置
+
+二十五、框架video.js
+1、data-setup = '{}' 会使控件发生改变，变成作者给我们写的 和原始不一样
+2、class='video-js vjs-big-play-centered' 把播放按钮设置在中间的类
