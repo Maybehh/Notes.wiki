@@ -71,7 +71,7 @@ map.setDefaultCursor('pointer');
 
 #### 三、地图搜索
 ##### 1、插件
-###### 1.1
+###### **1.1**
 ```
 AMap.plugin('AMap.Autocomplete', function () {  //加载完的回调函数
     searchText.oninput = function () {
@@ -82,7 +82,7 @@ AMap.plugin('AMap.Autocomplete', function () {  //加载完的回调函数
     }
 });
 ```
-###### 1.2  
+###### **1.2**  
 ```
 <script src='...&plugin=AMap.Autocomplete'></script>
 <script> 
@@ -92,11 +92,27 @@ AMap.plugin('AMap.Autocomplete', function () {  //加载完的回调函数
        });
 </script>
 ```
-###### 1.3
+###### **1.3**
 ```
   new AMap.Autocomplete({
      input: 'searchText'   //searchText是input框id
   })
 ```
 ##### 2、POI(Point of Interest)兴趣点
+```
+var map = new AMap.Map('container', {
+      zoom: 14, //地图级别越高越具体（越大）
+      center: [121, 30]  //初始化地图中心点
+});
 
+AMap.service(['AMap.PlaceSearch'], function () {
+   new AMap.PlaceSearch({  //想要显示图片得在服务端
+       city: '010',  //区域号码
+       cityLimit: true, //是否强制限定在特定区域内搜索
+       pageSize: 5,  //一页仅展示5个结果
+       pageIndex: 2,  //显示第2页
+       map: map, //展示在哪个地图里
+       panel: 'setCenterNode'  //放在哪个元素下，为id
+   }).search('电影院');
+});
+```
