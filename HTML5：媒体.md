@@ -185,3 +185,12 @@ video相当于行内块级元素，默认是基线对齐，因此设置完后vid
 二十五、框架video.js
 1、data-setup = '{}' 会使控件发生改变，变成作者给我们写的 和原始不一样
 2、class='video-js vjs-big-play-centered' 把播放按钮设置在中间的类
+3、videojs('my-video').ready(functiion () {}) 同样不支持autoplay和直接写play()  ready已经可以播放了，类似于canplay
+4、myVideo.currentTime() 获取当前时间
+muVideo.currentTime(100) 设置当前时间
+5、myVideo.duration()
+6、myVideo.buffered() 已下载多少
+7、videojs('my-video').play() 也可以这样子执行方法 my-video是id
+8、myVideo.volume(0.5) 获取和设置
+9、myVideo.width(860)/height() 获取和设置
+10、myVideo.on('ended', function() {})  //事件监听
