@@ -131,6 +131,21 @@ AMap.event.addListener(searchNode, 'select', function (e) {  //被选择的元�
      placeSearch.search(e.poi.name);
 })
 ```
-###### **3.2**
+###### **3.2 周边查找**
 ```
+AMap.service(['AMap.PlaceSearch'], function () {
+   new AMap.PlaceSearch({  //想要显示图片得在服务端
+       city: '010',  //区域号码
+       type: '餐饮',   //搜索内容类型
+       cityLimit: true, //是否强制限定在特定区域内搜索
+       pageSize: 5,  //一页仅展示5个结果
+       pageIndex: 2,  //显示第2页
+       map: map, //展示在哪个地图里
+       panel: 'setCenterNode'  //放在哪个元素下，为id
+   }).searchNearBy('北京', [116, 39], 1000, function () {
+            //'北京': 搜索结果的内容得包含北京或与北京相关
+            //[116, 39]: 中心点
+            //1000: 中心点方圆1000米内
+   });
+});
 ```
