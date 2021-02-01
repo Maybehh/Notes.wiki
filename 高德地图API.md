@@ -71,12 +71,30 @@ map.setDefaultCursor('pointer');
 
 #### 三、地图搜索
 ##### 1、插件
+**1.1**
 ```
 AMap.plugin('AMap.Autocomplete', function () {  //加载完的回调函数
     searchText.oninput = function () {
        new AMap.Autocomplete().search(this.value, function (status, data) {
-          console.log(data);
+          console.log(data.tips[0].location);
+          console.log(data.tips[0].name);
        });
     }
 });
+```
+**1.2**  
+```
+<script src='...&plugin=AMap.Autocomplete'></script>
+<script> 
+     new AMap.Autocomplete().search(oInput.value, function (status, data) {
+          console.log(data.tips[0].location);
+          console.log(data.tips[0].name);
+       });
+</script>
+```
+**1.3**
+```
+  new AMap.Autocomplete({
+     input: 'searchText'   //searchText是input框id
+  })
 ```
