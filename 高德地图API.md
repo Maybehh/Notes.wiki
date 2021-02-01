@@ -1,0 +1,59 @@
+#### 一、我的第一个地图应用
+##### 1、进入高德开放平台注册申请key，引入js
+##### 2、`<div id='container'></div>`
+##### 3、`new AMap.Map('container');`
+##### 4、异步引用
+```
+  <script>
+    window.init = function () {
+        new AMap.Map('container');
+    }
+  </script>
+  <script src='....&callback=init'></script>
+```
+##### 5、动态创建<script>插入
+
+#### 二、地图的属性
+##### 1、级别
+```
+  var map = new AMap.Map('container', {
+      zoom: 14, //地图级别越高越具体（越大）
+      center: [121, 30]  //初始化地图中心点
+  });
+```
+##### 2、方法
+**2.1** map.getZoom()  
+**2.2** map.setZoom(12)  
+**2.3** map.getCenter().toString()  
+**2.4** map.setCenter([121, 22])  
+**2.5** map.setZoomAndCenter(12, [121, 22])  
+**2.6**  
+map.getCity(function (info) {  
+&emsp;console.log(info);  //info就是行政区信息对象  
+}  
+**2.7** map.setCity('北京市');  //写到哪都可以大兴区、xx街道  
+**2.8**
+```
+map.getBounds() //地图在屏幕的显示范围对象（右上角和左下角的位置坐标）  
+getBounds().northeast  
+getBounds().southwest
+```
+**2.9**
+```
+var myBounds = new AMap.Bounds([116, 20], [117, 40]) //左下角和右上角，尽力拉伸，不是很精准
+map.setBounds(myBounds)
+```
+**2.10** 设置限制范围（允许查看的地图范围）划过去时会重新被拉回到限制区域  
+```
+var bounds = map.getBounds();
+map.setLimitBounds(bounds);  
+
+var bounds = map.getBounds();
+bounds.northeast.R = 118;  //设置比当前显示区域大一点的限制范围
+map.setLimitBounds(bounds);
+```
+清除限制 map.clearLimitBounds();  
+
+##### 3、事件
+`map.on('moveend', function () {}) //地图移动结束时`  
+`map.on('zoomend', function () {}) //地图级别发生改变时`
