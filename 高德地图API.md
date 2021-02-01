@@ -53,7 +53,15 @@ bounds.northeast.R = 118;  //设置比当前显示区域大一点的限制范围
 map.setLimitBounds(bounds);
 ```
 清除限制 map.clearLimitBounds();  
-
+**2.11** 地图的平移  
+map.panBy(50, 100); //向左向上px  
+map.panTo([116, 39]);  //移到指定坐标  
+**2.12** 获取鼠标的经纬度 
+``` 
+map.on('click', function (e) {
+   console.log(e.lnglat);  //lng 经度 lat 纬度  lnglat经度纬度对象
+}
+```
 ##### 3、事件
 `map.on('moveend', function () {}) //地图移动结束时`  
 `map.on('zoomend', function () {}) //地图级别发生改变时`
