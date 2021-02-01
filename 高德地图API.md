@@ -149,3 +149,13 @@ AMap.service(['AMap.PlaceSearch'], function () {
    });
 });
 ```
+#### 四、添加标记
+##### 1、多点标记
+```
+var marker = new AMap.Marker({
+   icon: 'https://a.amap.com/jsapi_demos/statics/demo-center/icons/poi-marker-default.png', //标记的图标
+   position: [116, 39], //标记的坐标
+   offset: new AMap.Pixel(-50, -500)  //像素的偏差值
+});
+marker.setMap(map);
+```
