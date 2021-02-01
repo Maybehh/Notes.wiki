@@ -71,7 +71,7 @@ map.setDefaultCursor('pointer');
 
 #### 三、地图搜索
 ##### 1、插件
-**1.1**
+######1.1
 ```
 AMap.plugin('AMap.Autocomplete', function () {  //加载完的回调函数
     searchText.oninput = function () {
@@ -82,7 +82,7 @@ AMap.plugin('AMap.Autocomplete', function () {  //加载完的回调函数
     }
 });
 ```
-**1.2**  
+######1.2  
 ```
 <script src='...&plugin=AMap.Autocomplete'></script>
 <script> 
@@ -92,9 +92,11 @@ AMap.plugin('AMap.Autocomplete', function () {  //加载完的回调函数
        });
 </script>
 ```
-**1.3**
+######1.3
 ```
   new AMap.Autocomplete({
      input: 'searchText'   //searchText是input框id
   })
 ```
+##### 2、POI(Point of Interest)兴趣点
+
