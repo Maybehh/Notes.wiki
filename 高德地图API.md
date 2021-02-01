@@ -62,6 +62,11 @@ map.on('click', function (e) {
    console.log(e.lnglat);  //lng 经度 lat 纬度  lnglat经度纬度对象
 }
 ```
+**2.13** 设置鼠标的样式  
+map.setDefaultCursor('pointer');  
+
 ##### 3、事件
 `map.on('moveend', function () {}) //地图移动结束时`  
 `map.on('zoomend', function () {}) //地图级别发生改变时`
+
+#### 三、地图搜索
