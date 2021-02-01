@@ -70,3 +70,13 @@ map.setDefaultCursor('pointer');
 `map.on('zoomend', function () {}) //地图级别发生改变时`
 
 #### 三、地图搜索
+##### 1、插件
+```
+AMap.plugin('AMap.Autocomplete', function () {  //加载完的回调函数
+    searchText.oninput = function () {
+       new AMap.Autocomplete().search(this.value, function (status, data) {
+          console.log(data);
+       });
+    }
+});
+```
