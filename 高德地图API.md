@@ -155,7 +155,7 @@ AMap.service(['AMap.PlaceSearch'], function () {
 var marker = new AMap.Marker({
    icon: 'https://a.amap.com/jsapi_demos/statics/demo-center/icons/poi-marker-default.png', //标记的图标
    position: [116, 39], //标记的坐标
-   offset: new AMap.Pixel(-50, -500)  //像素的偏差值
+   offset: new AMap.Pixel(-50, -500)  //像素的偏差值 右下为正
 });
 marker.setMap(map);
 ```
