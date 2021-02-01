@@ -105,7 +105,7 @@ var map = new AMap.Map('container', {
       center: [121, 30]  //初始化地图中心点
 });
 
-AMap.service(['AMap.PlaceSearch'], function () {
+AMap.service(['AMap.PlaceSearch'], function () {  //注册服务
    new AMap.PlaceSearch({  //想要显示图片得在服务端
        city: '010',  //区域号码
        cityLimit: true, //是否强制限定在特定区域内搜索
