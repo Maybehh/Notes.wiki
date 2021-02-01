@@ -1,10 +1,15 @@
 一、audio元素和video元素
+1、safari不认识ogg
+wav、mp3全部认识
+
+2、可以new Audio()等同于 直接写<audio>标签
+
 <audio id="audio" src="./成都.mp3"></audio>
 <video id="video" src="./成都.mp4"></video>
 
 二、一些属性
 1、autoplay 自动播放
-谷歌对video不会自动播放
+谷歌对video、audio不会自动播放
 <audio src="成都.mp3" autoplay></audio>
 
 2、controls 设置控件
@@ -26,7 +31,9 @@ auto 浏览器应当加载它认为适量的媒体内容
 
 6、width、height单独设置一个会成比例缩放，都设置会根据设定决定video的大小，但视频的比例不会变，会根据实际增加空白等，视频始终处于中间位置
 
+
 7、muted: 规定视频的音频输出应该被静音
+谷歌audio不会有声音
 谷歌video加了该属性后autoplay有效了但没有声音
 js设置后不会出现在html标签里，但会生效
 
@@ -59,7 +66,7 @@ currentSrc 资源链接，媒体数据的url地址  //没有audio.onload，因�
 注意：window.onload
 
 六、方法
-1、play() 方法（谷歌不允许带声的视频自动播放，因此直接写play()无效，但是加了事件使用play()就不是自动播放了，就会生效）
+1、play() 方法（谷歌不允许带声的视频自动播放，因此直接写play()无效，但是加了事件使用play()就不是自动播放了，就会生效）谷歌audio同video，要与文档交互才能播放
 2、pause() 方法
 3、load()方法  重新加载视频/音频元素(页面不刷新），用于在更改来源或其他设置后对音频/视频元素进行更新（重播功能，重新从该资源第一帧开始播放）
 
