@@ -209,6 +209,27 @@ var map = new AMap.Map('container', {
 ```
 <script src='...&plugin=AMap.ControlBar'></script>
 map.addControl(new AMap.ControlBar({
-    
+    showZoomBar: true,   //级别的调整按钮
+    showControlButton: false,  //只剩一个指南针，取消可以倾斜旋转角度的按钮
+    position: { //控制按钮的位置
+       right: '50px',
+       top: '30px'
+    }
 });
+```
+#### 七、路线指定
+##### 1、驾车路线
+```
+<script src='...&plugin=AMap.Driving'></script>
+<script>
+new AMap.Driving({
+    map: map,
+    panel: 'panel'  //id
+}).search([
+    {keyword: '北京南站', city: '北京'},  //起点
+    {keyword: '北京西站', city: '北京'}   //终点
+], function(status, data) {
+     
+});
+</script>
 ```
