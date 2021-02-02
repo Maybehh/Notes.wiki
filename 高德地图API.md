@@ -177,3 +177,6 @@ marker.setMap(map);
 
 map.add([marker1, marker2]);  //另一种添加方法
 ```
+##### 3、清除标记
+`marker.setMap(null);`
+`map.remove([marker, marker2]);`
