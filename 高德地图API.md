@@ -53,7 +53,7 @@ bounds.northeast.R = 118;  //设置比当前显示区域大一点的限制范围
 map.setLimitBounds(bounds);
 ```
 清除限制 map.clearLimitBounds();  
-**2.11** 地图的平移  
+**2.11** 地图的平移（中心点）  
 map.panBy(50, 100); //向左向上px  
 map.panTo([116, 39]);  //移到指定坐标  
 **2.12** 获取鼠标的经纬度 
@@ -354,3 +354,67 @@ new AMap.Transfer({
 ##### 7、总结
 可以有中间路径的格式[{lnglat: []}, {lnglat: []}, {lnglat: []}]或[[], [], []]  
 不可以的：[], []或new AMap.Pixel(), new AMap.Pixel()
+#### 八、控件
+##### 1、MapType
+```
+<script src='...&plugin=AMap.MapType'></script>
+map.addControl(new AMap.MapType({
+   defaultType: 0, //默认    1是卫星  没有其他的了
+   showRoad: true  //显示路况
+}));
+```
+##### 2、OverView 鹰眼
+```
+<script src='...&plugin=AMap.OverView'></script>
+map.addControl(new AMap.OverView({
+     visible: false  //隐藏
+}));
+```
+##### 3、Scale
+```
+<script src='...&plugin=AMap.Scale'></script>
+map.addControl(new AMap.Scale());
+```
+##### 4、ToolBar
+```
+<script src='...&plugin=AMap.ToolBar'></script>
+map.addControl(new AMap.ToolBar());
+```
+##### 5、控件添加删除
+```
+var ov = new AMap.OverView({
+     visible: true
+});
+ov.hide();
+ov.show();
+```
+#### 九、地图内部状态改变时触发事件
+##### 1、complete
+```
+map.on('complete', function () {
+    var text = new AMap.Text({
+       text: '地图加载完成',
+       position: [116, 39]
+    });
+    text.setMap(map);
+});
+```
+##### 2、zoomstart、zoomend 地图等级改变触发事件
+```
+map.on('zoomstart', function () {});
+```
+##### 3、mapmove、movestart、moveend 地图中心点移动触发事件
+```
+map.on('mapmove', function () {});  地图中心点移动中
+map.on('movestart', function () {});
+map.on('moveend', function () {});
+```
+##### 4、resize 地图页面大小改变事件
+```
+var map = new AMap.Map('container', {
+    zoom: 16,
+    center: ...,
+    <font color="red">resizeEnable: true</font>
+});
+map.on('resize', function () {});
+```
