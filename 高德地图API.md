@@ -159,3 +159,18 @@ var marker = new AMap.Marker({
 });
 marker.setMap(map);
 ```
+##### 2、自定义标记
+```
+var mk1 = new AMap.Icon({
+   size: new AMap.size(500, 500),
+   image: '...',
+   imageSize: new AMap.size(200, 200)
+});
+
+new AMap.marker({
+   position: [116, 39],
+   icon: mk1
+});
+
+marker.setMap(map);
+```
