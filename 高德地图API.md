@@ -276,8 +276,78 @@ new AMap.Walking({
 });
 </script>
 ```
-坐标格式同驾车，同样只能有2个坐标位置
+坐标格式同驾车，两个点的格式为[], []  
+多个点的格式：[[], [], []]  
+（可new AMap.Pixel()也可[]）  
 多个点的格式：
+```
 .search([[x1, y1], [x2, y2], [x3, y3]], function(status, data) {
      
 });
+```
+##### 4、货车路线
+```
+new AMap.TruckDriving({
+    map: map,
+    panel: 'panel',
+    city: 'beijing',  //城市，必需
+    size: 1  //大小，必需
+  }).search([{lnglat: [116, 39]},
+             {lnglat: [116, 40]},
+             {lnglat: [117, 40]}],
+  function (status, data) {
+      cosole.log(data);
+  }
+);
+
+new AMap.TruckDriving({
+    map: map,
+    panel: 'panel',
+    city: 'beijing',  //城市，必需
+    size: 1  //大小，必需
+  }).search([{keyword: '北京南站'},
+             {keyword: '北京西站'},
+             {keyword: '天宫院'}],
+  function (status, data) {
+      cosole.log(data);
+  }
+);
+```
+##### 5、骑行路线
+```
+<script src='...&plugin=AMap.Riding'></script>
+<script>
+new AMap.Riding({
+    map: map,
+    panel: 'panel'  //id
+}).search([ //不能有中间路径
+    {keyword: '北京南站', city: '北京'},  //起点
+    {keyword: '北京西站', city: '北京'}   //终点
+], function(status, data) {
+     
+});
+
+坐标同驾车
+```
+##### 6、公交路线
+```
+<script src='...&plugin=AMap.Transfer'></script>
+<script>
+new AMap.Transfer({
+    map: map,
+    panel: 'panel'  //id
+}).search([ //不能有中间路径
+    {keyword: '北京南站', city: '北京'},  //起点
+    {keyword: '北京西站', city: '北京'}   //终点
+], function(status, data) {
+     
+});
+
+new AMap.Transfer({
+    map: map,
+    panel: 'panel',  //id
+    city: '北京'  //必须
+}).search([116, 39], [116, 50], function(status, data) {
+     //注意坐标位置是否在指定城市内
+});
+```
