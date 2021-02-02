@@ -414,7 +414,69 @@ map.on('moveend', function () {});
 var map = new AMap.Map('container', {
     zoom: 16,
     center: ...,
-    <font color=red>resizeEnable: true</font>
+    resizeEnable: true  //默认是false
 });
 map.on('resize', function () {});
+```
+#### 十、覆盖物状态改变事件
+##### 1、mouseover、mouseout、mousemove（marker或text）
+```
+var text = new AMap.Text({
+       text: '覆盖物事件',
+       position: [116, 39]
+});
+text.setMap(map);
+
+text.on('mouseover', function () {});
+```
+##### 2、hide、show 矢量图形的显示和隐藏
+```
+var circle = new AMap.Circle({
+       radius: 1000,
+       center: [116, 39]
+});
+circle.setMap(map);
+
+var rectangle = new AMap.Rectangle({
+       bounds: new AMap.Bounds(new AMap.LngLat(116, 39), new AMap.LngLat(117, 40))
+});
+rectangle.setMap(map);
+
+circle.hide();
+circle.show();
+```
+##### 3、ContextMenu
+```
+map.zoomIn(); 放大
+map.zoomOut(); 缩小
+var contextmenu = new AMap.ContextMenu();
+contextmenu.addItem('放大一级', function () {
+    map.zoomIn();
+}, 0);  //0表示放在contextmenu item的第一项
+contextmenu.addItem('缩小一级', function () {
+    map.zoomOut();
+}, 1);
+
+map.on('rightclick', function (e) {
+    contextmenu.open(map, e.lnglat);
+    contextmenu.close();
+});
+```
+#### 十一、其他事件
+##### 1、dom事件
+```
+var lis1 = AMap.event.addDomListener(btn1, 'click', function () {});
+AMap.event.removeListener(lis1);
+```
+##### 2、自定义事件
+```
+var _onClick = function () {
+   map.emit('count', {count: count += 1});
+};
+AMap.event.addListener(map, 'click', _onClick);
+
+var count = 0;
+map.on('count', _onCount);
+
+var _onCount = function () {};
 ```
