@@ -233,3 +233,31 @@ new AMap.Driving({
 });
 </script>
 ```
+##### 2、驾车路线坐标
+```
+new AMap.Driving({
+    map: map,
+    panel: 'panel'  //id
+}).search(new AMap.LngLat(116, 39),  //起点
+          new AMap.LngLat(116, 40),  //终点
+   function(status, data) {
+   
+});
+
+//模拟双击效果
+map.on('click', function (e) {
+   num++;
+   if(num % 2 == 1) {
+       arr = [e.lnglat.R, e.lnglat.P];
+   } else {
+       new AMap.Driving({
+           map: map,
+           panel: 'panel'  //id
+       }).search(new AMap.LngLat(arr[0], arr[1]),  //起点
+                 new AMap.LngLat(e.lnglat.R, e.lnglat.P),  //终点
+                 function(status, data) {
+   
+                 });
+   }
+});
+```
