@@ -244,7 +244,7 @@ new AMap.Driving({
    
 });
 
-//模拟双击效果
+//点击得出路线效果
 map.on('click', function (e) {
    num++;
    if(num % 2 == 1) {
