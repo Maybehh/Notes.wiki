@@ -181,10 +181,34 @@ map.add([marker1, marker2]);  //另一种添加方法
 `marker.setMap(null);`
 `map.remove([marker, marker2]);`
 #### 五、缩放比例尺控件
-##### 1、scale
+##### 1、Scale
 ```
 <script src='...&plugin=AMap.Scale'></script>
 <script>
-    
+    map.addControl(new AMap.Scale())
 </script>
+```
+##### 2、ToolBar
+```
+<script src='...&plugin=AMap.Scale, AMap.ToolBar'></script>
+<script>
+    map.addControl(new AMap.Scale());
+    map.addControl(new AMap.ToolBar());
+</script>
+```
+#### 六、地图类型转换
+##### 1、2D和3D地图之间的转换
+```
+var map = new AMap.Map('container', {
+    viewMode: '3D',   //默认是2D
+    pitch: 90,  //改变看的角度
+    buildingAnimation: true  //建筑会有动画效果
+});
+```
+##### 2、
+```
+<script src='...&plugin=AMap.ControlBar'></script>
+map.addControl(new AMap.ControlBar({
+    
+});
 ```
