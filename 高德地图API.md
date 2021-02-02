@@ -165,7 +165,7 @@ var mk1 = new AMap.Icon({
    size: new AMap.Size(500, 500),  //图标大小
    image: '...',
    imageSize: new AMap.Size(100, 100),   //最终在map里面显示的大小
-   imageOffset: new AMap.Pixel(-50, -50)  //裁剪指定区域
+   imageOffset: new AMap.Pixel(-50, -50)  //移动，区域大小位置是不变的，仅仅是图标在规定区域内的偏移，溢出的会被裁剪
 });
 
 var marker = new AMap.Marker({
