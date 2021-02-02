@@ -162,15 +162,18 @@ marker.setMap(map);
 ##### 2、自定义标记
 ```
 var mk1 = new AMap.Icon({
-   size: new AMap.size(500, 500),
+   size: new AMap.Size(500, 500),  //图标大小
    image: '...',
-   imageSize: new AMap.size(200, 200)
+   imageSize: new AMap.Size(100, 100),   //最终在map里面显示的大小
+   imageOffset: new AMap.Pixel(-50, -50)  //裁剪指定区域
 });
 
-new AMap.marker({
+var marker = new AMap.Marker({
    position: [116, 39],
    icon: mk1
 });
 
 marker.setMap(map);
+
+map.add([marker1, marker2]);  //另一种添加方法
 ```
