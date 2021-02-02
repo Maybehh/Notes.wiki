@@ -180,3 +180,8 @@ map.add([marker1, marker2]);  //另一种添加方法
 ##### 3、清除标记
 `marker.setMap(null);`
 `map.remove([marker, marker2]);`
+#### 五、缩放比例尺控件
+##### 1、scale
+```
+<script src='...&plugin=AMap.Scale'></script>
+```
