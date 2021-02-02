@@ -351,3 +351,6 @@ new AMap.Transfer({
      //注意坐标位置是否在指定城市内
 });
 ```
+##### 7、总结
+可以有中间路径的格式[{lnglat: []}, {lnglat: []}, {lnglat: []}]或[[], [], []]  
+不可以的：[], []或new AMap.Pixel(), new AMap.Pixel()
