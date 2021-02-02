@@ -261,3 +261,19 @@ map.on('click', function (e) {
    }
 });
 ```
+##### 3、步行路线
+```
+<script src='...&plugin=AMap.Walking'></script>
+<script>
+new AMap.Walking({
+    map: map,
+    panel: 'panel'  //id
+}).search([
+    {keyword: '北京南站', city: '北京'},  //起点
+    {keyword: '北京西站', city: '北京'}   //终点
+], function(status, data) {
+     
+});
+</script>
+```
+坐标格式同驾车，同样只能有2个坐标位置
