@@ -277,3 +277,7 @@ new AMap.Walking({
 </script>
 ```
 坐标格式同驾车，同样只能有2个坐标位置
+多个点的格式：
+.search([[x1, y1], [x2, y2], [x3, y3]], function(status, data) {
+     
+});
