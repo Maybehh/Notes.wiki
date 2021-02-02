@@ -414,7 +414,7 @@ map.on('moveend', function () {});
 var map = new AMap.Map('container', {
     zoom: 16,
     center: ...,
-    <font color="red">resizeEnable: true</font>
+    <font color=red>resizeEnable: true</font>
 });
 map.on('resize', function () {});
 ```
