@@ -184,4 +184,7 @@ map.add([marker1, marker2]);  //另一种添加方法
 ##### 1、scale
 ```
 <script src='...&plugin=AMap.Scale'></script>
+<script>
+    
+</script>
 ```
