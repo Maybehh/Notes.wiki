@@ -126,7 +126,7 @@ requestNode.onsuccess = function () {
 
 //upperBound(z, true)   <z的key的数据
 var requestNode = store.openCursor(IDBKeyRange.upperBound(201, true));
-requestNode.onsuccess = function () {   //函数中的requestNode.result.value每次仅仅含有一条数据，即会对结果进行遍历
+requestNode.onsuccess = function () {   //会对requestNode结果进行遍历
     var cursor = requestNode.result;
     if(cursor) {
         console.log(cursor.value);
@@ -153,4 +153,30 @@ requestNode.onsuccess = function () {
 
 //其他参数: next顺序查询、prev逆序查询  nextunique顺序唯一查询 prevunique逆序唯一查询
 //store.openCursor(IDBKeyRange.upperBound(201), 'prev');
+```
+#### 2、游标索引结合使用
+```
+var db = request.result;
+db.createObjectStore('test', {keyPath: 'id'});
+var transaction = db.transaction('test', 'readwrite');
+var store = transaction.objectStore('test');
+store.createIndex('indexname', 'name', {unique: true});
+var index = store.index('indexname');
+var requestNode = index.openCursor(IDBKeyRange.upperBound(31));
+
+requestNode.onsuccess = funcion () {
+    var cursor = requestNode.result;
+    if(cursor) {
+        if(cursor.value.name == 'leo') {
+           cursor.update({
+               "id": 209,
+               "name": "leoooo",
+               "age": 31
+           });
+           cursor.delete().onsuccess = function () {}
+        }
+        console.log(cursor.value);
+        cursor.continue();
+    }
+}
 ```
