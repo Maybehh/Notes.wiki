@@ -180,3 +180,12 @@ requestNode.onsuccess = funcion () {
     }
 }
 ```
+### 六、indexedDB与web storage比较
+#### 1、优势
+##### 1.1 存储类型更加丰富
+##### 1.2 条件搜索优势明显
+##### 1.3 可以在worker中使用
+##### 1.4 存储容量大
+#### 2、缺点
+##### 1.1 兼容
+##### 1.2 跨域存储限制（localstorage没有跨域问题， sessionstorage、indexedDB有）
