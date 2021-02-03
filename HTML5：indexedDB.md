@@ -14,3 +14,63 @@ request.onupgradeneeded = function () {
     db.createObjectStore('test');
 }
 ```
+#### 2、设置主键的两种方法
+##### 2.1 设置自增主键（autoIncrement: true）
+key的值是从1开始递增，1、2、3...
+```
+var json = {
+   "id": '1001',
+   "name": 'leonard',
+   "sex": 'male'
+}
+var db = request.result;
+db.createObjectStore('test', {autoIncrement: true});
+var transaction = db.transaction('test', 'readwrite'); //对test表进行读写
+var store = transaction.objectStore('test'); //获取test表
+store.add(json);
+```
+##### 2.2 取数据中字段作为主键（keyPath: 字段名）
+```
+var json = [{
+   "id": 1001,
+   "name": 'leonard',
+   "sex": 'male'
+}, {
+   "id": 1002,
+   "name": 'leonard',
+   "sex": 'male'
+}]
+var db = request.result;
+db.createObjectStore('test', {keyPath: id});   //id作为主键
+var transaction = db.transaction('test', 'readwrite'); //对test表进行读写
+var store = transaction.objectStore('test'); //获取test表
+for(var i = 0; i < json.length; i++) {
+  store.add(json[i]);
+}
+```
+### 三、增删改查
+#### 1、事务的模式
+##### 1.1 读写模式 readwrite
+##### 1.2 只读模式 readonly 默认
+#### 2、add()
+#### 3、get()
+```
+//字段作为主键
+var requestNode = store.get(1002);  //get()参数是key值
+requestNode.onsuccess = function () {
+    console.log(requestNode.result.name);
+}
+
+//自增主键
+var requestNode = store.get(1);  //get()参数是key值
+requestNode.onsuccess = function () {
+    console.log(requestNode.result.name);
+}
+```
+#### 4、getAll()
+```
+var requestNode = store.getAll();  //不需要参数
+requestNode.onsuccess = function () {
+    console.log(requestNode.result[0].name);
+}
+```
