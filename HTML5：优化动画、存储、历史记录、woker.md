@@ -34,14 +34,19 @@ window.cancelAnimationFrame = (function(){
 #### 二、客户端存储
 ##### 1、存储：
 localStrorage.name = 'aimee'; //字符串  
-localStrorage['age'] = 25; //存储的时候会转换成字符串
-localStorage.info = JSON.stringify({name:'aimee', company: 'duyi'}); //对象等其他数据(存储的数据类型是字符串)
+localStrorage['age'] = 25; //存储的时候会转换成字符串  
+数组会自动转换成字符串
+对象写入的是'[object Object]'字符串
+函数存入的是'function () {...}'字符串
+localStorage.info = JSON.stringify({name:'aimee', company: 'duyi'}); //对象等其他数据(存储的数据类型仅能是字符串)
 ##### 2、获取：
 localStrorage.name  
 JSON.parse(localStorage.info)
 ##### 3、存储的有效期
 localStorage->永久的，除非手动删除  
-sessionStorage->临时，窗口关闭就没有了
+sessionStorage->临时，窗口关闭就没有了  
+刷新页面并不能使sessionStorage失效  
+相同url不同标签页不能共享sessionStorage
 ##### 4、作用域
 localStorage->文档源限制（同源）  
 sessionStorage->文档源限制+窗口（同一窗口下的同源）
@@ -54,6 +59,10 @@ sessionStorage->文档源限制+窗口（同一窗口下的同源）
 不建议出现分号，逗号，空格的奇怪的符号  
 encodeURIComponent() //中文的转码  
 decodeURIComponent() //中文的解码
+##### 7、容量
+localStorage 2~5Mb  
+sessionStorage 存储容量不一，部分浏览器不设限  
+超出容量时抛出QuotaExceededError异常
 #### 三、管理历史记录
 通过修改hash和hashchange事件来实现历史纪录管理 //这两种方法是不刷新页面的，只是地址栏换了
 ##### 1、pushState
