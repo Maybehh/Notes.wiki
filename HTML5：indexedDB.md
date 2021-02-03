@@ -105,3 +105,52 @@ index.get('Leonard').onsuccess = function (e) {
      console.log(e.target.result.age);
 }
 ```
+### 五、游标
+#### 1、创建游标
+```
+var db = request.result;
+var store =  db.createObjectStore('test', {keyPath: 'id'});
+
+//符合条件的key的数据
+//only(z)
+var requestNode = store.openCursor(IDBKeyRange.only(201));
+requestNode.onsuccess = function () {
+    console.log(requestNode.result.value);
+}
+
+//upperBound(z, false)可省略false参数   <=z的key的数据
+var requestNode = store.openCursor(IDBKeyRange.upperBound(201));
+requestNode.onsuccess = function () {
+    console.log(requestNode.result.value);
+}
+
+//upperBound(z, true)   <z的key的数据
+var requestNode = store.openCursor(IDBKeyRange.upperBound(201, true));
+requestNode.onsuccess = function () {   //函数中的requestNode.result.value每次仅仅含有一条数据，即会对结果进行遍历
+    var cursor = requestNode.result;
+    if(cursor) {
+        console.log(cursor.value);
+        cursor.continue();
+    }
+}
+
+//lowerBound(z, false)可省略false参数   >=z的key的数据
+var requestNode = store.openCursor(IDBKeyRange.lowerBound(201));
+requestNode.onsuccess = function () {
+    console.log(requestNode.result.value);
+}
+
+//lowerBound(z, true)可省略false参数   >z的key的数据
+var requestNode = store.openCursor(IDBKeyRange.lowerBound(201, true));
+requestNode.onsuccess = function () {
+    console.log(requestNode.result.value);
+}
+
+//bound(x, y)  >=x && <=y
+//bound(x, y, true, true)  >x && <y
+//bound(x, y, true, false)  >x && <=y
+//bound(x, y, false, true)  >=x && <y
+
+//其他参数: next顺序查询、prev逆序查询  nextunique顺序唯一查询 prevunique逆序唯一查询
+//store.openCursor(IDBKeyRange.upperBound(201), 'prev');
+```
