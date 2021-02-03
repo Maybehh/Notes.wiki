@@ -41,7 +41,7 @@ var json = [{
    "sex": 'male'
 }]
 var db = request.result;
-db.createObjectStore('test', {keyPath: id});   //id作为主键
+db.createObjectStore('test', {keyPath: 'id'});   //id作为主键
 var transaction = db.transaction('test', 'readwrite'); //对test表进行读写
 var store = transaction.objectStore('test'); //获取test表
 for(var i = 0; i < json.length; i++) {
@@ -72,5 +72,36 @@ requestNode.onsuccess = function () {
 var requestNode = store.getAll();  //不需要参数
 requestNode.onsuccess = function () {
     console.log(requestNode.result[0].name);
+}
+```
+#### 5、put() 修改数据
+```
+var requestNode = store.put(json); //继续添加数据
+requestNode.onsuccess = function () {}
+requestNode.onerror = function () {}
+```
+#### 6、delete() 删除某一条数据
+```
+store.delete(1); //key值
+```
+#### 7、clear() 删除所有数据
+```
+store.clear();
+```
+### 四、索引
+#### 1、创建索引
+```
+var db = request.result;
+var store =  db.createObjectStore('test', {keyPath: 'id'});
+store.createIndex('indexname', 'name', {unique: true  //出现重复就没有数据});   //索引名称、建立索引字段（可为数组或空）、索引配置参数
+```
+#### 2、获取索引
+```
+var db = request.result;
+var transaction = db.transaction('test', 'readwrite');
+var store = transaction.objectStore('test');
+var index = store.index('indexname');
+index.get('Leonard').onsuccess = function (e) {
+     console.log(e.target.result.age);
 }
 ```
