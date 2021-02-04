@@ -53,3 +53,9 @@ input[type="number"]::-webkit-outer-spin-button, {
 #### 3、validationMessage
 #### 4、checkValidity() 如果元素没有满足它的所有约束，返回false，其他情况返回true
 #### 5、setCustomValidity()
+```
+var obj = document.get...Id('obj');
+if(obj.validity.valueMissing) {
+   obj.setCustomValidity('不能为空');
+}
+```
