@@ -59,3 +59,30 @@ if(obj.validity.valueMissing) {
    obj.setCustomValidity('不能为空');
 }
 ```
+### 二、验证美化
+#### 1、:required和:optional
+```
+input:required {}
+input:optional {}
+input:required + label::after {content: '(必填)'}
+input:required:focus {}
+```
+#### 2、:in-range和:out-of-range
+#### 3、:valid和:invalid
+```
+input {
+   text-indent: 36px;  //对placeholder有效
+   transition: all .3s;
+}
+input:focus, input:hover {
+   text-indent: 2px;
+}
+input:focus + span.title, input:hover + span.title {
+   transform: translateX(-120%);
+}
+input:valid ~ label::after{content: '你输入的邮箱正确'}
+input:invalid ~ label::after{content: '你输入的邮箱错误'}
+input:valid {border: 1px solid green}
+input:invalid {border: 1px solid red}
+```
+#### 4、:read-only和:read=write
