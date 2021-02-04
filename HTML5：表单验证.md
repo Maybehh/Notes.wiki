@@ -59,7 +59,7 @@ if(obj.validity.valueMissing) {
    obj.setCustomValidity('不能为空');
 }
 ```
-### 二、验证美化
+### 三、验证美化
 #### 1、:required和:optional
 ```
 input:required {}
