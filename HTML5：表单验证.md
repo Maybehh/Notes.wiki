@@ -90,3 +90,40 @@ input:invalid {border: 1px solid red}
 ```
 <input oninput="this.setCustomValidity('')" oninvalid="this.setCustomValidity('请输入正确手机号码')">
 ```
+#### 6、默认提示气泡修改
+```
+function replaceInvalidityUi(form) {
+    //阻止默认
+    form.addEventListener('invalid', function (event) {
+        event.preventDefault();
+    }, true)
+    //阻止默认
+    form.addEventListener('submit', function (event) {
+        if(!this.checkValidity()) {
+            event.preventDefault();
+        }
+    }, true)
+
+    var submitBtn = document.getElementById('thesubmit');
+    submitBtn.addEventListener('click', function (event) {
+        var inValidityField = form.querySelectorAll(":invalid"),
+            errorMessage = form.querySelectorAll('.error-message'),
+            parent;
+        
+        for(var i = 0; i < errorMessage.length; i++) {
+            errorMessage[i].parentNode.removeChild(errorMessage[i]);
+        }
+        for(var i = 0; i < inValidityField.length; i++) {
+            parent = inValidityField[i].parentNode;
+            parent.insertAdjacentHTML('beforeend', '<div class="error-message">' + inValidityField[i].validationMessage + '</div>';
+        }
+   
+        if(inValidityField.length > 0) {
+            inValidityField[[0].focus();
+        }
+    }
+}
+
+var form = document.getElementById('forms'):
+replaceInvalidityUi(form);
+```
