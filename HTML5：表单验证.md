@@ -85,4 +85,8 @@ input:invalid ~ label::after{content: '你输入的邮箱错误'}
 input:valid {border: 1px solid green}
 input:invalid {border: 1px solid red}
 ```
-#### 4、:read-only和:read=write
+#### 4、:read-only和:read-write
+#### 5、oninput、oninvalid、onchange
+```
+<input oninput="this.setCustomValidity('')" oninvalid="this.setCustomValidity('请输入正确手机号码')">
+```
