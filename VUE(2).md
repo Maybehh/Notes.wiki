@@ -11,6 +11,16 @@ v-for        v-on
 v-bind       v-model
 v-pre        v-cloak
 v-once
+
+//v-cloak能够解决插值表达式闪烁问题
+当vue.js放在页面代码最后网速太慢有可能出现<p>{{ msg }}</p>在页面中渲染为{{msg}}的情况，此时这么写：
+<style>
+    [v-cloak] {
+        display: none;
+    }
+</style>
+<p v-cloak>{{ msg }}</p>
+在vue.js加载完成之前<p v-cloak>{{ msg }}</p>就display: none不显示，vue.js加载完后自动就把v-cloak去掉就变成<p>{{ msg }}</p>，此时就渲染显示
 ```
 ### 三、html模板  字符串模板  render函数
 #### 1、html模板
