@@ -21,6 +21,14 @@ v-once
 </style>
 <p v-cloak>{{ msg }}</p>
 在vue.js加载完成之前<p v-cloak>{{ msg }}</p>就display: none不显示，vue.js加载完后自动就把v-cloak去掉就变成<p>{{ msg }}</p>，此时就渲染显示
+
+//v-text
+1、无闪烁问题（当然是<p v-text='msg'></p>而不是<p v-text='msg'>---</p>的形式才没有闪烁问题）
+2、会覆盖所有内容 <p v-text='msg'>---{{msg}}</p>  {{msg}}会覆盖---{{msg}}
+
+//v-html
+<p v-html='msg'>---{{msg}}</p> 同v-text只不过会解析为html
+msg: '<h1>你好</h1>'
 ```
 ### 三、html模板  字符串模板  render函数
 #### 1、html模板
