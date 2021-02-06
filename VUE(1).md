@@ -81,9 +81,9 @@ vElement.prototype.render = function () {
 }
 ```
 ### 四、mvvm模式
-+ M：model数据模型
-+ V：view视图模板
-+ vm：view-model视图模型（M、V层中间，也就是vue所要做的事）
++ M：model数据模型（vue实例中的data）
++ V：view视图模板（html）
++ vm：view-model视图模型（M、V层中间，也就是vue所要做的事）（vue实例）
 
 ### 五、vue实例
 + (1)构造器
