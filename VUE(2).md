@@ -1,9 +1,10 @@
-一、声明式渲染
-命令式编程：命令“机器”如何去做事情(how)，这样不管你想要的是什么(what)，它都会按照你的命令实现。
-声明式编程：告诉“机器”你想要的是什么(what)，让机器想出如何去做(how)
+### 一、声明式渲染
++ 命令式编程：命令“机器”如何去做事情(how)，这样不管你想要的是什么(what)，它都会按照你的命令实现。
++ 声明式编程：告诉“机器”你想要的是什么(what)，让机器想出如何去做(how)
 
-二、vue指令
+### 二、vue指令
 指令是带有v-前缀的特殊属性。指令属性的值预期是单一javascript表达式
+```
 v-text       v-html
 v-show       v-if
 v-else       v-else-if
@@ -11,9 +12,10 @@ v-for        v-on
 v-bind       v-model
 v-pre        v-cloak
 v-once
-
-三、html模板  字符串模板  render函数
-1、html模板
+```
+### 三、html模板  字符串模板  render函数
+#### 1、html模板
+```
 <div v-html="message"></div>
 <script> 
     var vm = new Vue({
@@ -29,9 +31,11 @@ v-once
 <div>
    <div>hello world</div>    //会按html的结构渲染，没有v-html就只是一串字符串
 </div>
-
-2、字符串模板
-(1)<div id="demo">
+```
+#### 2、字符串模板
+##### (1)
+```
+<div id="demo">
    <div v-bind:class="{vue1:id}"></div>
    {{message}}
    <div v-html="message"></div>
@@ -53,8 +57,9 @@ v-once
 最终显示：hello worldtrue
 
 会把demo这个结构全部覆盖改用成template里的，然后按照vue的规则进行渲染
-
-(2)在script写模板
+```
+##### (2)在script写模板
+```
 <script type="x/template" id="template1">
      <div v-bind:xx="xx">
          hello world{{id}}
@@ -66,8 +71,9 @@ v-once
          template: "#template1"
     }
 </script>
-
-3、render函数（接近底层的方法，性能比较高）  //注意render函数中没有v-等指令
+```
+#### 3、render函数（接近底层的方法，性能比较高）  //注意render函数中没有v-等指令
+```
 var vm = new Vue({
      el: "#demo",
      render(createElement) {
@@ -87,3 +93,4 @@ var vm = new Vue({
      }
 })
 看render函数官方文档
+```
