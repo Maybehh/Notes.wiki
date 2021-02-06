@@ -118,5 +118,3 @@ var vm = new Vue({
 })
 看render函数官方文档
 ```
-### 四、vscode换用http打开
-ctrl+shift+t 选择express host current workspace and open in browser，复制文件地址即可用http://localhost........打开
