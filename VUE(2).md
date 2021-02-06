@@ -1,7 +1,6 @@
 ### 一、声明式渲染
 + 命令式编程：命令“机器”如何去做事情(how)，这样不管你想要的是什么(what)，它都会按照你的命令实现。
 + 声明式编程：告诉“机器”你想要的是什么(what)，让机器想出如何去做(how)
-
 ### 二、vue指令
 指令是带有v-前缀的特殊属性。指令属性的值预期是单一javascript表达式
 ```
@@ -94,3 +93,5 @@ var vm = new Vue({
 })
 看render函数官方文档
 ```
+### 四、vscode换用http打开
+ctrl+shift+t 选择express host current workspace and open in browser，复制文件地址即可用http://localhost........打开
