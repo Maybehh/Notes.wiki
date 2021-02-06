@@ -29,6 +29,13 @@ v-once
 //v-html
 <p v-html='msg'>---{{msg}}</p> 同v-text只不过会解析为html
 msg: '<h1>你好</h1>'
+
+//v-bind
+<input type="button" v-bind:title="mytitle">  //v-bind:中绑定的属性的属性值会被当成js代码执行，mytitle在js中就是一个变量
+
+//v-on
+v-on:click="hh"
+""内不能直接写函数内容，必须通过在methods中定义引用
 ```
 ### 三、html模板  字符串模板  render函数
 #### 1、html模板
