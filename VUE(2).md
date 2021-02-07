@@ -46,7 +46,7 @@ v-on注册的事件都是冒泡的
 .passive见官方文档
 
 //v-bind 是m决定v
-v-model="msg" m v双向绑定（不用写属性，根据具体的表单元素决定绑定的属性）
+v-model="msg" m v双向绑定（不用写属性，绑定的是value，根据具体的表单元素决定value的值）
 ```
 ### 三、html模板  字符串模板  render函数
 #### 1、html模板
