@@ -57,6 +57,11 @@ v-for="item in 10"  数字的话从1开始
 加key  key只能是number或者string
 
 //v-show当元素至始至终不显示不用时，使用v-show是一定会创建元素，因此有较大的初始渲染开销
+
+//@keyup.113  113是键盘码
+@keyup.113="add"
+起别名：Vue.config.keyCodes.f2 = 113;
+@keyup.f2="add"
 ```
 ### 三、html模板  字符串模板  render函数
 #### 1、html模板
