@@ -136,5 +136,5 @@ function Person (name, age = 18) {}
 ```
 //maxLength是填充后的字符串的总长度，fillString是要填充的字符串，padStart是在开头填充，padEnd是在结尾填充
 String.prototype.padStart(maxLength, fillString='')
-String.prototype.padStart(maxLength, fillString='')
+String.prototype.padEnd(maxLength, fillString='')
 ```
