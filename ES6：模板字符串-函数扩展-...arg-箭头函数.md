@@ -1,5 +1,7 @@
-一、模板字符串
-1、'life \n is \n shit'  编译器不可换行写，可实现换行（实际显示是换行的）
+### 一、模板字符串
+#### 1、
+```
+   'life \n is \n shit'  编译器不可换行写，可实现换行（实际显示是换行的）
 
    'life\  在编译器写可以换行
     is\ 
@@ -8,16 +10,17 @@
    `life 
     is 
     shit`  编译器和实际显示都是换行
-
-2、var newStr = `name: ${name} age: ${age} height: ${height}`
-   ${}会把{}中的内容变成字符串
-   
-3、可嵌套
+```
+#### 2、var newStr = `name: ${name} age: ${age} height: ${height}`  
+${}会把{}中的内容变成字符串
+#### 3、可嵌套
+```
    var resStr = `${arr.map(function (item, index) {
          return `${item}: ${index}`
    })}`
-
-4、函数调用
+```
+#### 4、函数调用
+```
    function show (str) {}
    show`hello world!`;
 
@@ -43,15 +46,18 @@ function safeHTML(data) {   //data是['<p>', 'Welcome to duyi!!</p>']
     }
     return str;
 }//将< > &等替换使之不能成为可解析的代码，执行不了
+```
+### 二、函数扩展
+#### 1、函数的默认参数
+```
+function Person (name, age = 18) {}  
+//先看传给age的参数，如果不是undefined的话age=传入的参数，如果是undefined就是age=18(传null的话age=null，传false的话age=false)
+```
+#### 2、如果参数等写的形式有es6语法的，那么全部就得按es6解析，如上，就是let name, let age = 18 而不是var name, var age = 18;
 
-二、函数扩展
-1、函数的默认参数
-function Person (name, age = 18) {}  先看传给age的参数，如果不是undefined的话age=传入的参数，如果是undefined就是 
-                                     age=18(传null的话age=null，传false的话age=false)
-
-2、如果参数等写的形式有es6语法的，那么全部就得按es6解析，如上，就是let name, let age = 18 而不是var name, var age = 18;
-
-3、function fn({x, y=5}) {  //参数是一个对象
+#### 3、
+```
+   function fn({x, y=5}) {  //参数是一个对象
       console.log(x, y);
    }
    fn({})
@@ -63,8 +69,10 @@ function Person (name, age = 18) {}  先看传给age的参数，如果不是unde
    1 5
    1 2
    报错 //相当于传了一个undefined，但又没有默认值，不构成解构赋值，x y没有值，因此报错
-
-4、function f1({x=0, y=0} = {}) {console.log(x, y);}
+```
+#### 4、
+```
+   function f1({x=0, y=0} = {}) {console.log(x, y);}
    function f2({x, y} = {x: 0, y: 0}) {console.log(x, y);}
    f1() 
    f2()
@@ -79,45 +87,54 @@ function Person (name, age = 18) {}  先看传给age的参数，如果不是unde
    1 2  //{x, y} = {x: 1, y: 2}进行解构
    1 0  //{x=0, y=0} = {x: 1}进行解构
    1 undefined   //{x, y} = {x: 1}进行解构
-     
-5、function fn(x, x, y=5) {} //因为let x, let x重复声明报错
+```
+#### 5、
+```
+   function fn(x, x, y=5) {} //因为let x, let x重复声明报错
    function fn(x, y=x) {} //let x, let y = x; 
    function fn(x=x) {} //let x = x, 第二个x看其他域是否有  是先拿第二个x的值再let的
    function fn(y=x) {} //let y = x, x未声明报错（如果可以拿到其他域的x就不会报错）
    function fn(x=5) {let x = 10;} //let x=5, 重复声明报错
-
-三、...arg
+```
+### 三、...arg
+```
    function fn(...arg) {} 就是把arguments的括号拿掉
-   如传参fn.call(null, [1, 2, 3, 4, 5]);  //仍然会有1, 2, 3, 4, 5    五个参数而不是[1, 2, 
-                                            3, 4, 5]一个参数
-
-四、箭头函数
-1、var f = num => num;   //箭头后的是行为，单写变量就是return
+   如传参fn.call(null, [1, 2, 3, 4, 5]);  //仍然会有1, 2, 3, 4, 5五个参数而不是[1, 2, 3, 4, 5]一个参数
+```
+### 四、箭头函数
+#### 1、var f = num => num;   //箭头后的是行为，单写变量就是return
  相当于var f = function (num) {
              return num;
       }
 
-2、var f = num => ({name: 123});   //单写对象就是return，不过要加()
+#### 2、var f = num => ({name: 123});   //单写对象就是return，不过要加()
  相当于var f = function (num) {
              return {name: 123};
       }
-3、var f = num => console.log(num);
+#### 3、var f = num => console.log(num);
  相当于var f = function (num) {
            console.log(num);
       }
 
-4、var f = num => {num++;  console.log(num);}  //多语句要用{}扩起来
+#### 4、var f = num => {num++;  console.log(num);}  //多语句要用{}扩起来
  相当于var f = function (num) {
            num++;
            console.log(num);
       }
 
-6、var f = (num1, num2) => {num1++;  console.log(num2);} //多参数要用()，单参数也可用()
+#### 6、var f = (num1, num2) => {num1++;  console.log(num2);} //多参数要用()，单参数也可用()
 
-7、var f = () => num; //无参用()
+#### 7、var f = () => num; //无参用()
 
-8、this指向父级作用域 对象中的方法与对象是同一个作用域，对象与该对象中的对象也是同一个作用域 函数中的所有都在该函数作用域内（其实对象没有作用域这一说）
+#### 8、this指向父级作用域 对象中的方法与对象是同一个作用域，对象与该对象中的对象也是同一个作用域 函数中的所有都在该函数作用域内（其实对象没有作用域这一说）
 
-9、没有arguments形参
+#### 9、没有arguments形参
 
-10、可嵌套
+#### 10、可嵌套
+### 五、字符串方法
+#### 1、padStart
+```
+//maxLength是填充后的字符串的总长度，fillString是要填充的字符串，padStart是在开头填充，padEnd是在结尾填充
+String.prototype.padStart(maxLength, fillString='')
+String.prototype.padStart(maxLength, fillString='')
+```
