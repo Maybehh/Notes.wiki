@@ -49,6 +49,11 @@ v-on注册的事件都是冒泡的
 v-model="msg" m v双向绑定（不用写属性，绑定的是value，根据具体的表单元素决定value的值）
 
 //class v-bind时对象的属性可加引号可不加
+当属性带-就必须加引号
+
+//v-for
+v-for="item in 10"  数字的话从1开始
+加key  key只能是number或者string
 ```
 ### 三、html模板  字符串模板  render函数
 #### 1、html模板
