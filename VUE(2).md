@@ -47,6 +47,8 @@ v-on注册的事件都是冒泡的
 
 //v-bind 是m决定v
 v-model="msg" m v双向绑定（不用写属性，绑定的是value，根据具体的表单元素决定value的值）
+
+//class v-bind时对象的属性可加引号可不加
 ```
 ### 三、html模板  字符串模板  render函数
 #### 1、html模板
