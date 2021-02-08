@@ -6,6 +6,7 @@
 
 //设置根路径
 Vue.http.options.root = 'http://vue.studyit.io/';  //最后斜杠可加可不加
+Vue.http.options.emulateJSON = true;   //全局设置post方式提交内容类型
 
 methods: {
     getInfo () {//要以相对路径开头且开头不能为/，否则不会启用根路径配置，开头/的话会被匹配成当前js文件所在的根目录
