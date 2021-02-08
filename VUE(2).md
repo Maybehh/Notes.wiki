@@ -150,3 +150,12 @@ var vm = new Vue({
 + 第一个参数el是原生的js对象
 #### 1、bind
 是指令在第一次绑定到元素上时，只执行一次，是在dom解析过程中，渲染到dom树上，还没有插入文档dom，这时候调用focus方法没有作用（一个元素只有在插入文档dom后才能获取焦点）
+### 六、生命周期
+#### 1、beforeCreate()
+第一个，初始化一个空的vue实例对象，data和methods中的数据还没有初始化
+#### 2、created()
+第二个，data和methods被初始化好了，想要调用data和methods最早得在这里调用
+#### 3、beforeMount()
+第三个，模板在内存中渲染好了，但未渲染到页面中，所以此时document.get啥的获取不到
+#### 4、mounted()
+第四个，页面已经渲染到页面中了，vue实例对象创建完毕
