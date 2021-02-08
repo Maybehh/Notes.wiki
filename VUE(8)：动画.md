@@ -25,6 +25,8 @@ li { transition: all .8s ease; }
 控制transition-group中的元素位移
 .v-move { transition: all .6s ease; }
 必须设置.v-leave-active { position: absolute; }不然没有位移过渡效果
+//设置position: absolute后若没有设置宽高，默认是内容撑开的宽高
+//设置为display: block;就是块级元素，默认宽是100%，可设置宽高，设定后宽高就是设定的值，但是仍然占满一行，因为默认外边距会占满剩余空间
 插入删除过渡动画和位移过渡动画同时开始
 ```
 #### 3、
