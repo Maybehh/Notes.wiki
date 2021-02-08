@@ -12,3 +12,10 @@
 ##### 2.2、 jq的方式必须使用第二个参数done进行回调（见官网）
 #### 3、after-enter事件
 动画结束后触发的事件
+### 三、注意事项
+#### 1、
+```
+li { transition: all .8s ease; }
+.v-enter-active { transition: all .6s ease; }
+当li元素有插入和删除时，插入和删除的设定（即.v-等类名内的样式）样式的动画效果是.6s，其他的动画效果是.8s
+```
