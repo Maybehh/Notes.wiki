@@ -1,3 +1,14 @@
 ### 一、半场动画
 + enter是入场动画（出现）
 + leave是离场动画（消失）
+### 二、钩子
++ 第一个参数el是要执行动画的那个dom元素，是原生的js dom对象
+#### 1、before-enter事件
+动画开始之前的样式
+#### 2、enter事件
+动画进入后的样式，可以设置动画结束的样式，transition在这里设置
+##### 2.1、 el.offsetWidth; 这句话得加在enter事件触发的函数里，不然没有过渡效果（和offset相关就行，offsetHeight等都可以)（写了done()也不会有过渡效果，必须得写el.offsetWidth）
++ 这里的第二个参数done函数其实就是下一阶段的after-enter事件的触发函数，把done()写在enter事件触发函数内，可以接着调用after-enter的触发函数，好处：enter触发函数执行完后，会有一点时间间隔才会接着调用after-enter触发函数，直接写在enter里就可以直接调用，不会有时间间隔
+##### 2.2、 jq的方式必须使用第二个参数done进行回调（见官网）
+#### 3、after-enter事件
+动画结束后触发的事件
