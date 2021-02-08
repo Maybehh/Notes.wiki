@@ -26,3 +26,27 @@ li { transition: all .8s ease; }
 .v-move { transition: all .6s ease; }
 必须设置.v-leave-active { position: absolute; }不然没有位移过渡效果
 ```
+#### 3、
+```
+transition-group默认渲染为span标签
+<ul>
+  <transition-group>
+      <li v-for="item in list">{{ item.id }}</li>
+  </transition-group>
+</ul>
+最后渲染为
+<ul>
+  <span>
+      <li v-for="item in list">{{ item.id }}</li>
+  </span>
+</ul>
+
+//tag属性可更改
+<transition-group tag="ul">
+    <li v-for="item in list">{{ item.id }}</li>
+</transition-group>
+渲染为
+<ul>
+    <li v-for="item in list">{{ item.id }}</li>
+</ul>
+```
