@@ -4,9 +4,12 @@
 ```
 <input type="button" @click="getInfo">
 
+//设置根路径
+Vue.http.options.root = 'http://vue.studyit.io/';  //最后斜杠可加可不加
+
 methods: {
-    getInfo () {
-        this.$http.get('http...').then(function (result) {
+    getInfo () {//要以相对路径开头且开头不能为/，否则不会启用根路径配置
+        this.$http.get('api/getprodList').then(function (result) {
              console.log(result.body)
         });
 
