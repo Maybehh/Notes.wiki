@@ -17,5 +17,12 @@
 ```
 li { transition: all .8s ease; }
 .v-enter-active { transition: all .6s ease; }
-当li元素有插入和删除时，插入和删除的设定（即.v-等类名内的样式）样式的动画效果是.6s，其他的动画效果是.8s
+//当li元素有插入和删除时，插入和删除的设定（即.v-等类名内的样式）样式的动画效果是.6s，其他的动画效果是.8s
+//如果没有设置.v-enter-active就是.8s
+```
+#### 2、
+```
+控制transition-group中的元素位移
+.v-move { transition: all .6s ease; }
+必须设置.v-leave-active { position: absolute; }不然没有位移过渡效果
 ```
