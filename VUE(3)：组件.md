@@ -1,6 +1,7 @@
-一、组件
-1、Vue.component
-(1)全局
+### 一、组件
+#### 1、Vue.component
+##### (1)全局
+```
 <div id="demo">
    <my-component></my-component>
 </div>
@@ -8,7 +9,7 @@
    <my-component></my-component>
 </div>
 <script type="text/javascript">
-   //全局下，任何一个Vue实例都可以使用，div仍存在，替换的是<my-component></my-component>
+//全局下，任何一个Vue实例都可以使用，div仍存在，替换的是<my-component></my-component>
    Vue.component("my-component", {
         template: `<div>我是一个组件</div>`
    })
@@ -19,8 +20,9 @@
       el: "#demo1"
    })
 </script>
-
-(2)局部
+```
+##### (2)局部
+```
 <div id="demo">
    <my-component></my-component>
    <llw></llw>  //替换成功
@@ -45,17 +47,19 @@
       el: "#demo1"
    })
 </script>
-
-2、指令Vue.directive
-(1)全局
+```
+#### 2、指令Vue.directive
+##### (1)全局
+```
 Vue.directive("focus", {
     update() {}
 })
 new Vue({
    el: "#demo"
 })
-
-(2)局部
+```
+##### (2)局部
+```
 new Vue({
    el: "#demo",
    directive: {
@@ -64,8 +68,9 @@ new Vue({
       }
    }
 })
-
-二、html模板规则
+```
+### 二、html模板规则
+```
 <table>
    <div></div>
 </table>
@@ -83,8 +88,9 @@ new Vue({
    <tr is="my-component"></tr>
 </table>
 就会成功按结构渲染
-
-三、字符串模板
+```
+### 三、字符串模板
+```
 不用遵循html模板规则，怎么写就怎么渲染
 即可以
 new Vue({
@@ -92,9 +98,10 @@ new Vue({
    template: `<table><my-component></my-component></table>`
 })
 会成功按缩写结构渲染（table内包裹my-component）
-
-四、组件内可以写数据
-(1)
+```
+### 四、组件内可以写数据
+#### (1)
+```
 Vue.component("my-component", {
     template: `<div>我是一个组件{{count}}</div>`,
     data: function () {  //要写成函数的形式，局部，只在该组件内有效
@@ -103,8 +110,9 @@ Vue.component("my-component", {
        }
     }
 })
-
-(2)
+```
+#### (2)
+```
 var data = {  //这样子data是全局变量，改变的count是data下的，因此会点击一个该组件所有的该组件都改变
     count: 0;
 }
@@ -116,8 +124,9 @@ Vue.component("my-component", {
         return data;
     }
 })
-
-五、自定义属性props
+```
+### 五、自定义属性props
+```
 <div id="demo">
    <my-component :name="name"></my-component>
 </div>
@@ -148,8 +157,9 @@ new Vue({
        name: "llw"  //设置name
     }
 })
-
-六、避免获取props变量后直接添加使用渲染
+```
+### 六、避免获取props变量后直接添加使用渲染
+```
 <div id="demo">
    <button @click="clickShow">点击显示</button>
    <my-component :name="num1" v-show="ifShow"></my-component> //点击隐藏后再点击出现会重新渲染，此时传0
@@ -193,17 +203,19 @@ data: function () {
          count: this.name;
       }
 }
-
-七、父子组件及其传值
+```
+### 七、父子组件及其传值
+```
 <div id="demo">
    <my-component :name="num1" v-show="ifShow"></my-component>
    <my-component :name="num2" v-show="ifShow"></my-component>
 </div>
 
 div是父组件（vue实例所绑定的元素），两个my-component都是子组件
-
-(1)父组件传子组件值（通过props）
-(2)子组件传父组件值（通过自定义事件）
+```
+#### (1)父组件传子组件值（通过props）
+#### (2)子组件传父组件值（通过自定义事件）
+```
 <div id="demo">
    {{total}}
    <llw v-on:addtotal="add"></llw>
@@ -239,9 +251,10 @@ div是父组件（vue实例所绑定的元素），两个my-component都是子�
          }
     })
 </script>
-
-(3)渲染dom节点
-1、麻烦的方式：
+```
+#### (3)渲染dom节点
+##### 1、麻烦的方式：
+```
 <div id="demo">
    <llw name="<div>我是div</div>"></llw>
 </div>
@@ -264,9 +277,10 @@ div是父组件（vue实例所绑定的元素），两个my-component都是子�
         }
     })
 </script>
-
-2、slot
-(1)无内容
+```
+##### 2、slot
+###### (1)无内容
+```
 <div id="demo">
    <llw></llw>
 </div>
@@ -284,8 +298,9 @@ div是父组件（vue实例所绑定的元素），两个my-component都是子�
    })
 </script>
 当组件<llw></llw>里无内容时，会正常渲染（但不会渲染显示slot标签，slot里的内容会显示的）
-
-(2)有内容
+```
+###### (2)有内容
+```
 <div id="demo">
    <llw>
       <div>我是一个div</div>
@@ -307,8 +322,9 @@ div是父组件（vue实例所绑定的元素），两个my-component都是子�
    })
 </script>
 当组件<llw></llw>里有内容时，<llw></llw>里的内容会替换掉<slot>标签所有东西（包括slot标签）
-
-(3)变换顺序渲染
+```
+###### (3)变换顺序渲染
+```
 <div id="demo">
    <llw>
       <div slot="one">我是一个div</div>
@@ -334,3 +350,4 @@ div是父组件（vue实例所绑定的元素），两个my-component都是子�
    })
 </script>
 <div slot="one">会替换<slot name="one">里的东西（先渲染template，然后看组件是否有内容，再进行替换）
+```
