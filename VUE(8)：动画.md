@@ -25,6 +25,7 @@ li { transition: all .8s ease; }
 控制transition-group中的元素位移
 .v-move { transition: all .6s ease; }
 必须设置.v-leave-active { position: absolute; }不然没有位移过渡效果
+插入删除过渡动画和位移过渡动画同时开始
 ```
 #### 3、
 ```
