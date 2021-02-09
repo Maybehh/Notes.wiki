@@ -69,6 +69,44 @@ new Vue({
    }
 })
 ```
+#### 3、创建组件
++ vue.extend()具体见官方文档
+##### 3.1、vue.extend和vue.component
+```
+<my-com1></my-com1>
+
+var com1 = Vue.extend({  //创建组件对象
+   template: '<h3>这是使用Vue.extend创建的组件</h3>'
+})
+Vue.conmponent('myCom1', com1);
+
+Vue.conmponent('myCom1', Vue.extend({
+   template: '<h3>这是使用Vue.extend创建的组件</h3>'
+}));
+
+Vue.conmponent('myCom1', {
+   template: '<h3>这是使用Vue.component创建的组件</h3>'
+});
+```
+##### 3.2、<template>
+```
+<div id="app">
+    <mycom></mycom>
+</div>
+
+<template id="tmp">
+    <div>
+       <h1>年后</h1>
+       <h3>你好</h3>
+    </div>
+</template>
+
+<script>
+   Vue.conmponent('mycom', {
+        template: '#tmp'
+   });
+</script>
+```
 ### 二、html模板规则
 ```
 <table>
