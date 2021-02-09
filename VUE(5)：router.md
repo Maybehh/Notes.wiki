@@ -226,6 +226,8 @@ var router = new VueRouter({
 // </div>
 // 会渲染，work组件必须是在/home路由匹配组件里的<router-view></router-view>渲染，此时路径是/home/work，首先匹配到/home，home组件渲染在#app中的<router-view></router-view>，此时继续匹配子路由，work组件在home组件里的<router-view></router-view>渲染
 //
+// 3.1、在3的基础上，把home组件变成'<h1>home</h1>'，home组件里没有router-view，因此work组件渲染失败，但是home组件渲染成功，且不会因work组件匹配失败而不渲染
+//
 // 4、router中
 //var router = new VueRouter({
 //    routes: [{
