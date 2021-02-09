@@ -158,11 +158,11 @@ var router = new vueRouter({
 ### 四、匹配问题
 ```
 <router-link to="/" active-class="cac" tag="li"> 跳转根
-var router = new vueRouter({  匹配根
+var router = new VueRouter({  匹配根
     routes: [{
       path: '/',
       component: home  
-    }, ...
+    }, ...]
 })
 在匹配的时候，因为匹配后续哪一个都会先匹配到/，因此结果根和具体的位置都会匹配（都会加上class等，因为页面只能有一个（不管写了多少个router-view标签，匹配的结果是对应router-view标签的），所以渲染页面会是具体的位置那个）
 
@@ -176,7 +176,7 @@ mouseover的时候就会开始跳转to，路由开始监听匹配
 
 ### 七、`<router-link :to="{name: 'about'}" active-class="cac" tag="li">`
 ```
-var router = new vueRouter({
+var router = new VueRouter({
     routes: [{  //就不用匹配一大长串了，只匹配name就可以了
       path: '/about/1/2/3/4',
       name: 'about',
@@ -186,12 +186,94 @@ var router = new vueRouter({
 ```
 ### 八、子路由
 #### (1)
++ 路径匹配是/...的格式，前面一定有/
++ 每次匹配会把文档里的router-view全部重新匹配，因此每个路由得把所有router-view都声明匹配哪个组件
++ 子路由匹配的组件是渲染在父路由的组件下的
 ```
-<router-link to="/about/work">work</router-link>
-<router-link to="/about/study">study</router-link>
-<router-link to="/about/hobby">hobby</router-link>
+//整个过程：
+//1、点击home，渲染home组件在#app中的<router-view></router-view>
+//2、点击work, 渲染work组件在home组件中的<router-view></router-view>
+//
+//其他易出错的情况：
+//1、<template id='children'>
+//      <router-link to="/work">work</router-link>
+//      <router-link to="/study">study</router-link>
+//      <router-link to="/hobby">hobby</router-link>
+//      <router-view></router-view>
+//   </template>
+//  router同正确例子的写法
+// 这样子路径是/work，渲染在#app中的<router-view></router-view>，但在router中 找不到该匹配路由，因此不显示
+//
+//2、<template id='children'>
+//      <router-link to="/home/work">work</router-link>
+//      <router-link to="/home/study">study</router-link>
+//      <router-link to="/home/hobby">hobby</router-link>
+//      <router-view></router-view>
+//   </template>
+//   
+//   var router = new VueRouter({
+//      routes: [
+//           { path: '/home', component: home },
+//           { path: '/home/work', component: work }
+//      ]
+//   })
+// 这样子路径是/home/work，渲染在#app中的<router-view></router-view>，是work组件
+//
+// 3、不写home组件，直接写
+// <div id='app'>
+//   <router-link to="/home/work">work</router-link>
+//   <router-view></router-view>
+// </div>
+// 会渲染，work组件必须是在/home路由匹配组件里的<router-view></router-view>渲染，此时路径是/home/work，首先匹配到/home，home组件渲染在#app中的<router-view></router-view>，此时继续匹配子路由，work组件在home组件里的<router-view></router-view>渲染
+//
+// 4、router中
+//var router = new VueRouter({
+//    routes: [{
+//      path: '/home',
+//      name: 'home',
+//      component: home,
+//      children: [{
+//          path: '/study',  //加了/之后是在根目录下匹配，此时路径是/study，不管当前的前缀父路由，即相当于在routes: []中增加了{ path: '/study', component: study }
+//          component: study
+//      }]
+//    }]
+//});
+//
+//5、router中
+//var router = new VueRouter({
+//    routes: [{
+//      path: 'home',   //这里前面没有/，不渲染，./也不渲染
+//      component: home
+//    }]
+//});
 
-var router = new vueRouter({  匹配根
+<div id='app'>
+   <router-link to="/home">home</router-link>
+   <router-view></router-view>
+</div>
+
+<template id='children'>
+   <router-link to="/home/work">work</router-link>
+   <router-link to="/home/study">study</router-link>
+   <router-link to="/home/hobby">hobby</router-link>
+   <router-view></router-view>
+</template>
+
+// work、study、hobby三个组件只能渲染在home组件中的router-view
+var home = {
+   template: '#children'
+}
+var work = {
+   template: '<h1>work</h1>'
+}
+var study = {
+   template: '<h1>study</h1>'
+}
+var hobby = {
+   template: '<h1>hobby</h1>'
+}
+
+var router = new VueRouter({  匹配根
     routes: [{
       path: '/home',  //会自动加/，即'/home/'
       name: 'home', //此时给这里就不太准确了，会有警告
@@ -205,6 +287,11 @@ var router = new vueRouter({  匹配根
           component: study
       }]
     },...]
+});
+
+new Vue({
+      el: '#app',
+      router: router
 })
 ```
 #### (2)精准匹配问题
@@ -212,7 +299,7 @@ var router = new vueRouter({  匹配根
 
 ### 九、回到上一页时的浏览位置（刷新本页的时候会自动定位到上次浏览的位置，浏览器为我们做到了这一点，但回退和前进页面并没有做到）
 ```
-var router = new vueRouter({
+var router = new VueRouter({
     linkActiveClass: 'ac',
     mode: 'history', //只在history模式下有效
     scrollBehavior(to, from, savedPosition) {  //通过记录位置实现前进回退定位
