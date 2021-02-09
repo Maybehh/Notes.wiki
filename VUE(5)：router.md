@@ -155,7 +155,7 @@ var router = new vueRouter({
     }]
 })
 ```
-### 四、
+### 四、匹配问题
 ```
 <router-link to="/" active-class="cac" tag="li"> 跳转根
 var router = new vueRouter({  匹配根
@@ -247,4 +247,19 @@ scrollBehavior(to, from, savedPosition) { //得有滚动条才会触发
     }
 }
 ```
-### 十一、动画
+### 十一、参数
+```
+<router-link to="/login?id=10&name=zs">登录</router-link>
+path的匹配规则不用修改，不用增加参数之类的
+var login = {
+    template: '<h1>登录 --- {{ $route.query.id }}</h1>',  //或者{{ this.$route.query.id }}也可以
+    data () {
+       return {
+          
+       }
+    },
+    created () {
+       console.log(this.$route.query.id);
+    }
+}
+```
