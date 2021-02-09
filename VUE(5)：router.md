@@ -107,10 +107,11 @@ var router = new vueRouter({
     }]
 })
 ```
-###### 4、<li><router-link to="/home" active-class="cac">home</router-link></li>
+###### 4、
+`<li><router-link to="/home" active-class="cac">home</router-link></li>`
 单独设置点击时该router-link-active这个类名变成cac，其他的在该router内的还是ac
 
-###### 5、<li><router-link to="/home" active-class="cac" tag="div">home</router-link></li>
+###### 5、`<li><router-link to="/home" active-class="cac" tag="div">home</router-link></li>`
 这个时候就会被渲染成div元素了（其他不变，类名和点击事件仍然会注入）
 
 ###### 6、可以包裹其他元素
@@ -166,12 +167,12 @@ var router = new vueRouter({  匹配根
 <router-link to="/" active-class="cac" tag="li" exact>
 加上exact就会精确匹配到目的位置那一个而不匹配根
 ```
-### 五、<router-link to="/" active-class="cac" tag="li" event="mouseover">
+### 五、`<router-link to="/" active-class="cac" tag="li" event="mouseover">`
 mouseover的时候就会开始跳转to，路由开始监听匹配
 
-### 六、<router-link :to="{path: '/'}" active-class="cac" tag="li">
+### 六、`<router-link :to="{path: '/'}" active-class="cac" tag="li">`
 
-### 七、<router-link :to="{name: 'about'}" active-class="cac" tag="li">
+### 七、`<router-link :to="{name: 'about'}" active-class="cac" tag="li">`
 ```
 var router = new vueRouter({
     routes: [{  //就不用匹配一大长串了，只匹配name就可以了
