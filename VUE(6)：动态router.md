@@ -34,7 +34,7 @@ export default {
 ```
 index.js
 {
-   path: '/user/:id',  //:id代表是可变的，看路由后面接的是啥，如/user/1， 则在$route.params.id就会是1，  :后面写啥最后的params.就是啥
+   path: '/user/:id/:name',  //:id代表是可变的，看路由后面接的是啥，如/user/1/ls， 则在$route.params.id就会是1，在$route.params.name就会是ls，  :后面写啥最后的params.就是啥
 }
 ```
 ### 三、钩子函数created()（在组件渲染完成后会自动执行）
