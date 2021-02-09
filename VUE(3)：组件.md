@@ -107,6 +107,28 @@ Vue.conmponent('myCom1', {
    });
 </script>
 ```
+##### 3.3、通过对象字面量
+```
+var login = {
+    template: '<h2>你好</h2>'
+}
+
+//全局
+<script>
+   Vue.conmponent('mylogin', login);
+</script>
+
+//私有
+<script>
+   new Vue({
+      el: ...,
+      components: {
+          'mylogin': login,
+          login,  //即login: login
+      }
+   })
+</script>
+```
 ### 二、html模板规则
 ```
 <table>
