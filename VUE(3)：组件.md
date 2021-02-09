@@ -156,8 +156,8 @@ var data = {  //这样子data是全局变量，改变的count是data下的，因
 }
 Vue.component("my-component", {
     template: `<div>
-    <button @click="count++">{{count}}</button>
-    </div>`,
+                   <button @click="count++">{{count}}</button>
+               </div>`,
     data: function () {
         return data;
     }
@@ -170,9 +170,9 @@ Vue.component("my-component", {
 </div>
 Vue.component("my-component", {
     template: `<div>
-    <button @click="count++">{{count}}</button>
-    {{name}}
-    </div>`,
+                  <button @click="count++">{{count}}</button>
+                  {{name}}
+               </div>`,
     data: function () {
         return {
            count: 0;
@@ -389,6 +389,6 @@ div是父组件（vue实例所绑定的元素），两个my-component都是子�
 </script>
 <div slot="one">会替换<slot name="one">里的东西（先渲染template，然后看组件是否有内容，再进行替换）
 ```
-八、模块和组件
+### 八、模块和组件
 + 模块化：是从代码逻辑的角度进行划分：方便代码分层开发，保证每个功能模块的职能单一
 + 组件化：是从UI界面的角度进行划分：前端的组件化，方面UI组件的重用
