@@ -88,7 +88,7 @@ Vue.conmponent('myCom1', {
    template: '<h3>这是使用Vue.component创建的组件</h3>'
 });
 ```
-##### 3.2、<template>
+##### 3.2、template标签方式
 ```
 <div id="app">
     <mycom></mycom>
@@ -205,8 +205,8 @@ new Vue({
 </div>
 Vue.component("my-component", {
     template: `<div>
-    <button @click="name++">{{name}}</button>  //能执行但会报错，应该避免props获取变量后直接添加
-    </div>`,
+                  <button @click="name++">{{name}}</button>  //能执行但会报错，应该避免props获取变量后直接添加
+               </div>`,
     data: function () {
         return {
            count: 0;
