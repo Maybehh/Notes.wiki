@@ -186,6 +186,8 @@ Vue.component("my-component", {
 })
 ```
 ### 五、自定义属性props
++ props是只读的（可以改，改完修改成功且报错）
++ data是可读可写的
 ```
 <div id="demo">
    <my-component :name="name"></my-component>
@@ -414,3 +416,17 @@ div是父组件（vue实例所绑定的元素），两个my-component都是子�
 ### 八、模块和组件
 + 模块化：是从代码逻辑的角度进行划分：方便代码分层开发，保证每个功能模块的职能单一
 + 组件化：是从UI界面的角度进行划分：前端的组件化，方面UI组件的重用
+### 九、自定义事件
+#### 1、父组件向子组件传递方法
++ 命名问题看官方文档自定义事件
+```
+//父组件：
+<com @funcname="show"></com>  //这里的show就不能有()了，不然就是传show方法执行后的返回值了
+
+//子组件：
+methods: {
+   myclick () {
+       this.$emit('funcname', arg1, arg2);
+   }
+}
+```
