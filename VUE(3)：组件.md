@@ -430,3 +430,37 @@ methods: {
    }
 }
 ```
+### 十、$refs 引用
++ 一个对象，持有注册过 ref attribute 的所有 DOM 元素和组件实例
+#### 1、dom元素
+```
+<h3 ref="myh3">哈哈哈</h3>
+
+<script>
+methods: {
+   geElement () {
+        console.log(this.$refs.myh3.innerText);
+   }
+}
+</script>
+```
+#### 2、组件
+```
+<div id="app">
+    <login ref="login"></login>
+</div>
+
+<script>
+    new Vue({
+       el: '#app',
+       data: {
+          msg: ''
+       },
+       methods: {
+          getMsg () {
+              this.msg = this.$refs.login.msg;   //login组件中有msg这个data，这样子就可以获取子组件的值或方法
+          }
+       }
+    })
+</script>
+```
