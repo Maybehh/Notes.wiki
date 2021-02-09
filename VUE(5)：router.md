@@ -1,14 +1,16 @@
-1、__dirname是当前文件夹名
+### 一、做单页面应用
+#### 1、__dirname是当前文件夹名
+```
 import home from '@/component/home';
-
 写在webpack.base.conf.js(在build文件目录下)：
 @ = resolve('src')
 function resolve(dir) {
    return path.join(__dirname, '..', dir);  //'..'是上一级
 }
-
-一、做单页面应用
-2、(1)在main.js下写
+```
+#### 2、
+##### (1)在main.js下写
+```
    import home from '@/component/home';
    import document from '@/component/document';
    var router = new vueRouter({ 根组件是不变的(App.vue)
@@ -28,8 +30,9 @@ function resolve(dir) {
          App: App
       }
    })
-
-(2)在router文件夹的index.js下写所有组件
+```
+##### (2)在router文件夹的index.js下写所有组件
+```
 在main.js写import router from './router' //import的文件会执行然后获得export出来的
 
 router文件夹的index.js：
@@ -48,9 +51,10 @@ var router = new vueRouter({
 })
 
 export default router;
-
-3、导航栏例子
-(1)哈希值
+```
+#### 3、导航栏例子
+##### (1)哈希值
+```
 App.vue的template有
 <a href="#/about">about</a>
 
@@ -64,8 +68,9 @@ var router = new vueRouter({
       component: document
     }]
 })
-
-(2)其他模式
+```
+##### (2)其他模式
+```
 <a href="/about">about</a>
 
 var router = new vueRouter({
@@ -78,18 +83,18 @@ var router = new vueRouter({
       component: document
     }]
 })
-
-1、会跳转，hash模式就不会跳转，history要和后台配合
-
+```
+###### 1、会跳转，hash模式就不会跳转，history要和后台配合
+```
 <li><router-link to="/home">home</router-link></li>
 会自动注入一个点击事件（默认是a标签）
 写成这个格式就不会跳转了，在渲染时会变成<a href="/home></a>
 并且这个格式下的哈希模式，在渲染时会变成<a href="#/home></a>
-
-2、在点击之后还会自动添加两个class类名到a标签上，class="router-link-exact-active router-link-active" 只要给这两个类名添加样式就可以改变了
+```
+###### 2、在点击之后还会自动添加两个class类名到a标签上，class="router-link-exact-active router-link-active" 只要给这两个类名添加样式就可以改变了
 点击其他的时候该元素本身的类名会自动去除
-
-3、类名可配置：
+###### 3、类名可配置：
+```
 var router = new vueRouter({
     linkActiveClass: 'ac',  //把router-link-active这个类名变成ac了
     mode: 'history', //默认是hash
@@ -101,22 +106,24 @@ var router = new vueRouter({
       component: document
     }]
 })
-
-4、<li><router-link to="/home" active-class="cac">home</router-link></li>
+```
+###### 4、<li><router-link to="/home" active-class="cac">home</router-link></li>
 单独设置点击时该router-link-active这个类名变成cac，其他的在该router内的还是ac
 
-5、<li><router-link to="/home" active-class="cac" tag="div">home</router-link></li>
+###### 5、<li><router-link to="/home" active-class="cac" tag="div">home</router-link></li>
 这个时候就会被渲染成div元素了（其他不变，类名和点击事件仍然会注入）
 
-6、可以包裹其他元素
+###### 6、可以包裹其他元素
+```
 <router-link to="/home" active-class="cac" tag="li">
   <i>你好</i>
   home
 </router-link>
+```
+### 二、引入多个css可以在一个新css文件里@import '...' 引入其他css文件，则html只需要引入import该新css
 
-二、引入多个css可以在一个新css文件里@import '...' 引入其他css文件，则html只需要引入import该新css
-
-三、
+### 三、
+```
 var router = new vueRouter({
     routes: [{
       path: '/about',
@@ -144,8 +151,9 @@ var router = new vueRouter({
       }
     }]
 })
-
-四、
+```
+### 四、
+```
 <router-link to="/" active-class="cac" tag="li"> 跳转根
 var router = new vueRouter({  匹配根
     routes: [{
@@ -157,13 +165,14 @@ var router = new vueRouter({  匹配根
 
 <router-link to="/" active-class="cac" tag="li" exact>
 加上exact就会精确匹配到目的位置那一个而不匹配根
-
-五、<router-link to="/" active-class="cac" tag="li" event="mouseover">
+```
+### 五、<router-link to="/" active-class="cac" tag="li" event="mouseover">
 mouseover的时候就会开始跳转to，路由开始监听匹配
 
-六、<router-link :to="{path: '/'}" active-class="cac" tag="li">
+### 六、<router-link :to="{path: '/'}" active-class="cac" tag="li">
 
-七、<router-link :to="{name: 'about'}" active-class="cac" tag="li">
+### 七、<router-link :to="{name: 'about'}" active-class="cac" tag="li">
+```
 var router = new vueRouter({
     routes: [{  //就不用匹配一大长串了，只匹配name就可以了
       path: '/about/1/2/3/4',
@@ -171,9 +180,10 @@ var router = new vueRouter({
       component: about
     }, ...]
 })
-
-八、子路由
-(1)
+```
+### 八、子路由
+#### (1)
+```
 <router-link to="/about/work">work</router-link>
 <router-link to="/about/study">study</router-link>
 <router-link to="/about/hobby">hobby</router-link>
@@ -193,11 +203,12 @@ var router = new vueRouter({  匹配根
       }]
     },...]
 })
-
-(2)精准匹配问题
+```
+#### (2)精准匹配问题
 <router-link to="/about/" exact></router-link>
 
-九、回到上一页时的浏览位置（刷新本页的时候会自动定位到上次浏览的位置，浏览器为我们做到了这一点，但回退和前进页面并没有做到）
+### 九、回到上一页时的浏览位置（刷新本页的时候会自动定位到上次浏览的位置，浏览器为我们做到了这一点，但回退和前进页面并没有做到）
+```
 var router = new vueRouter({
     linkActiveClass: 'ac',
     mode: 'history', //只在history模式下有效
@@ -221,8 +232,9 @@ var router = new vueRouter({
       component: document
     }]
 })
-
-十、滚动与哈希值
+```
+### 十、滚动与哈希值
+```
 会自动定位到url的锚点(#..)处
 scrollBehavior(to, from, savedPosition) { //得有滚动条才会触发
     if(to.hash) {
@@ -231,3 +243,4 @@ scrollBehavior(to, from, savedPosition) { //得有滚动条才会触发
        }
     }
 }
+```
