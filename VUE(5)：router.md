@@ -8,7 +8,7 @@ function resolve(dir) {
    return path.join(__dirname, '..', dir);  //'..'是上一级
 }
 ```
-#### 2、
+#### 2、使用vue-router
 ##### (1)在main.js下写
 ```
    import home from '@/component/home';
@@ -16,7 +16,7 @@ function resolve(dir) {
    var router = new vueRouter({ 根组件是不变的(App.vue)
        routes: [{
            path: '/',  //加载的是根路径的时候加载home组件
-           component: home
+           component: home  //component的值必须是组件的模板对象，不能是组件的引用名称
        }, {
            path: '/document',  //访问/document就会渲染document组件
            component: document
@@ -53,6 +53,7 @@ var router = new vueRouter({
 export default router;
 ```
 #### 3、导航栏例子
++ 哈希#解释详见https://www.cnblogs.com/joyho/articles/4430148.html
 ##### (1)哈希值
 ```
 App.vue的template有
@@ -93,7 +94,7 @@ var router = new vueRouter({
 ```
 ###### 2、在点击之后还会自动添加两个class类名到a标签上，class="router-link-exact-active router-link-active" 只要给这两个类名添加样式就可以改变了
 点击其他的时候该元素本身的类名会自动去除
-###### 3、类名可配置：
+###### 3、类名全局配置：
 ```
 var router = new vueRouter({
     linkActiveClass: 'ac',  //把router-link-active这个类名变成ac了
@@ -107,11 +108,12 @@ var router = new vueRouter({
     }]
 })
 ```
-###### 4、
+###### 4、类名局部配置
 `<li><router-link to="/home" active-class="cac">home</router-link></li>`
 单独设置点击时该router-link-active这个类名变成cac，其他的在该router内的还是ac
 
-###### 5、`<li><router-link to="/home" active-class="cac" tag="div">home</router-link></li>`
+###### 5、修改元素类型
+`<li><router-link to="/home" active-class="cac" tag="div">home</router-link></li>`
 这个时候就会被渲染成div元素了（其他不变，类名和点击事件仍然会注入）
 
 ###### 6、可以包裹其他元素
@@ -123,7 +125,7 @@ var router = new vueRouter({
 ```
 ### 二、引入多个css可以在一个新css文件里@import '...' 引入其他css文件，则html只需要引入import该新css
 
-### 三、
+### 三、重定向
 ```
 var router = new vueRouter({
     routes: [{
@@ -245,3 +247,4 @@ scrollBehavior(to, from, savedPosition) { //得有滚动条才会触发
     }
 }
 ```
+### 十一、动画
