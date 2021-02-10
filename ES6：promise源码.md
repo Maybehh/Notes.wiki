@@ -1,3 +1,5 @@
++ promise本质：解决回调地狱
+```
 function myPromise(fn) {
      if(typeof fn !== 'function') {
           throw Error(`Promise resolved ${fn} is not a function`)
@@ -89,3 +91,4 @@ var mp = new myPromise(function (resolved, rejected) {
      rejected(123);  //setTimeout时因为执行机制问题会放在最后，异步处理先处理后面的then，这时的状态 
                        是pending
 })
+```
