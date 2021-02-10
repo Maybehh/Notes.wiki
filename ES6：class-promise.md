@@ -269,7 +269,48 @@ const myAjax = (type='GET', data={}, url) => {
      })
 }
 再利用then就可以实现改变了
+
+也可以这么写：
+$(function () {
+   $('#btn').on('click', function () {
+        $.ajax({
+            url: './data.json',
+            type: 'get',
+            dataType: 'json'
+        }).then(function (data) {console.log('success')}, function (data) {console.log('error')});
+   }
+})
 ```
 #### 6、promise.catch()
 `promise.then().then().then().catch(function (err) {console.log(err.message})`
 .then按顺序执行，此时如果有then出错但没有写err回调，会报错，后续then不执行，直接执行catch()
+#### 7、成功获取一个文件后再获取下一个
+```
+const fs = require('fs');
+
+function getFileByPath(fpath) {
+    var promise = new Promise(function (resolve, reject) {
+         fs.readFile(fpath, 'utf-8', (err, dataStr) => {
+               if(err) return reject(err);
+               resolve(dataStr);
+         }
+    });
+    return promise;
+}
+
+getFileByPath('./file/1.txt')
+  .then(function (data) { 
+          cosole.log(data);
+          return getFileByPath('./file/2.txt')
+        }
+   )
+   .then(function (data) { 
+          cosole.log(data);
+          return getFileByPath('./file/3.txt')
+        }
+   )
+   .then(function (data) { 
+          cosole.log(data);
+        }
+   );
+```
