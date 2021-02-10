@@ -147,6 +147,31 @@ class B extends A {}
 `B.__proto__.prototype == A.prototype`
 #### 7、不能直接 A() 会报错的 构造函数 F() 就可以
 ### 二、promise
++ promise表示一个异步操作；每当我们new一个promise的实例，这个实例，就表示一个具体的异步操作
++ 因为是异步操作所以内部拿到操作的结果后，无法使用return把操作结果返回给调用者，这时候，只能使用回调函数的形式把成功或失败的结果返回给调用者
++ 通过.then预先指定回调函数
++ new一个Promise实例的时候，就会立即执行我们为Promise构造函数传递的function
++ new Promise的执行过程是这样的：
+```
+const fs = require('fs');
+
+function getFileByPath(fpath) {
+    var promise = new Promise(function (resolve, reject) {
+         fs.readFile(fpath, 'utf-8', (err, dataStr) => {
+               if(err) return reject(err);
+               resolve(dataStr);
+         }
+    });
+    return promise;
+}
+
+var p = getFileByPath('./file/1.txt');
+p.then(function (data) { cosole.log(data);}, function (err) { cosole.log(err);});
+
+1、Promise构造函数中有then、reject、resolve方法
+2、执行到getFileByPath中的new Promise，Promise里的函数立即执行
+3、
+```
 #### 1、console.dir(promise);  //.dir可以打印出属性和方法等
 #### 2、三种状态
 + pending 就绪状态
@@ -163,7 +188,7 @@ var p = new Promise(function (resolved, rejected) {
      if(num < 50) {
         resolved(num); //pending => resolved
      }else {
-        rejiected('太大了'); //pending => rejected
+        rejected('太大了'); //pending => rejected
      }
 })
 
