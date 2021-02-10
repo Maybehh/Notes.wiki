@@ -72,6 +72,7 @@ export default {
 ```
 export default {
     watch: {
+       // '$route.path': function (newVal, oldVal) {}
        $route(to, from, next) {  //变换路由时会触发
           var id = this.$route.params.id;
           if(id) {
@@ -253,3 +254,6 @@ export default {
    }
 }]
 ```
+### 十、监听文本框输入变化实时输出
+#### 1、使用对文本框监听keyup
+#### 2、watch监听拼接属性
