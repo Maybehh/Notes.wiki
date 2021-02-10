@@ -151,6 +151,9 @@ class B extends A {}
 + 因为是异步操作所以内部拿到操作的结果后，无法使用return把操作结果返回给调用者，这时候，只能使用回调函数的形式把成功或失败的结果返回给调用者
 + 通过.then指定回调函数
 + new一个Promise实例的时候，就会立即执行我们为Promise构造函数传递的function
++ promise.then()返回的是一个promise：
++ 当then中回调函数没有明确返回时（即写上return，则返回的是undefined，因为函数没有写return默认都是返回undefined），默认执行resolve回调（其中得到的data是undefined（返回值））
++ 当then中没有指定err的回调函数但结果是reject时，就会报错，后续的then都不会继续执行
 #### 1、console.dir(promise);  //.dir可以打印出属性和方法等
 #### 2、三种状态
 + pending 就绪状态
@@ -267,3 +270,6 @@ const myAjax = (type='GET', data={}, url) => {
 }
 再利用then就可以实现改变了
 ```
+#### 6、promise.catch()
+`promise.then().then().then().catch(function (err) {console.log(err.message})`
+.then按顺序执行，此时如果有then出错但没有写err回调，会报错，后续then不执行，直接执行catch()
