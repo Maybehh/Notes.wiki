@@ -72,7 +72,7 @@ var store = new Vue.Store({
     state: {
        count: 100;
     },
-    mutations: {
+    mutations: {  //每一个mutation方法只接受两个参数，多个参数装在一个对象中后传对象
        addMutations(state, payload) { //是上面的局部的state
            state.count += payload.a;
        }
