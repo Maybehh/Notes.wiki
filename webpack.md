@@ -17,15 +17,15 @@ npm i xx //还是使用npm命令进行操作
 ```
 ### 三、常见的静态资源
 + Js
- - .js  .jsx  .coffee  .ts
+ 1. .js  .jsx  .coffee  .ts
 + css
- - .css  .less  .sass  .scss
+ 1. .css  .less  .sass  .scss
 + images
- - .jpg  .png  .gif  .svg  .bmp
+ 1. .jpg  .png  .gif  .svg  .bmp
 + 字体文件(fonts)
- - .svg  .ttf  .eot  .woff  .woff2
+ 1. .svg  .ttf  .eot  .woff  .woff2
 + 模板文件
- - .ejs  .jade  .vue
+ 1. .ejs  .jade  .vue
 ### 四、webpack作用
 + 能够处理JS文件的互相依赖关系
 + webpack能够处理JS的兼容问题，把高级的、浏览器不识别的语法转化为低级的、浏览器可以识别的语法
