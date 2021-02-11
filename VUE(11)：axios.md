@@ -31,3 +31,32 @@ instance.interceptors.request.use(config => {
     return config;  //返回配置参数
 })
 ```
+### 五、在VUE中使用axios
++ vue没有Vue.use(axios)
+#### 1、使用
+```
+import axios from 'axios';
+Vue.prototype.$axios = axios;  //将axios绑定在vue原型上，其他组件中可以使用this.$axios
+
+组件中：
+methods: {
+   getData () {
+      this.$axios.get(url, {})
+          .then();
+   }
+}
+```
+#### 2、axios不支持跨域
+```
+解决方法：在webpack里设置
+module.exports = {
+   dev: {
+      proxyTable: {   //在代理里设置
+           target: 'http://....', //设置调用的接口域名和端口号，注意加http
+           pathRewrite: {  //我们在axios里写的地址是'/'，实际上会把请求发送到http://....
+                '^/api': '/'
+           }
+      }
+   }
+}
+```
