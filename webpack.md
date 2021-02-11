@@ -15,3 +15,31 @@ nrm ls  //ls就是list，查看可以使用的安装包的源地址
 nrm use cnpm //现在就是使用cnpm源地址，并没有安装cnpm，无法使用cnpm命令
 npm i xx //还是使用npm命令进行操作
 ```
+### 三、常见的静态资源
++ Js
+ - .js  .jsx  .coffee  .ts
++ css
+ - .css  .less  .sass  .scss
++ images
+ - .jpg  .png  .gif  .svg  .bmp
++ 字体文件(fonts)
+ - .svg  .ttf  .eot  .woff  .woff2
++ 模板文件
+ - .ejs  .jade  .vue
+### 四、webpack作用
++ 能够处理JS文件的互相依赖关系
++ webpack能够处理JS的兼容问题，把高级的、浏览器不识别的语法转化为低级的、浏览器可以识别的语法
+### 五、使用
+#### 1、命令
+```
+webpack 要打包的文件路径 打包好的输出文件路径
+```
+#### 2、使用配置文件
++ 使用配置文件就可以直接使用webpack命令而不用指定文件在命令里
+```
+输入webpack时，webpack做了以下几步：
+1、首先，webpack发现，我们并没有通过命令的形式指定入口和出口
+2、webpack会项目根目录中找webpack.config.js的配置文件
+3、当找到配置文件后，会去解析执行这个配置文件，当解析执行完配置文件后，就得到了配置文件中导出的配置对象
+4、当webpack拿到配置对象后，就拿到了配置对象中指定的入口和出口，然后进行打包构建
+```
