@@ -157,3 +157,4 @@ use: 'url-loader?limit=3333&name=[hash:8]-[name].[ext]'
 2、import 'bootstrap/dist/css/bootstrap.css'
 //如果要通过路径的形式去引入node_modules中的相关文件，可以直接省略路径前面的node-modules这一目录，直接写包名+具体的文件路径，默认会去node_modules中找 
 ```
+#### 10、json中不能写注释
