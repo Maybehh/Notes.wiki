@@ -95,3 +95,20 @@ plugins: [
 3、打包即可
 ```
 ##### 2、使用html-webpack-plugin后，页面中无需手动引入bundle.js，插件会自动生成script标签引入正确位置的bundle.js后插入在页面中
+#### 7、使用样式表
++ link href 会发起二次请求
++ 在main.js导入
+```
+webpack默认只能处理js文件，处理其他类型文件需要第三方加载器loader
+
+1、npm i style-loader css-loader
+2、配置
+module: {
+   rules: [
+      { 
+        test: /\.css$/,
+        use: ['style-loader', 'css-loader']  //调用顺序从右到左，处理结果后给前一个loader，如先css-loader处理，处理后的结果再交给style-loader处理，最后的结果直接交给webpack进行打包合并，最终输出到bundle.js中
+      }
+   ]
+}
+```
