@@ -114,9 +114,34 @@ module: {
         test: /\.less$/,
         use: ['style-loader', 'css-loader', 'less-loader']
       }, {
-        test: /\.less$/,
+        test: /\.sass$/,
         use: ['style-loader', 'css-loader', 'sass-loader']
       }
    ]
 }
+```
+#### 8、url-loader
+##### 1、
+```
+1、npm i url-loader file-loader
+2、{
+        test: /\.(jpg|png|gif|bmp|jpeg)$/,
+        use: 'url-loader'
+   }
+```
+##### 2、默认情况下是生成base64编码的图片
+```
+use: 'url-loader?limit=3333'
+limit给定的值是图片的大小，如果图片大小大于或等于limit的值，则不会被编译成base64
+但引用的图片的名字会被重命名
+```
+```
+use: 'url-loader?limit=3333&name=[name].[ext]'
+保持原来的名字和后缀
+```
+##### 3、webpack-dev-server下会把图片打包到根目录下（同bundle.js）
++ 当两张同名图片出现在不同文件夹下，打包后就会覆盖
++ 解决：
+```
+use: 'url-loader?limit=3333&name=[hash:8]-[name].[ext]'
 ```
