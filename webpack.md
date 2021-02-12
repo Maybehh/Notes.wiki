@@ -160,10 +160,10 @@ use: 'url-loader?limit=3333&name=[hash:8]-[name].[ext]'
 #### 10、json中不能写注释
 #### 11、babel
 + webpack只能处理一部分es6新语法，需要借助loader
-##### 1、在webpack中，可以运行如下两套命令，安装两套包，去安装babel相关的loder功能：
+##### 1、在webpack中，可以运行如下两套命令，安装两套包，去安装babel相关的loder功能（两套都要下载）：
 ```
-1、cnpm i babel-core babel-loader babel-plugin-transform-runtime -D
-2、cnpm i babel-preset-env babel-preset-stage-0 -D
+1、cnpm i babel-core babel-loader babel-plugin-transform-runtime -D  //下载转换
+2、cnpm i babel-preset-env babel-preset-stage-0 -D  //下载语法
 ```
 ##### 2、配置
 ```
