@@ -197,3 +197,4 @@ resolve: {
    }
 }
 ```
+#### 3、在runtime-only下可以使用VUE单文件组件
