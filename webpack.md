@@ -6,6 +6,7 @@
 + 打包到服务器端时，localhost:8080访问服务器时如果有index.html是会默认打开该文件的，没有的话才会打开服务器端的文件目录
 + css独立打包会出现图片位置不一的情况，因此要打包到服务器，注意rules的改变./[name].[ext]
 + webpack、less去看官方文档以及上传的ppt
++ webpack是基于node构建的，node的所有语法在webpack中都是支持的
 ### 二、nrm
 + nrm的作用是切换下载包的源地址
 + 切换后使用命令还是使用npm
