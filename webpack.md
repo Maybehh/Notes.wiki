@@ -160,8 +160,23 @@ use: 'url-loader?limit=3333&name=[hash:8]-[name].[ext]'
 #### 10、json中不能写注释
 #### 11、babel
 + webpack只能处理一部分es6新语法，需要借助loader
-+ 在webpack中，可以运行如下两套命令，安装两套包，去安装babel相关的loder功能：
+##### 1、在webpack中，可以运行如下两套命令，安装两套包，去安装babel相关的loder功能：
 ```
 1、cnpm i babel-core babel-loader babel-plugin-transform-runtime -D
 2、cnpm i babel-preset-env babel-preset-stage-0 -D
+```
+##### 2、配置
+```
+{
+   test: /\.js$/,
+   use: 'babel-loader',
+   exclude: /node_modules/    //除node_modules之外的js才需要处理，而且转换node_modules后会项目会无法运行
+}
+```
+##### 3、在项目根目录中新建一个叫做.babelrc的babel配置文件，这个配置文件属于JSON格式
+```
+{
+   'presets': ['env', 'stage-0'],   //语法
+   'plugins': ['transform-runtime']   //插件
+}
 ```
