@@ -221,3 +221,5 @@ import Vue from 'vue';
 import VueRouter from 'vue-router';
 Vue.use(VueRouter);
 ```
+#### 5、抽离路由模块
+`export default router`
