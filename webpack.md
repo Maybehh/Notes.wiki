@@ -101,13 +101,20 @@ plugins: [
 ```
 webpack默认只能处理js文件，处理其他类型文件需要第三方加载器loader
 
-1、npm i style-loader css-loader
+1、npm i style-loader css-loader less-loader
+   装sass-loader要先装node-sass（看提示，npm可能装不了node-sass，得用cnpm）
 2、配置
 module: {
    rules: [
       { 
         test: /\.css$/,
-        use: ['style-loader', 'css-loader']  //调用顺序从右到左，处理结果后给前一个loader，如先css-loader处理，处理后的结果再交给style-loader处理，最后的结果直接交给webpack进行打包合并，最终输出到bundle.js中
+        use: ['style-loader', 'css-loader'],  //调用顺序从右到左，处理结果后给前一个loader，如先css-loader处理，处理后的结果再交给style-loader处理，最后的结果直接交给webpack进行打包合并，最终输出到bundle.js中
+      }, {
+        test: /\.less$/,
+        use: ['style-loader', 'css-loader', 'less-loader']
+      }, {
+        test: /\.less$/,
+        use: ['style-loader', 'css-loader', 'sass-loader']
       }
    ]
 }
