@@ -158,3 +158,10 @@ use: 'url-loader?limit=3333&name=[hash:8]-[name].[ext]'
 //如果要通过路径的形式去引入node_modules中的相关文件，可以直接省略路径前面的node-modules这一目录，直接写包名+具体的文件路径，默认会去node_modules中找 
 ```
 #### 10、json中不能写注释
+#### 11、babel
++ webpack只能处理一部分es6新语法，需要借助loader
++ 在webpack中，可以运行如下两套命令，安装两套包，去安装babel相关的loder功能：
+```
+1、cnpm i babel-core babel-loader babel-plugin-transform-runtime -D
+2、cnpm i babel-preset-env babel-preset-stage-0 -D
+```
