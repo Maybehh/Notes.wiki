@@ -215,3 +215,9 @@ render (createElements) {
 
 简写： render: h => h(login);
 ```
+#### 4、vue-router
+```
+import Vue from 'vue';
+import VueRouter from 'vue-router';
+Vue.use(VueRouter);
+```
