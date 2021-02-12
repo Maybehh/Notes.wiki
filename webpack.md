@@ -180,3 +180,20 @@ use: 'url-loader?limit=3333&name=[hash:8]-[name].[ext]'
    'plugins': ['transform-runtime']   //插件
 }
 ```
+### 六、webpack与vue
+#### 1、包的查找规则：
+找到node_modules中的对应包的文件夹，打开后找到package.json的包配置文件，在package.json中查找main属性（main属性指定了这个包在被加载时候的入口文件）
+#### 2、使用
+##### 1、npm i vue -S
+##### 2、main.js中
+`import Vue from 'vue';` 导入的Vue构造函数功能不完整，只是提供了runtime-only的方式，并没有提供像网页中那样的使用方式，查看包后发现引入的是vue.runtime.only.js
+##### 3、解决2的问题：
++ `import Vue from '../node_modules/vue/dist/vue.js';`
++ webpack.config.js配置文件设置
+```
+resolve: {
+   alias: {  //修改vue被导入时候的包的路径 
+       'vue$': 'vue/dist/vue.js'
+   }
+}
+```
