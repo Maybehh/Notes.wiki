@@ -465,7 +465,30 @@ methods: {
 </script>
 ```
 ### 十一、单文件组件
+#### 1、
++ es6使用import from 导入，export和export default 导出
++ node使用require导入，module.export和exports导出
+#### 2、使用export default向外导出，可以使用任意的变量来接收
++ 在一个模块中只能有一个export default
+#### 3、一个模块中可以同时使用export default和export
 ```
+export var title = '小行星';
+export default {
+   name: '嘻嘻嘻'
+}
+```
+#### 4、export只能使用{}形式接收，这种形式叫做按需导出
++ 一个模块可以多个export
++ 接收必须使用导出同名变量，可as改名
+```
+export var title = '小行星';
+export var content = '哈哈哈';
+export default {
+   name: '嘻嘻嘻'
+}
+
+import m222, {title as title123, content} from 'test.js';
+//m222是export default导出的内容
 ```
 ### 十二、scoped原理（css属性选择器）
 + 给相关元素加上data-xxx类似的属性，`<div data-v-34d3d245></div>`，样式表中div[data-v-34d3d245]来设置样式
