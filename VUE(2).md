@@ -141,6 +141,13 @@ var vm = new Vue({
          return dom;
      }
 })
+
+var login = {
+   template: '<h1>这是登录组件</h1>'
+}
+render (createElement) {
+   return createElement(login);
+}
 看render函数官方文档
 ```
 ### 四、过滤器
