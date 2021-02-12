@@ -43,3 +43,12 @@ webpack 要打包的文件路径 打包好的输出文件路径
 3、当找到配置文件后，会去解析执行这个配置文件，当解析执行完配置文件后，就得到了配置文件中导出的配置对象
 4、当webpack拿到配置对象后，就拿到了配置对象中指定的入口和出口，然后进行打包构建
 ```
+#### 3、webpack-dev-server 自动打包编译
+```
+在配置文件的script中配置命令
+'script': {
+   'dev': 'webpack-dev-server'
+}
+使用 npm run dev 就相当于执行 webpack-dev-server
+```
++ 注意：webpack-dev-server 这个工具，如果想要正常运行要求在本地项目中必须安装webpack（即使全局安装了webpack也得在项目文件夹里再安装一个本地的）
