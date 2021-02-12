@@ -197,4 +197,21 @@ resolve: {
    }
 }
 ```
-#### 3、在runtime-only下可以使用VUE单文件组件
+#### 3、在runtime-only下使用VUE单文件组件
+##### 3.1、webpack需要loader
++ `cnpm i vue-loader vue-template-compiler -D`
++ 
+```
+{
+   test: /\.vue$/,
+   use: 'vue-loader'
+}
+```
+##### 3.2、render渲染（webpack在runtime-only下单文件组件必须使用render才能渲染）
+```
+render (createElements) {
+   return createElements(login);
+}
+
+简写： render: h => h(login);
+```
