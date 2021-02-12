@@ -464,5 +464,8 @@ methods: {
     })
 </script>
 ```
-### 十一、scoped原理（css属性选择器）
+### 十一、单文件组件
+```
+```
+### 十二、scoped原理（css属性选择器）
 + 给相关元素加上data-xxx类似的属性，`<div data-v-34d3d245></div>`，样式表中div[data-v-34d3d245]来设置样式
