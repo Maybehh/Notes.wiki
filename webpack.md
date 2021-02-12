@@ -52,3 +52,46 @@ webpack 要打包的文件路径 打包好的输出文件路径
 使用 npm run dev 就相当于执行 webpack-dev-server
 ```
 + 注意：webpack-dev-server 这个工具，如果想要正常运行要求在本地项目中必须安装webpack（即使全局安装了webpack也得在项目文件夹里再安装一个本地的）
+#### 4、webpack-dev-server 下的 bundle.js
++ webpack-dev-server 会把项目打包到服务器上，可根据结果的地址访问，此时的bundle.js不是输出在配置文件指定的位置上了
++ 看命令执行结果看具体的webpack output 的位置，html应该引入这个地址下的bundle.js，而不是项目目录里的bundle.js（两个bundle.js不是同一个）
++ webpack-dev-server 打包生成的 bundle.js 并没有存放在实际的物理磁盘上而是直接托管到了电脑的内存中，所以在打包后的项目根目录下，找不到bundle.js（原因是快）
+#### 5、命令参数
+##### 1、命令中加参数（可在配置文件script中配置）
+```
+--open 打开浏览器
+--port 3000 端口为3000
+--contentBase src  网址打开后的默认位置，路径是文件夹的话就会默认打开index.html
+--hot 热更新 每次只打包更新修改的部分而不重新打包整个文件， 修改css样式表时会无刷新浏览器更新，修改js或在js中修改样式就会刷新浏览器更新，这样子可以减少请求的发送
+```
+##### 2、devSerer配置
+```
+const webpack = require('webpack');
+
+devServer: {
+    open: true,
+    port: 3000,
+    contentBase: 'src',
+    hot: true
+}, 
+plugins: [
+    new webpack.HotModuleReplacementPlugin()
+]
+```
+#### 6、把页面放到内存中
+##### 1、
+```
+1、npm i html-webpack-plugin
+
+2、配置文件中
+const htmlwebpackPlugin = require('html-webpack-plugin');
+plugins: [
+   new htmlwebpackPlugin({  //创建一个在内存中生成HTML页面的插件
+       template: path.join(__dirname, './src/index.html);  //指定要放在内存中的界面
+       filename: 'index.html'  //生成的在内存中保存的页面名字
+   })
+]
+
+3、打包即可
+```
+##### 2、使用html-webpack-plugin后，页面中无需手动引入bundle.js，插件会自动生成script标签引入正确位置的bundle.js后插入在页面中
