@@ -62,7 +62,7 @@ webpack 要打包的文件路径 打包好的输出文件路径
 ```
 --open 打开浏览器
 --port 3000 端口为3000
---contentBase src  网址打开后的默认位置，路径是文件夹的话就会默认打开index.html
+--contentBase src  网址打开后的默认位置，路径是文件夹的话就会默认打开index.html  //设置项目中的相对路径的根目录
 --hot 热更新 每次只打包更新修改的部分而不重新打包整个文件， 修改css样式表时会无刷新浏览器更新，修改js或在js中修改样式就会刷新浏览器更新，这样子可以减少请求的发送
 ```
 ##### 2、devSerer配置
@@ -80,6 +80,7 @@ plugins: [
 ]
 ```
 #### 6、把页面放到内存中
++ 放入内存的所有文件都在服务器根目录下
 ##### 1、
 ```
 1、npm i html-webpack-plugin
@@ -127,6 +128,10 @@ module: {
 2、{
         test: /\.(jpg|png|gif|bmp|jpeg)$/,
         use: 'url-loader'
+   },
+   {
+        test: /\.(ttf|eot|svg|woff|woff2)$/,
+        use: 'url-loader'
    }
 ```
 ##### 2、默认情况下是生成base64编码的图片
@@ -144,4 +149,11 @@ use: 'url-loader?limit=3333&name=[name].[ext]'
 + 解决：
 ```
 use: 'url-loader?limit=3333&name=[hash:8]-[name].[ext]'
+```
+#### 9、引入bootstrap
+```
+1、<link href="/node_modules/bootstrap/dist/css/bootstrap.css">  //注意当前/的位置，看--contentBase参数  //二次请求
+
+2、import 'bootstrap/dist/css/bootstrap.css'
+//如果要通过路径的形式去引入node_modules中的相关文件，可以直接省略路径前面的node-modules这一目录，直接写包名+具体的文件路径，默认会去node_modules中找 
 ```
