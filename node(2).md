@@ -249,3 +249,8 @@ fs.watch('./index.css', function (eventname) {
    })
 })
 ```
+### 三、global
+1. process
+#### (1) process.argv
++ argv是一个数组，默认情况下，前两项的数据分别是：node.js环境的路径，当前执行的js文件的全路径 
++ 从第三个参数开始表示命令行的参数
