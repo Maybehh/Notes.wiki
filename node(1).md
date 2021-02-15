@@ -72,3 +72,8 @@ exports：
 + cat 文件名 查看文件内容
 + cat > 文件名 向文件中写上内容  回车后会等待输入 ctrl+C结束输入
 + 使用>是覆盖写入，>>是追加写入
+### 八、REPL
++ read-eval-print-loop 读取代码-执行-打印结果-循环这个过程
++ node命令进入REPL环境
++ _表示最后一次的执行结果
++ .exit退出REPL环境
