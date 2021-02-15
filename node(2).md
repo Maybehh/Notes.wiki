@@ -254,3 +254,7 @@ fs.watch('./index.css', function (eventname) {
 #### (1) process.argv
 + argv是一个数组，默认情况下，前两项的数据分别是：node.js环境的路径，当前执行的js文件的全路径 
 + 从第三个参数开始表示命令行的参数
+### 四、buffer
++ buffer本质上是字节数组
++ 三个字节表示一个汉字(utf8) 
++ toJSON方法不需要显式调用，当JSON.stringify方法调用的时候会自动调用toJSON方法
