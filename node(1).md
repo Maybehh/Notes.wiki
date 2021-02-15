@@ -77,3 +77,26 @@ exports：
 + node命令进入REPL环境
 + _表示最后一次的执行结果
 + .exit退出REPL环境
+### 八、global全局导出
+```
+//导出js文件中
+var flag = 123;
+global.flag = flag;
+
+//导入js文件中
+require('./index.js');   //第一次会去执行index.js文件一次，然后缓存，多次require会直接从缓存获取，不会再执行index.js了
+console.log(global.flag);
+```
+### 九、获取json
+```
+//json中
+{
+   "username": "离开"
+}
+
+//获取
+var m = require('data.json');
+console.log(m);   //m是对象{username: "离开"}
+```
+### 十、不写后缀会默认按 js、json、node三种文件顺序去读取
++ 读取到一种后就不会继续读取了
