@@ -34,6 +34,8 @@ exports：
 ### 三、包
 一个文件夹中由多个js等其他类型文件和package.json组成  
 它就是一个包，package.json写明这个包的信息
++ 全局安装的包位于node.js环境的node_modules目录下，全局安装的包一般用于命令行工具
++ 
 ### 四、package.json
 1. main字段：这个字段的值是你程序主入口模块的id，如果其他用户需要你的包，当用户调用require()方法时，返回的就是这个模块的导出(exports)
 2. dependencies：指定了项目运行所依赖的模块
@@ -44,8 +46,12 @@ exports：
 + latest：安装最新版本
 ### 五、npm的使用
 1. npm init：自动生成一个package.json文件
++ npm init -y 可以直接跳过选项，默认生成package.json
 2. npm install：安装一个包依赖
 3. npm uninstall：卸载模块
+4. 在包里执行 node . 会默认执行包的入口文件
+5. require的参数是包里的package.json里的name选项
+6. npm install --production 仅仅安装生产环境所需要的包
 ### 六、node.js的模块分为两类
 1. 原生模块：原生模块是在node.js源代码编译的时候编译进了二进制执行文件，加载速度最快
 2. 文件模块：文件模块是动态加载的，加载的速度比原生模块慢，但是node.js对原生模块和文件模块都进行了缓存，于是在第二次require时，是不会有重复开销的
@@ -100,3 +106,20 @@ console.log(m);   //m是对象{username: "离开"}
 ```
 ### 十、不写后缀会默认按 js、json、node三种文件顺序去读取
 + 读取到一种后就不会继续读取了
+### 十一、yarn
+1. 安装
+`npm install -g yarn`
+2. 常用命令
++ yarn init 初始化包
++ yarn add 安装包
++ yarn add xxx --dev 开发环境包
++ yarn remove 移除包
++ yarn upgrade 更新包
++ yarn global add xxx 全局
++ 设置下载镜像的地址
+```
+npm config set registry url  
+yarn config set registry url  
+```
++ yarn install 安装所有依赖
++ yarn run 执行命令 
