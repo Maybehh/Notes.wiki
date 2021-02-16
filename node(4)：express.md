@@ -58,7 +58,11 @@ app.get('/user', (req, res) => {
 + 仅处理post请求
 ```
 const bodyParser = require('body-parser');
+//处理application/x-www-form-urlencoded类型
 app.use(bodyParser.urlencoded({extended: false}));
+//处理json类型
+app.use(bodyParser.json());
+ 
 app.post('/login', (req, res) => {
    let data = req.body;
    if(data.username == 'admin' && data.password == '123') {
