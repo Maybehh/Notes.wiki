@@ -235,9 +235,9 @@ $('div').outerWidth(true);
 $('div').width(); 获得width属性（内容区）
 ```
 ### 十七、创建标签
-+ $('</div>')不能创建标签（</div>叫做伪标签）
-+ $('<div>')、$('<div/>')可以创建一个div单标签，但是不能创建带内容的标签
-+ $('<div>div</div>')创建带内容的标签必须写全开闭标签
++ `$('</div>')`不能创建标签（</div>叫做伪标签）
++ `$('<div>')、$('<div/>')`可以创建一个div单标签，但是不能创建带内容的标签
++ `$('<div>div</div>')`创建带内容的标签必须写全开闭标签
 ```
 $('<div class="wrapper"><p><span></span></p></div>').appendTo($('body'));
 ```
@@ -316,11 +316,11 @@ var a = $('li:eq(3)').clone();
 var a = $('li:eq(3)').clone(true);
 ```
 ### 二十七、wrap()、wrapInner()、wrapAll()、unwrap()
-+ wrap()：$('li:eq(0)').wrap($('<div>')); 在li:eq(0)外包裹一个div
-+ wrapInner()：$('li:eq(0)').wrapInner('<p>');  在li:eq(0)内包裹一个p标签，并且li:eq(0)内的文本也会被写进<p>中  
++ wrap()：`$('li:eq(0)').wrap($('<div>'));` 在li:eq(0)外包裹一个div
++ wrapInner()：`$('li:eq(0)').wrapInner('<p>'); ` 在li:eq(0)内包裹一个p标签，并且li:eq(0)内的文本也会被写进<p>中  
 即把li:eq(0)的innerHTML包裹在<p>中
 + 参数写法有多种.wrap($('div'))、.wrap('div')：是在当前元素下包裹原html结构中的 第一个div元素 的innerHTML
-+ .wrap($('<div>'))、.wrap('<div>')：是仅在当前元素下包裹一个新的div
++ `.wrap($('<div>'))、.wrap('<div>')`：是仅在当前元素下包裹一个新的div
 + .wrapInner()同.wrap()
 + wrap()和wrapInner()可以传函数：
 ```
