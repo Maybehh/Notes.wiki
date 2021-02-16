@@ -12,6 +12,7 @@ var server = http.createServer(function(res, req) {
     res.end('<h1>hello world</h1>');   //有请求就会触发，res是返回内容
 })
 server.listen(3000);
+//server.listen(3000, '192.168.0.106', () => {});  //指定ip地址端口监听，监听成功后的回调函数
 
 (2)同(1)
 server.on('request', function(req, res) {  //请求时触发
@@ -40,12 +41,12 @@ req.on('end', function () {
     console.log('end');
 })
 ```
-#### 6、res.end([data][, encoding][, callback])用于声明整个请求已经发送完毕，每个响应必须调用一次，放在最后（如果没有写就会一直在请求，即数据请求回来了显示了也会一直在请求，一直在转）
-#### 7、res.write(chunk[, encoding][, callback])用于往请求主体汇总写入数据(会拼接在res.end之前)
+#### 6、res.end([data][, encoding][, callback])用于声明整个请求已经发送完毕，每个响应必须调用一次，放在最后（如果没有写就会一直在请求，即数据请求回来了显示了也会一直在请求，一直在转）只能一次
+#### 7、res.write(chunk[, encoding][, callback])用于往请求主体汇总写入数据(会拼接在res.end之前)可多次
 #### 8、res.statusCode() 可操作响应状态码
 + res.statusCode = 200
 #### 9、res.statusMessage() 可操作响应状态信息
-#### 10、res.writeHead(statusCode[, statusMessage][, callback])
+#### 10、res.writeHead(statusCode[, statusMessage][, callback]) //响应内容如果没有设置头信息有可能会乱码(charset)，会根据浏览器的字符编码显示
 #### 11、express插件
 ```
 var url = require('url');
