@@ -231,3 +231,27 @@ user.ifAccount(query, user).then(function (password) {
         }
 })
 ```
+### 二、url
+```
+var url = require('url');
+url.parse(req.url);
+```
+### 三、querystring
+```
+var querystring = require('querystring');
+querystring.parse('abc=d'&'cdf=a'&'abc=g');  //一样的键名的值会被放进数组
+querystring.stringify(obj);
+```
+### 四、处理请求数据
++ get使用url
++ post使用req.on('data', (chunk) => {}); 接收处理请求体的数据
+```
+req.on('data', (chunk) => {
+  pdata += chunk;
+});
+
+req.on('end', () => {
+  let obj = querystring.parse(pdata);
+  res.end(obj.username);
+});
+```
