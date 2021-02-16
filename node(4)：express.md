@@ -73,3 +73,12 @@ app.post('/login', (req, res) => {
 });
 ``` 
 + get请求中使用`req.query`就可以拿到提交数据对象，无需通过中间件
++ put delete
+```
+app.put('/login', (req, res) => {
+   res.end('put');
+});
+app.delete('/login', (req, res) => {
+   res.end('delete');
+});
+```
