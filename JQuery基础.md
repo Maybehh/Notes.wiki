@@ -238,7 +238,9 @@ $('div').width(); 获得width属性（内容区）
 + $('</div>')不能创建标签（</div>叫做伪标签）
 + $('<div>')、$('<div/>')可以创建一个div单标签，但是不能创建带内容的标签
 + $('<div>div</div>')创建带内容的标签必须写全开闭标签
-`$('<div class="wrapper"><p><span></span></p></div>').appendTo($('body'));`
+```
+$('<div class="wrapper"><p><span></span></p></div>').appendTo($('body'));
+```
 ### 十八、
 ```
 $('body').click(function(e) {
