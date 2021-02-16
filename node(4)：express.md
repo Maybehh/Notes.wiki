@@ -6,3 +6,66 @@
 ### 二、use
 `app.use((req, res) => {});` 处理所有的请求
 + 一旦匹配就不再匹配了，因此顺序很重要
+### 三、中间件
+#### 1. use方式
+```
+app.use('/user', (req, res, next) => {
+   console.log('有人');
+   next();
+});
+app.use('/user', (req, res, next) => {
+   console.log('来了');
+   next();
+});
+app.use('/user', (req, res) => {
+   console.log('结束');
+});
+//next方法的作用是把请求传递到下一个中间件
+```
+#### 2. 路由方式(get/post/put/delete)
+1. 使用
+```
+app.get('/user', (req, res, next) => {
+   console.log('有人');
+   next();
+}, (req, res, next) => {
+   console.log('来了');
+   next();
+}, (req, res) => {
+   console.log('来了');
+   res.send('abc');
+});
+```
+2. next('route')
++ 跳转到下一个路由（路由是有app.get/post/put/delete之类的，下面的第一个app.get只是一个路由）
+```
+app.get('/user', (req, res, next) => {
+   console.log('有人');
+   next('route');
+}, (req, res) => {
+   console.log('来了');
+   res.send('abc');
+});
+
+app.get('/user', (req, res) => {
+   console.log('结束');
+   res.send(111);
+});
+```
+3. 其他写法具体见官方文档
+#### 3、body-parser
++ 提交数据参数处理中间件
++ 仅处理post请求
+```
+const bodyParser = require('body-parser');
+app.use(bodyParser.urlencoded({extended: false}));
+app.post('/login', (req, res) => {
+   let data = req.body;
+   if(data.username == 'admin' && data.password == '123') {
+       res.send('success');
+   } else {
+       res.send('failure');
+   }
+});
+``` 
++ get请求中使用`req.query`就可以拿到提交数据对象，无需通过中间件
