@@ -14,6 +14,11 @@
    }
 </style>
 ```
+#### 3、常用区间
++ 超小屏幕（移动设备） <768px
++ 小屏设备 768~992px
++ 中等屏幕 992~1200px
++ 宽屏屏幕 >1200px
 ### 二、
 #### 1、`@media screen and (max-width: 800px) and (min-width: 600px) {...}`
 #### 2、`@media screen and (max-width: 800px), print and (min-width: 6in) {...}`
