@@ -1,9 +1,30 @@
 + 具体知识见bootstrap中文网 看v3
 + 不同设备、浏览器兼容问题见官方文档
-### 一、
+### 一、col-xx
 + col-xx-offset-是改变margin-left
 + col-xx-push-是改变left    脱离文档流了
 + col-xx-pull-是改变right  脱离文档流了
++ 实现原理：
+```
+利用min-width  //bootstrap都是使用min-width
+1、min-width的向上兼容问题：
+@media screen and (min-width: 768px) {}
+因为没有设置@media screen and (min-width: 992px) {}
+则当宽度为1000px时，因为满足条件，所以会应用@media screen and (min-width: 768px) {}的样式，这就导致了比768px宽的样式全部应用@media screen and (min-width: 768px) {}样式
+2、min-width的向下覆盖问题：
+同正常的css一样，会逐步往下看，如果满足条件，就会覆盖前面的样式
+@media screen and (min-width: 768px) {
+    color: #fff;
+}
+@media screen and (min-width: 992px) {
+    color: #000;
+}
+//假设宽度是1000px，则会先@media screen and (min-width: 768px) 设置为#fff，然后@media screen and (min-width: 992px) 设置为#000
+
+在对应@media（使用min-width）里设置对应的col-xx-xx
+.col-xx-xx { width: 100%; } //col-xx-xx类名样式内容就是这样
+由于向上兼容问题，如果仅仅设置col-xs-xx，则不管宽度比xs大多少，都是按照col-xs-xx规则进行划分
+```
 ### 二、margin: 0 auto;  只有块级元素可用，脱离文档流也不可用
 ### 三、
 + 模块是功能（如轮播图等功能模块）
