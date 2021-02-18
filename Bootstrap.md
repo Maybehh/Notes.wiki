@@ -2,8 +2,8 @@
 + 不同设备、浏览器兼容问题见官方文档
 ### 一、col-xx
 + col-xx-offset-是改变margin-left
-+ col-xx-push-是改变left    脱离文档流了
-+ col-xx-pull-是改变right  脱离文档流了
++ col-xx-push-是改变left    脱离文档流了（用的是position: relative;）
++ col-xx-pull-是改变right  脱离文档流了（用的是position: relative;）
 + 实现原理：
 ```
 利用min-width  //bootstrap都是使用min-width
