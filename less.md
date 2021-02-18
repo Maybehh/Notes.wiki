@@ -3,6 +3,12 @@
 + 浏览器只能识别css，less只是用来提升css可维护性的一个工具，需要把less编译成css
 + lessc path/xxx.less path/xxx.css  编译 
 + vscode自动编译插件
++ 直接引入less文件
+```
+<link rel="stylesheet/less" href="style.less">
+<script src="less.js"></script>   //引入能够解析less的插件
+```
++ @import 'base.less'; 在less文件中引入其他less文件
 ### 二、语法
 #### 1、注释
 + /**/这样的样式才会编译
