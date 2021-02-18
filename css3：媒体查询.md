@@ -14,7 +14,7 @@
    }
 </style>
 ```
-### 三、
+### 二、
 #### 1、`@media screen and (max-width: 800px) and (min-width: 600px) {...}`
 #### 2、`@media screen and (max-width: 800px), print and (min-width: 6in) {...}`
 + ,是或的意思  样式会应用到宽度超过800px的屏幕 或 使用至少6英寸宽的纸张的打印设备
@@ -26,9 +26,9 @@
 即不能识别and (min-width: 401px) and (max-width: 600px)
 + 无法识别媒体查询的浏览器要求获得逗号分割的媒体类型列表，规范要求，它们应该在第一个不是连字符的非数字字母字符之前截断每个值。所以，早期浏览器应该将上面的示例解释为：media="only"  因为没有only这样的媒体类型，所以样式表被忽略。
 + 早期浏览器不能识别媒体查询后的css属性，因此不能做到限制，因此加上only兼容早期浏览器使该样式无效
-### 四、device-width/height: 是设备的宽度（如电脑手机的宽度 不是浏览器的宽度）
+### 三、device-width/height: 是设备的宽度（如电脑手机的宽度 不是浏览器的宽度）
 + width/height：使用documentElement.clientWidth/Height即viewport的值
-### 五、响应式布局
+### 四、响应式布局
 + 在css中写入 @meida来实现不同尺寸的不同样式
 + 使用rem、em、百分比
 + rem: 是对根标签（html等）的font-size
