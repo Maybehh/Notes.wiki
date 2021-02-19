@@ -62,7 +62,9 @@ New SSH key
 ```
 ### 三、git指令
 #### 1、查看远程仓库    git remote –v
-#### 2、添加源仓库地址为远程仓库  git remote add <name>(服务端仓库名) <remote>(服务端仓库地址)
+#### 2、把远程仓库与本地仓库建立联系  git remote add <name>(服务端仓库名) <remote>(服务端仓库地址)
++ <name>(服务端仓库名)是自己起的在本地可以使用的服务端仓库地址的别名
++ 即在本地可以用<name>来代替<remote>(服务端仓库地址)
 #### 3、远程仓库重命名   git remote rename  old  new
 #### 4、查看当前文件的状态 git status
 #### 5、提交到暂存区   git add <pathspec>（提交的文件名  .代表当前目录下的所有文件，有修改过的就会add）
@@ -141,3 +143,21 @@ hexo d
 + 如果push的时候，修改前的版本（即上一次pull的版本）和服务器现在的版本不一致的话（看reflog就可以发现版本是否一致），会报错，此时应该先pull下来，解决后再push
 + 上一条的情况下报错后pull自动合并的情况下出现信息填写界面，输入完成后按esc，后输入:wq（w是保存的意思，q是退出的意思）最后回车就成功pull下来了（此时的版本是基于你修改的最新版本以及服务器的最新版本，就好像你直接在服务器最新版本下修改了，因此可以直接push）
 ### 六、push和pull的简写
+1. 
+```
+//给地址起别名为origin
+git remote add origin git@.....
+//把当前分支推送到远程master分支上
+git push origin master
+//把远程origin仓库的master分支拉到当前分支
+git pull origin master
+```
+2. 
+```
+git push origin -u master  //在下一次push时只需要写上'git push'就能上传代码
+//写上-u git会把当前分支与远程指定的分支进行关联
+
+git pull没有这种写法（即只能通过push来建立联系）
+
+只要写了git push origin -u master，则接下来就可以直接写 git push 或者 git pull 了
+```
