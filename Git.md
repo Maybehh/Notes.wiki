@@ -6,6 +6,9 @@
 + 分布式 ：真正的从控制系统克隆。版本库丢了，本地代码还是真实存在的  
 集中式：只是一个快照。如果版本库丢了，本地的快照也都没用了
 ### 二、github
++ github只是一个网站，提供上传代码的功能
++ git是服务器，两者不同
++ 可以把github当作git服务器来用，因此可以向它上传代码
 #### 1、在~目录下
 ```
 $ ssh-Keygen：生成密钥
@@ -87,6 +90,7 @@ git diff master../...demo01 比较master和demo01两个分支的不同
 解决冲突后 git add <pathspec>     git commit -m "...” 
 #### 25、克隆仓库拉到本地  git clone <repository>（地址）
 （放到堆栈中而不是缓存区）
++ 多次执行会覆盖本地内容，而 git pull 会进行合并
 #### 26、添加改动到stash   git stash save -a "message"
 #### 27、查看stash列表  git stash list 
 #### 28、恢复改动 git stash pop <stash@{id}>
