@@ -126,7 +126,6 @@ foo(1, 2, 3, 4, 5);
  相当于var f = function (num) {
              return num;
       }
-
 #### 2、var f = num => ({name: 123});   //单写对象就是return，不过要加()
  相当于var f = function (num) {
              return {name: 123};
@@ -135,25 +134,32 @@ foo(1, 2, 3, 4, 5);
  相当于var f = function (num) {
            console.log(num);
       }
-
 #### 4、var f = num => {num++;  console.log(num);}  //多语句要用{}扩起来
  相当于var f = function (num) {
            num++;
            console.log(num);
       }
-
-#### 6、var f = (num1, num2) => {num1++;  console.log(num2);} //多参数要用()，单参数也可用()
-
-#### 7、var f = () => num; //无参用()
-
-#### 8、this指向父级作用域 对象中的方法与对象是同一个作用域，对象与该对象中的对象也是同一个作用域 函数中的所有都在该函数作用域内（其实对象没有作用域这一说）
-
-#### 9、没有arguments形参
-
+#### 5、var f = (num1, num2) => {num1++;  console.log(num2);} //多参数要用()，单参数也可用()
+#### 6、var f = () => num; //无参用()
+#### 7、this指向父级作用域 对象中的方法与对象是同一个作用域，对象与该对象中的对象也是同一个作用域 函数中的所有都在该函数作用域内（其实对象没有作用域这一说）
++ 箭头函数中的this取决于函数的定义，而不是调用
+```
+function foo () {
+   setTimeout( () => {   //这个函数是在foo函数里定义的，因此函数内的this指向foo函数的this，又因为foo函数是被{num: 1}调用的（这里的foo函数不是箭头函数，因此是正常的this指向），因此foo函数的this是{num: 1}
+       console.log(this.num);  //结果是1
+   }, 100);
+}
+foo.call({num: 1});
+```
++ nodejs中没有window，他有自己的全局环境（可以去全局下console.log(this)看看）
++ 箭头函数不可以new  //直接报错
+#### 8、有arguments，但不是表示实参数组了
+#### 9、可以用rest参数来获取实参数组  
+`let fb = (...arg) => {}`
 #### 10、可嵌套
 ### 五、字符串方法
-#### 1、padStart
-```
+#### 1、padStart padEnd
+``` 
 //maxLength是填充后的字符串的总长度，fillString是要填充的字符串，padStart是在开头填充，padEnd是在结尾填充
 String.prototype.padStart(maxLength, fillString='')
 String.prototype.padEnd(maxLength, fillString='')
