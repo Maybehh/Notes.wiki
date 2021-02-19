@@ -11,8 +11,11 @@
     is 
     shit`  编译器和实际显示都是换行
 ```
-#### 2、var newStr = `name: ${name} age: ${age} height: ${height}`  
-${}会把{}中的内容变成字符串
+#### 2、
+```
+var newStr = `name: ${name} age: ${age} height: ${height}`
+```
+${}会把{}中的内容、变量等执行变成字符串
 #### 3、可嵌套
 ```
    var resStr = `${arr.map(function (item, index) {
@@ -96,12 +99,29 @@ function Person (name, age = 18) {}
    function fn(y=x) {} //let y = x, x未声明报错（如果可以拿到其他域的x就不会报错）
    function fn(x=5) {let x = 10;} //let x=5, 重复声明报错
 ```
-### 三、...arg
+### 三、... 
++ 就是把数组的[]去掉，把对象的{}去掉
++ 注意arguments数组是实参数组，换成其他名字就不是
 ```
-   function fn(...arg) {} 就是把arguments的括号拿掉
-   如传参fn.call(null, [1, 2, 3, 4, 5]);  //仍然会有1, 2, 3, 4, 5五个参数而不是[1, 2, 3, 4, 5]一个参数
+function foo (a, b, c, d, e) {}
+
+foo.call(null, [1, 2, 3, 4, 5]);  //a=[1, 2, 3, 4, 5], b,c,d,e都是undefined
+
+foo.apply(null, [1, 2, 3, 4, 5]); //apply传入数组，但是作为参数时会被解析成单个参数，最后传入的参数是1, 2, 3, 4, 5五个参数，a=1, b=2, c=3, d=4, e=5  
+
+var arr = [1, 2, 3, 4, 5];
+foo(...arr);  //a=1, b=2, c=3, d=4, e=5 
 ```
-### 四、箭头函数
+### 四、剩余参数
++ arguments如果写在形参的位置，则会被覆盖，就不再是默认给的参数数组了，只是一个普通的变量而已了，此时函数内再写arguments也只是自己定义的变量而已
+```
+function foo (a, b, ...param) {  //param可以是任意变量名
+    console.log(a, b, param);  //结果是1 2 [3, 4, 5]
+    console.log(...arguments); //结果是1 2 3 4 5
+}
+foo(1, 2, 3, 4, 5);
+```
+### 五、箭头函数
 #### 1、var f = num => num;   //箭头后的是行为，单写变量就是return
  相当于var f = function (num) {
              return num;
