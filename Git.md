@@ -1,16 +1,13 @@
-一、集中式版本控制工具SVN与分布式版本控制工具GIT
-集中式：注重文件版本的差异，保存更新信息
-分布式：保存每个版本
-
-SVN是集中化的版本控制系统，大家协同工作但是用的是同一个服务器，一旦出了问题所有人都不能提交更新。历史记录存放位置单一，出现问题可能面临版本丢失的问题
-
-Git是分布式存储管理 客户端存的是原始代码的完整镜像，存储到本地，也就是说每一个客户端的代码仓库都是一样的，任何部分代码出现问题，可以使用其他客户端代码进行修复
-
-分布式 ：真正的从控制系统克隆。版本库丢了，本地代码还是真实存在的
+### 一、集中式版本控制工具SVN与分布式版本控制工具GIT
++ 集中式：注重文件版本的差异，保存更新信息  
+  分布式：保存每个版本
++ SVN是集中化的版本控制系统，大家协同工作但是用的是同一个服务器，一旦出了问题所有人都不能提交更新。历史记录存放位置单一，出现问题可能面临版本丢失的问题
++ Git是分布式存储管理 客户端存的是原始代码的完整镜像，存储到本地，也就是说每一个客户端的代码仓库都是一样的，任何部分代码出现问题，可以使用其他客户端代码进行修复
++ 分布式 ：真正的从控制系统克隆。版本库丢了，本地代码还是真实存在的  
 集中式：只是一个快照。如果版本库丢了，本地的快照也都没用了
-
-二、github
-1、在~目录下
+### 二、github
+#### 1、在~目录下
+```
 $ ssh-Keygen：生成密钥
 $ ls
 $ cd .ssh
@@ -21,66 +18,72 @@ $ ls
 本地环境配置
 git config --global user.name 'xxx'
 git config --global user.email example@xx.com
-
-2、在工程目录下git进行命令控制
-1、git init
-2、本地分支与远程分支建立关联
-git remote add origin xxx（github地址）
-
-三、git指令
-1、查看远程仓库    git remote –v
-2、添加源仓库地址为远程仓库  git remote add <name>(服务端仓库名) <remote>(服务端仓库地址)
-3、远程仓库重命名   git remote rename  old  new
-
-4、查看当前文件的状态 git status
-5、提交到暂存区   git add <pathspec>（提交的文件名  .代表当前目录下的所有文件）
-6、提交到本地仓库  git commit -m “...”（…是备注信息）
-7、提交内容到远程仓库  
+```
+#### 2、在工程目录下git进行命令控制
+1. git init
+2. 本地分支与远程分支建立关联
+`git remote add origin xxx（github地址）`
+### 三、git指令
+#### 1、查看远程仓库    git remote –v
+#### 2、添加源仓库地址为远程仓库  git remote add <name>(服务端仓库名) <remote>(服务端仓库地址)
+#### 3、远程仓库重命名   git remote rename  old  new
+#### 4、查看当前文件的状态 git status
+#### 5、提交到暂存区   git add <pathspec>（提交的文件名  .代表当前目录下的所有文件）
+#### 6、提交到本地仓库  git commit -m “...”（…是备注信息）
+#### 7、提交内容到远程仓库  
+```
 git push <remote>（远程仓库名） <branch>（远程仓库分支）:<branch>（本地仓库分支）
 （远程仓库没有相应分支就会自动创建）
 远端拉到本地：git pull <remote>（远程仓库名） <branch>（远程仓库分支）:<branch>（本地仓库分支）
 master分支一般不允许pull，有权限，只能拉自己的分支
-8、撤销工作区修改  git checkout -- <file>（-- 文件名）
-9、暂存区文件撤销(不覆盖工作区) git reset HEAD <file>(HEAD^1回到上一次add之前的状态）
-10、版本回退
+```
+#### 8、撤销工作区修改  git checkout -- <file>（-- 文件名）
+#### 9、暂存区文件撤销(不覆盖工作区) git reset HEAD <file>(HEAD^1回到上一次add之前的状态）
+#### 10、版本回退
+```
 git reset --(soft | mixed | hard)  <HEAD~(num)>  | <commit ID>
 git reset --hard HEAD~1（回退全部即回退一个版本）
 git reset --soft HEAD~1（回退部分到当前版本commit之前）
 git reset --mixed HEAD~1（回退部分到当前版本add之前）
-11、查看日志  git log <fileName>（可不加文件名）
-12、查看历史操作记录  git reflog
-13、比较工作区与暂存区 git diff
-14、比较工作区与本地版本库中最近一次commit的内容  git diff HEAD
-15、比较暂存区与本地版本库中最近一次commit的内容  git diff -- cached
-16、比较两个commit之间的差异  git diff <commit-id> <commit-id>
+```
+#### 11、查看日志  git log <fileName>（可不加文件名）
+#### 12、查看历史操作记录  git reflog
+#### 13、比较工作区与暂存区 git diff
+#### 14、比较工作区与本地版本库中最近一次commit的内容  git diff HEAD
+#### 15、比较暂存区与本地版本库中最近一次commit的内容  git diff -- cached
+#### 16、比较两个commit之间的差异  
+```
+git diff <commit-id> <commit-id>
 git diff master../...demo01 比较master和demo01两个分支的不同
-17、查看分支 git branch（本地）
-18、创建新分支 git branch <name> （该分支和当前所在分支具有相同的内容）
-19、切换分支 git checkout <name> 
-20、创建并切换分支 git checkout –b <name>（是在当前分支下创建分支，比如当前在demo01下，则git checkout -b demo02的这个demo02分支是在demo01的基础上创建的（demo02位置是隶属于demo01分支））
-21、删除本地分支 git branch –d <name>
-22、删除远程分支 git push -d <origin> <branch>
-23、无冲突合并 git merge <branch>（当前分支合并<branch>分支）      Icode操作
-24、有冲突合并 git merge <branch> （选择更改信息）
+```
+#### 17、查看分支 git branch（本地）
+#### 18、创建新分支 git branch <name> （该分支和当前所在分支具有相同的内容）
+#### 19、切换分支 git checkout <name> 
+#### 20、创建并切换分支 git checkout –b <name>（是在当前分支下创建分支，比如当前在demo01下，则git checkout -b demo02的这个demo02分支是在demo01的基础上创建的（demo02位置是隶属于demo01分支））
+#### 21、删除本地分支 git branch –d <name>
+#### 22、删除远程分支 git push -d <origin> <branch>
+#### 23、无冲突合并 git merge <branch>（当前分支合并<branch>分支）      Icode操作
+#### 24、有冲突合并 git merge <branch> （选择更改信息）
 解决冲突 git add <pathspec>     git commit -m "...” 
-25、克隆仓库拉到本地  git clone <repository>（地址）
-
+#### 25、克隆仓库拉到本地  git clone <repository>（地址）
 （放到堆栈中而不是缓存区）
-26、添加改动到stash   git stash save -a "message"
-27、查看stash列表  git stash list 
-28、恢复改动 git stash pop <stash@{id}>
-29、删除暂存 git stash drop <stash@{id}>
-30、删除全部暂存 git stash clear 
-
-四、博客hexo
-1、hexo官网初始化指令（在桌面git）
-2、hexo文档部分找git的部署
-3、部署部分：改yml文件后还得改yml文件的17行的位置
-4、上传：hexo g
-        hexo d
-5、刷新github该仓库
-6、更改该仓库settings里的 GitHub Pages 的Source位置为master branch（相应分支）后save，此时该位置会刷新为你的博客地址，复制地址即可访问
-7、写博客：
-指令 hexo new post 博客名
-根据地址找到位置撰写博客（md语法）
-8、再执行 hexo g 和 hexo d 刷新博客地址即可更新
+#### 26、添加改动到stash   git stash save -a "message"
+#### 27、查看stash列表  git stash list 
+#### 28、恢复改动 git stash pop <stash@{id}>
+#### 29、删除暂存 git stash drop <stash@{id}>
+#### 30、删除全部暂存 git stash clear 
+### 四、博客hexo
+#### 1、hexo官网初始化指令（在桌面git）
+#### 2、hexo文档部分找git的部署
+#### 3、部署部分：改yml文件后还得改yml文件的17行的位置
+#### 4、上传：
+```
+hexo g
+hexo d
+```
+#### 5、刷新github该仓库
+#### 6、更改该仓库settings里的 GitHub Pages 的Source位置为master branch（相应分支）后save，此时该位置会刷新为你的博客地址，复制地址即可访问
+#### 7、写博客：
++ 指令 hexo new post 博客名
++ 根据地址找到位置撰写博客（md语法）
+#### 8、再执行 hexo g 和 hexo d 刷新博客地址即可更新
