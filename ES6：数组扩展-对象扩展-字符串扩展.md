@@ -223,3 +223,13 @@ var entries = Object.entries(obj);
      entries = [['name', 'xm'], ['age', 17], ['getMsg', f]]
 该结果也是迭代器对象，也可以通过for..of来循环
 ```
+### 三、字符串扩展
++ 返回结果都是布尔值
+#### 1、includes() 
+```
+console.log('hello world'.includes('world', 6);  //true  从指定位置开始匹配
+```
+#### 2、startsWith()
+`url.startsWith('admin');`
+#### 3、endsWidth()
+`url.endsWith('php');`
