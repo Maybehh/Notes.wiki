@@ -37,6 +37,29 @@ git config user.email
 3. 本地分支与远程分支建立关联
 `git remote add origin xxx（github地址）`
 4. 工作区是不包含.git目录的
+5. 上传或拉取代码的形式：
++ https下：git clone或git push, git pull（第一次上传需要输入目标github账号的用户名密码）
++ ssh下：不用输入目标github账号的用户名密码
+```
+生成密钥命令：
+ssh-Keygen -t rsa -C 邮箱
+
+找密钥文件：
+1、打开C盘下的用户目录
+2、cmd后看具体的用户名：C:\Users\后的名字即是用户名
+3、找到用户目录下的用户名目录，打开后找到.ssh文件夹里即是密钥文件
+
+打开github
+进入settings
+进入SSH and GPG keys
+New SSH key 
+把id_rsa.pub里的内容写入Key框内
+
+输入指令：git push ssh地址 远程仓库分支
+即可上传代码
+
+这样子github账号拥有者就不用把账号密码告诉上传代码的人了，直接通过ssh地址上传可以了
+```
 ### 三、git指令
 #### 1、查看远程仓库    git remote –v
 #### 2、添加源仓库地址为远程仓库  git remote add <name>(服务端仓库名) <remote>(服务端仓库地址)
