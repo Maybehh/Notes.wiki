@@ -20,7 +20,8 @@ git config --global user.name 'xxx'
 git config --global user.email example@xx.com
 ```
 #### 2、在工程目录下git进行命令控制
-1. git init
++ 初始化git仓库（这个仓库会存放git对我们项目代码进行备份的文件）：
+1. git init   //在项目目录里git bash
 2. 本地分支与远程分支建立关联
 `git remote add origin xxx（github地址）`
 ### 三、git指令
