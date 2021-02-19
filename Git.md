@@ -21,16 +21,28 @@ git config --global user.email example@xx.com
 ```
 #### 2、在工程目录下git进行命令控制
 + 初始化git仓库（这个仓库会存放git对我们项目代码进行备份的文件）：
-1. git init   //在项目目录里git bash
-2. 本地分支与远程分支建立关联
+`git init   //在项目目录里git bash`
++ 设置用户名：//全局设置之后每一次备份都会把当前备份者的信息存储起来
+```
+git config --global user.name 'xxx'
+git config --global user.email example@xx.com
+
+查看用户名和邮箱
+git config user.name
+git config user.email
+```
+3. 本地分支与远程分支建立关联
 `git remote add origin xxx（github地址）`
+4. 工作区是不包含.git目录的
 ### 三、git指令
 #### 1、查看远程仓库    git remote –v
 #### 2、添加源仓库地址为远程仓库  git remote add <name>(服务端仓库名) <remote>(服务端仓库地址)
 #### 3、远程仓库重命名   git remote rename  old  new
 #### 4、查看当前文件的状态 git status
-#### 5、提交到暂存区   git add <pathspec>（提交的文件名  .代表当前目录下的所有文件）
-#### 6、提交到本地仓库  git commit -m “...”（…是备注信息）
+#### 5、提交到暂存区   git add <pathspec>（提交的文件名  .代表当前目录下的所有文件，有修改过的就会add）
+#### 6、提交到本地仓库  git commit -m "..."（…是备注信息）
++ 如果没有写-m的话就回车就会出现信息提示输入界面，按esc后输入:q!就可以强制退出
++ `git commit --all -m "..."` add和commit操作一起做，一次性直接放到本地版本库中
 #### 7、提交内容到远程仓库  
 ```
 git push <remote>（远程仓库名） <branch>（远程仓库分支）:<branch>（本地仓库分支）
@@ -41,14 +53,20 @@ master分支一般不允许pull，有权限，只能拉自己的分支
 #### 8、撤销工作区修改  git checkout -- <file>（-- 文件名）
 #### 9、暂存区文件撤销(不覆盖工作区) git reset HEAD <file>(HEAD^1回到上一次add之前的状态）
 #### 10、版本回退
++ HEAD指针指向当前最新版本
++ 回退后，指定版本之后的版本并未被删除，仅仅是移动head指针而已
 ```
 git reset --(soft | mixed | hard)  <HEAD~(num)>  | <commit ID>
 git reset --hard HEAD~1（回退全部即回退一个版本）
 git reset --soft HEAD~1（回退部分到当前版本commit之前）
 git reset --mixed HEAD~1（回退部分到当前版本add之前）
+
+git reset --hard 版本号  //这样就可以前进和后退版本
 ```
-#### 11、查看日志  git log <fileName>（可不加文件名）
+#### 11、查看历史commit的日志  git log <fileName>（可不加文件名）
++ `git log --oneline`  每一条日志仅简单使用一行显示
 #### 12、查看历史操作记录  git reflog
++ 即使命令窗口关闭了也可以通过该命令查看对本地仓库所做的每一次修改内容及其版本号
 #### 13、比较工作区与暂存区 git diff
 #### 14、比较工作区与本地版本库中最近一次commit的内容  git diff HEAD
 #### 15、比较暂存区与本地版本库中最近一次commit的内容  git diff -- cached
@@ -58,14 +76,15 @@ git diff <commit-id> <commit-id>
 git diff master../...demo01 比较master和demo01两个分支的不同
 ```
 #### 17、查看分支 git branch（本地）
-#### 18、创建新分支 git branch <name> （该分支和当前所在分支具有相同的内容）
+#### 18、创建新分支 git branch <name> （该新分支和当前所在分支具有相同的内容）
 #### 19、切换分支 git checkout <name> 
 #### 20、创建并切换分支 git checkout –b <name>（是在当前分支下创建分支，比如当前在demo01下，则git checkout -b demo02的这个demo02分支是在demo01的基础上创建的（demo02位置是隶属于demo01分支））
 #### 21、删除本地分支 git branch –d <name>
++ 当前分支无法删除当前分支
 #### 22、删除远程分支 git push -d <origin> <branch>
-#### 23、无冲突合并 git merge <branch>（当前分支合并<branch>分支）      Icode操作
+#### 23、无冲突合并 git merge <branch>（把<branch>分支合并到当前分支） Icode操作
 #### 24、有冲突合并 git merge <branch> （选择更改信息）
-解决冲突 git add <pathspec>     git commit -m "...” 
+解决冲突后 git add <pathspec>     git commit -m "...” 
 #### 25、克隆仓库拉到本地  git clone <repository>（地址）
 （放到堆栈中而不是缓存区）
 #### 26、添加改动到stash   git stash save -a "message"
