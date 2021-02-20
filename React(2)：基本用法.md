@@ -25,18 +25,18 @@ ReactDOM.render(myDiv, document.getElementById('app'));
 + 使用：
     - `npm i babel-preset-react`
     - 配置.babelrc文件
-```
-{
-    "presets": ["env", "stage-0", "react"],
-    "plugins": ["transform-runtime"]
-}
-```
+        ```
+        {
+           "presets": ["env", "stage-0", "react"],
+           "plugins": ["transform-runtime"]
+        }
+        ```
     - 使用
-```
-var mydiv = <div>
-    这是使用 jsx 语法创建的div元素
-    <h1>你知道原理吗？</h1>
-</div>
+        ```
+        var mydiv = <div>
+            这是使用 jsx 语法创建的div元素
+            <h1>你知道原理吗？</h1>
+        </div>
 
-ReactDOM.render(mydiv, document.getElementById('app'));
-```
+        ReactDOM.render(mydiv, document.getElementById('app'));
+        ```
