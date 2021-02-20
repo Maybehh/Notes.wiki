@@ -10,3 +10,9 @@
     + 缺点：相对于原生开发App体验差，不适合做游戏
     + 其中一种方式就是给web代码包裹native container
 - 注意：使用Java或者ios开发的代码会被编译为原生的机器码（二进制码），java等是编译执行，js是解释执行
+- ionic、weex、react-native三个打包工具，可以把程序打包成移动app
+    + angular与ionic
+    + vue与weex
+    + react与react-native
+    + 注意是固定搭配，用什么框架开发的就必须用什么打包工具
+
