@@ -34,7 +34,7 @@ npm i xx //还是使用npm命令进行操作
 #### 1、命令
 ```
 webpack 要打包的文件路径 打包好的输出文件路径
-打包的结果会放在指定的输出文件路径下，包括bundle.js、index.html、图片
+打包的结果会放在指定的输出文件路径下，包括bundle.js、index.html、图片，css文件等样式文件会被一起写在bundle.js中
 ```
 #### 2、使用配置文件
 + 使用配置文件就可以直接使用webpack命令而不用指定文件在命令里
@@ -225,27 +225,115 @@ Vue.use(VueRouter);
 #### 5、抽离路由模块
 `export default router`
 ### 七、webpack发布
-+ 新建webpack.pub.config.js
-    - 把webpack.config.js的内容复制到webpack.pub.config.js中
-    - 在package.json中配置
+#### 1、新建webpack.pub.config.js
++ 把webpack.config.js的内容复制到webpack.pub.config.js中
++ 在package.json中配置
 ```
 "scripts": {
     "pub": "webpack --config webpack.pub.config.js"
 }
 ```
-    - 打包
++ 打包
 ```
 npm run pub
 //这样子打包的配置文件就是webpack.pub.config.js
 ```
-    - 这样子重新定义发布情况下的配置文件进行发布
-+ 打包结果dist文件夹中图片集中放置在images文件夹里
++ 这样子重新定义发布情况下的配置文件进行发布
+#### 2、打包结果dist文件夹中图片集中放置在images文件夹里
 ```
 use: 'url-loader?limit=3333&name=images/[hash:8]-[name].[ext]'
 ```
-+ 每次打包前先删除原来的dist文件夹，以免dist文件夹中保留有之前打包的未覆盖结果
-    - 插件clean-webpack-plugin
+#### 3、每次打包前先删除原来的dist文件夹，以免dist文件夹中保留有之前打包的未覆盖结果
++ 插件clean-webpack-plugin
 ```
 const cleanWebpackPlugin = require('clean-webpack-plugin');
 new cleanWebpackPlugin (['dist', 'aaa']);  //参数是要删除的文件夹名称
+```
+#### 4、分离第三方包
+```
+const webpack = require('webpack');
+
+entry: {
+   vendors1: ['jquery', 'vue']   //把要抽离的第三方包的名称放到这个数组中
+}
+
+plugins: [
+   new webpack.optimize.CommonsChunkPlugin({
+       name: 'vendors1',    //指定要抽离的入口名称
+       filename: 'vendors.js'   //将来在发布的时候，除了会有一个bundle.js，还会多一个vendors.js文件，里面存放了所有的第三方包
+   })
+]
+
+这个时候多了js文件，放入到js目录中
+output: {
+   path: path.join(__dirname, './dist'),
+   filename: 'js/bundle.js'
+},
+plugins: [
+   new webpack.optimize.CommonsChunkPlugin({
+       name: 'vendors1',
+       filename: 'js/vendors.js'
+   })
+]
+```
+#### 5、压缩代码
+```
+plugins: [
+
+//压缩js代码
+   new webpack.optimize.UglifyJsPlugin({
+       compress: {   //配置压缩选项
+           warnings: false   //移除警告
+       }
+   }),
+   new webpack.optimize.DedupePlugin({   //设置为产品上线环境 ，进一步压缩JS代码
+       'process.env.NODE_ENV': '"production"'
+   }),
+
+//压缩html代码
+   new htmlwebpackPlugin({
+       template: path.join(__dirname, './src/index.html),
+       filename: 'index.html',
+       minify: {
+          collapseWhitespace: true,  //合并多余空格
+          removeComments: true,  //移除注释
+          removeAttributeQuotes: true  //移除属性上的双引号
+       }
+   })
+]
+```
+#### 6、抽离css文件
+```
+const ExtractTextPlugin = require('extract-text-webpack-plugin');
+module: {
+   rules: [
+       {
+           test: /\.css$/, 
+           use: ExtractTextPlugin.extract({
+               fallback: 'style-loader',
+               use: 'css-loader', 
+               publicPath: '../'  //指定抽取的时候，自动为图片路径等加上../前缀
+           })
+       },
+       {
+           test: /\.scss$/, 
+           use: ExtractTextPlugin.extract({
+               fallback: 'style-loader',
+               use: ['css-loader', 'sass-loader']
+           })
+       }
+   ]
+},
+plugins: [
+   new ExtractTextPlugin('css/style.css')   //抽取css文件
+]
+
+//这样子打包后所有的scss、css样式表都会被放进输出文件夹下的css文件夹下的style.css输出文件而不是默认写进bundle.js了
+```
+#### 7、压缩抽离出来的css文件
+```
+const OptimizeCssAssetsPlugin = require('optimize-css-assets-webpack-plugin');
+plugins: [
+   new OptimizeCssAssetsPlugin();
+]
 ```
