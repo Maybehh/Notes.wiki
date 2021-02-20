@@ -239,3 +239,13 @@ npm run pub
 //这样子打包的配置文件就是webpack.pub.config.js
 ```
     - 这样子重新定义发布情况下的配置文件进行发布
++ 打包结果dist文件夹中图片集中放置在images文件夹里
+```
+use: 'url-loader?limit=3333&name=images/[hash:8]-[name].[ext]'
+```
++ 每次打包前先删除原来的dist文件夹，以免dist文件夹中保留有之前打包的未覆盖结果
+    - 插件clean-webpack-plugin
+```
+const cleanWebpackPlugin = require('clean-webpack-plugin');
+new cleanWebpackPlugin (['dist', 'aaa']);  //参数是要删除的文件夹名称
+```
