@@ -11,10 +11,32 @@
 + 参数2是一个属性对象，表示创建的这个元素上，有哪些属性
 + 从参数3开始可以放好多的虚拟DOM对象，表示当前元素的子节点
 ```
-var myDiv = React.createElement('div', {title: 'this is a div', id: 'myDiv'}, '这是一个div')
+var myH1 = React.createElement('h1', null, '这是一个h1');
+var myDiv = React.createElement('div', {title: 'this is a div', id: 'myDiv'}, '这是一个div', myH1);
 ```
 #### 2、渲染到界面上
 ```
 //ReactDOM.render('要渲染的虚拟DOM元素', '要渲染到页面上的哪个位置中');
 ReactDOM.render(myDiv, document.getElementById('app'));
+```
+#### 3、JSX语法（符合xml规范的js语法）
++ 可以在js文件中写类似于HTML那样的代码，快速定义虚拟DOM结构，而不必一个元素一个元素地创建
++ JSX内部在运行时，也是先转换成 React.createElement 这样的JS代码，再渲染到页面中
++ 使用：
+    - `npm i babel-preset-react`
+    - 配置.babelrc文件
+```
+{
+    "presets": ["env", "stage-0", "react"],
+    "plugins": ["transform-runtime"]
+}
+```
+    - 使用
+```
+var mydiv = <div>
+    这是使用 jsx 语法创建的div元素
+    <h1>你知道原理吗？</h1>
+</div>
+
+ReactDOM.render(mydiv, document.getElementById('app'));
 ```
