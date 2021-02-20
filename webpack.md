@@ -34,6 +34,7 @@ npm i xx //还是使用npm命令进行操作
 #### 1、命令
 ```
 webpack 要打包的文件路径 打包好的输出文件路径
+打包的结果会放在指定的输出文件路径下，包括bundle.js、index.html、图片
 ```
 #### 2、使用配置文件
 + 使用配置文件就可以直接使用webpack命令而不用指定文件在命令里
@@ -223,3 +224,18 @@ Vue.use(VueRouter);
 ```
 #### 5、抽离路由模块
 `export default router`
+### 七、webpack发布
++ 新建webpack.pub.config.js
+    - 把webpack.config.js的内容复制到webpack.pub.config.js中
+    - 在package.json中配置
+```
+"scripts": {
+    "pub": "webpack --config webpack.pub.config.js"
+}
+```
+    - 打包
+```
+npm run pub
+//这样子打包的配置文件就是webpack.pub.config.js
+```
+    - 这样子重新定义发布情况下的配置文件进行发布
