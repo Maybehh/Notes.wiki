@@ -124,3 +124,26 @@ ReactDOM.render(<div>
    <Hello2 address='San Francisco'></Hello2>
 </div>, document.getElementById('app'))
 ```
+**4、class组件私有数据**
+```
+class Hello2 extends React.Component {
+     constructor (props) {
+        super(props)   
+        console.log(props)
+        this.state = {   //直接通过this.state.xxx访问，可读可写
+           msg: '....',
+           info: '....'
+        }
+     }
+     render () {
+        return <div>
+            <h1>这是使用class类创建的组件{this.props.address}</h1>
+        </div>
+     }
+}
+```
+**5、有状态和无状态组件**
++ 使用function创建的组件，叫无状态组件（无私有数据state）
++ 使用class创建的组件，叫有状态组件（有私有数据state）
++ 最本质区别：有无state
++ class有自己的生命周期函数，function无自己的生命周期函数 
