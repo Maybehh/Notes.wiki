@@ -13,12 +13,15 @@ class Person {  //不能有,分隔开
         print() {
               console.log('xxx');
         }
-   }
-   console.log(typeof Person);   //是function
+        newProp = 123;   //这里写的属性写在constructor里，即this.newProp = 123
+}
+console.log(typeof Person);   //是function
 
-   var p = new Person();
-   p.showMsg == Person.prototype.showMsg;  //结果是true
+var p = new Person();
+p.showMsg == Person.prototype.showMsg;  //结果是true
 ```
++ 这里所写的方法通过Person.prototype.showMsg()和p.showMsg()可调用
++ 这里所写的属性通过p.newProp可以读取，Person.newProp读取不到
 ##### (2)class表达式
 ```
 const Person = class {
@@ -40,7 +43,7 @@ class A {
 
 var a = new A();
 //a.name => 'xm'
-实例化使用的（方法其实是原型上的，只是实例后从原型拿）
++ 实例访问没有自行添加或实例化的变量或方法等其实是原型上的，只是实例后从原型拿
 ```
 #### 3、this指向 
 ```
@@ -89,11 +92,13 @@ fn是在F的作用域下的，则它父级作用域是window
 ```
 class A {
   static fn () {}
+  static info = 123;
 }
 
-A.fn()  //添加到A上（原型上的）
-A.abc = 123;  //属性是可以在属性前加static，但浏览器并未实现（现在实现了），因此只能通过这种方式实现
+A.fn = function () {}  //这样子的写法只有类能调用，实例无法调用
+A.abc = 123;  //这样子的写法只有类能调用，实例无法调用
 ```
++ 静态方法和静态属性是添加在Person类上的，和Person类的prototype是平级的
 + 静态方法只能通过类名调用，不可以使用实例对象调用
 #### 5、继承
 ##### (1)super当函数
