@@ -152,7 +152,56 @@ class Hello2 extends React.Component {
 + 组件内写style
 ```
 // 如果单位是px可省略不写单位，直接写数值，这个时候就不用以字符串写了
-return <div style={{border: '1px solid #ccc', paddingLeft: '15px'}}>
+1、return <div style={{border: '1px solid #ccc', paddingLeft: '15px'}}>
     <h1>....</h1>
 </div>
+
+2、const boxStyle = {border: '1px solid #ccc', paddingLeft: '15px'}
+return <div style={boxStyle}>
+    <h1>....</h1>
+</div>
+
+3、把所有样式对象全部放进一个对象，通过 对象.具体样式对象 来设置
+
+4、把样式对象的汇总对象导为一个独立文件
 ```
++ css模块化
+    - 未启用模块化：
+     ```
+     不管在哪引入css文件，都相当于在页面的style标签里设置上样式
+     //以下两者样式均会生效，但注意第二种还会得到一个导出值itemStyle 
+     1、import '..css';  //导入css文件
+     2、import itemStyle from '...css';   //这种格式就是模块化
+     此时console.log(itemStyle) 结果是{}
+     ```
+    - 启用模块化：
+    ```
+    1、
+    {
+       test: /\.css$/, 
+       use: ['style-loader', 'css-loader?modules']
+    }
+
+    此时itemStyle的结果是一个对象：
+    {
+       body: 'dfnjhuis',
+       box: 'sdjewnfj'
+    }
+    键名是css文件中自己写的css选择器（.box之类的）
+    键值是生成的对应的新类名，在组件里设置相应类名:
+    return <div className={itemStyle.box}>
+    </div>
+    通过这样子使得类名不同来实现局域化css，而不会对页面中其他相同css选择器元素也实现相同样式
+    
+    2、设置产生的类名
+    use: ['style-loader', 'css-loader?modules&localIdentName=[name]_[local]-[hash:5]']
+    name是css文件的名字，local是相应的css选择器
+
+    3、:global()
+    在css文件中设置
+    :global(.box) {
+        color: #fff;
+    }
+    这样子这个.box就不会被重新生成类名，itemStyle对象中就没有该键名
+    就会对页面中其他带有box类名的元素设置样式 color: #fff;
+    ```
