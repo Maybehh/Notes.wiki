@@ -111,6 +111,8 @@ class A {
    print () {
         console.log(this.name);
    }
+   static fn () {
+   }
 }
 class B extends A {  //子类是没有this的，需要借用super()后产生this后绑定到自己身上
    constructor (name) {
@@ -121,6 +123,9 @@ class B extends A {  //子类是没有this的，需要借用super()后产生this
 
 var b= new B('dengxiaobao');
 b.print()结果是B
+
+//子类可以调用父类的静态方法和静态属性
+B.fn()
 ```
 ##### (2)super当对象
 ```
@@ -153,6 +158,11 @@ class B extends A {}
 ##### (2)子类__proto__.prototype 表示方法的继承  
 `B.__proto__.prototype == A.prototype`
 #### 7、不能直接 A() 会报错的 构造函数 F() 就可以
+#### 8、面向对象语言的三大特性
++ 封装
++ 继承
++ 多态
+    - 当子类继承了父类之后，必然要继承父类中的方法，但是，发现父类的方法空有其壳，如果子类想要调用该方法，必须自己先实现这个方法
 ### 二、promise
 + promise表示一个异步操作；每当我们new一个promise的实例，这个实例，就表示一个具体的异步操作（其实也可以处理同步的，下一点仅仅是作为异步的参考）
 + 因为是异步操作所以内部拿到操作的结果后，无法使用return把操作结果返回给调用者，这时候，只能使用回调函数的形式把成功或失败的结果返回给调用者
