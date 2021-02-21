@@ -17,8 +17,8 @@ ReactDOM.render(<div>
 #### 1、props
 + 通过props得到的任何数据都是只读的，不能重新赋值
 ```
-//在组件中，如果想要使用外部传过来的数据，必须显式地在构造函数参数列表中，定义props属性来接收
-//参数列表的第一个参数，可以换名字，不一定要以props命名
+//在组件中，如果想要使用外部传过来的数据，必须显式地在构造函数参数中，定义props属性来接收
+//参数可以换名字，不一定要以props命名
 function Hello (props) {
    console.log(props.name);  //得到传给Hello组件的name属性的值
    return <div>
@@ -66,6 +66,7 @@ export default Hello
 }.
 ```
 #### 4、class
+**1. class基本使用**
 ```
 class Per {
     // 在每个class类内部，都有一个 constructor 构造器，如果没有显式定义构造器，那么类内部默认都有个看不见的constructor
@@ -76,16 +77,50 @@ class Per {
         this.age = age;
     }
 
-    say () {   //实例方法，必须通过 new 出来的对象调用
+    say () {   //实例方法，通过 new 出来的对象调用或Per.prototype.say
         
     }
 
-    static info = 123;   //静态属性，Per.info可以访问
+    static info = 123;   //静态属性，Per.info可以访问，实例不可以
   
-    static sayHello () {   //静态方法，Per.sayHello()使用
+    static sayHello () {   //静态方法，Per.sayHello()使用，实例不可以
         console.log('sayHello');
     }
 }
 
 var p2 = new Per('望多多', 22);
+```
+**2. class创建组件**
+```
+class Hello2 extends React.Component {
+     render () {   //必须定义render函数以及在render函数里return一个虚拟dom或null
+        return <div>
+            <h1>这是使用class类创建的组件</h1>
+        </div>
+     }
+}
+
+ReactDOM.render(<div>
+   <Hello2></Hello2>
+</div>, document.getElementById('app'))
+```
+**3、class组件数据传递**
++ 同样this.props是只读的
+```
+class Hello2 extends React.Component {
+     constructor (props) {   //可以改名
+        super(props)   
+        console.log(props);   //在constructor内访问组件传递数据
+        // constructor内不能this.props 
+     }
+     render () {
+        return <div>
+            <h1>这是使用class类创建的组件{this.props.address}</h1>
+        </div>
+     }
+}
+
+ReactDOM.render(<div>
+   <Hello2 address='San Francisco'></Hello2>
+</div>, document.getElementById('app'))
 ```
