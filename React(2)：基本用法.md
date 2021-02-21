@@ -33,10 +33,47 @@ ReactDOM.render(myDiv, document.getElementById('app'));
         ```
     - 使用
         ```
+        var myTitle = '你好';
         var mydiv = <div>
             这是使用 jsx 语法创建的div元素
-            <h1>你知道原理吗？</h1>
+            <h1 title={ myTitle }>你知道原理吗？</h1>   //{}内的会被当成JS代码执行
         </div>
 
         ReactDOM.render(mydiv, document.getElementById('app'));
         ```
++ 没有class这一属性，要写类名必须写成className属性名，class在react中是关键字
++ 没有for这一属性，label要写for必须写成htmlFor属性名，for在react中是关键字
++ 在JSX创建DOM时，所有的节点必须有唯一的根元素进行包裹
++ 循环渲染
+```
+var arr = [];
+for(var i = 0; i < 10; i++) {
+   var p = <p className="myp">但是，你知道原理吗？</p>
+   arr.push(p);
+}
+
+var myTitle = '你好';
+var mydiv = <div>
+     这是使用 jsx 语法创建的div元素
+     <h1 title={ myTitle }>你知道原理吗？</h1>
+     <p className="myp">但是，你知道本质吗？</p>
+     <label htmlFor=''></label>
+     {arr}
+</div>
+```
++ 注释
+```
+单行注释结束的那个花括号必须独立一行
+{
+   //这是注释
+}
+
+{ /* 这是注释 */ }
+```
++ key
+```
+for(var i = 0; i < 10; i++) {
+   var p = <p className="myp" key={i}>但是，你知道原理吗？</p>
+   arr.push(p);
+}
+```
