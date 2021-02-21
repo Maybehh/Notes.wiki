@@ -147,3 +147,12 @@ class Hello2 extends React.Component {
 + 使用class创建的组件，叫有状态组件（有私有数据state）
 + 最本质区别：有无state
 + class有自己的生命周期函数，function无自己的生命周期函数 
+### 三、css
++ 加类名
++ 组件内写style
+```
+// 如果单位是px可省略不写单位，直接写数值，这个时候就不用以字符串写了
+return <div style={{border: '1px solid #ccc', paddingLeft: '15px'}}>
+    <h1>....</h1>
+</div>
+```
