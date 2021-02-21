@@ -77,3 +77,11 @@ for(var i = 0; i < 10; i++) {
    arr.push(p);
 }
 ```
+    - key是加在组件上而不是加在组件内部内容上
+     ```
+     return <div>
+        {this.state.cmts.map((item, i) => {
+             return <CommentItem {..item} key={i}></CommentItem>
+        })}
+     </div>
+     ```
