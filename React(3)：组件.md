@@ -65,3 +65,27 @@ export default Hello
    exclude: /node_modules/
 }.
 ```
+#### 4、class
+```
+class Per {
+    // 在每个class类内部，都有一个 constructor 构造器，如果没有显式定义构造器，那么类内部默认都有个看不见的constructor
+    // constructor 的作用，就好比之前的function Person () {}
+    // 每当new创建class实例的时候，必然会优先调用 constructor 构造器
+    constructor (name, age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    say () {   //实例方法，必须通过 new 出来的对象调用
+        
+    }
+
+    static info = 123;   //静态属性，Per.info可以访问
+  
+    static sayHello () {   //静态方法，Per.sayHello()使用
+        console.log('sayHello');
+    }
+}
+
+var p2 = new Per('望多多', 22);
+```
