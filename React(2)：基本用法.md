@@ -71,17 +71,17 @@ var mydiv = <div>
 { /* 这是注释 */ }
 ```
 + key
-```
-for(var i = 0; i < 10; i++) {
-   var p = <p className="myp" key={i}>但是，你知道原理吗？</p>
-   arr.push(p);
-}
-```
-    - key是加在组件上而不是加在组件内部内容上
+  ```
+  for(var i = 0; i < 10; i++) {
+    var p = <p className="myp" key={i}>但是，你知道原理吗？</p>
+    arr.push(p);
+  }
+  ```
+    - 引入组件的key是最好加在组件上而不是加在组件内部内容上
      ```
-     return <div>
+      return <div>
         {this.state.cmts.map((item, i) => {
              return <CommentItem {..item} key={i}></CommentItem>
         })}
-     </div>
+      </div>
      ```
