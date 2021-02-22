@@ -1,6 +1,23 @@
 ### 一、生命周期阶段
 #### 1、static defaultProps = {}
 + 初始化props属性默认值，作用是防止组件中某些必须的属性，外界没有传递的时候报错的问题
+```
+class Count extends React.Component {
+   constructor () {
+      this.state = {}
+   }
+   
+   static defaultProps = {
+        initCount: 0
+   }
+   
+   render () {
+   }
+}
+
+<Count initCount={3}></Count>
+<Count></Count>    //没有传initCount，因此组件内部设置initCount的默认值0
+```
 #### 2、组件创建阶段（一个组件的生命中只执行一次）
 ##### 2.1、this.state = {}
 + 初始化组件的私有数据
@@ -44,3 +61,25 @@
 #### 4、组件卸载阶段（一个组件的生命中只执行一次）
 + componentWillUnmount
     - 这个函数中，组件仍然可以使用，还没有开始卸载
+### 二、static propTypes = {}
++ react v.15.*之前，prop-types还和react包在一起，v.15.*之后，官方就把类型校验模块prop-types单独抽取为一个包
+```
+import ReactTypes from 'prop-types'
+
+class Count extends React.Component {
+   constructor () {
+      this.state = {}
+   }
+   
+   static defaultProps = {
+        initCount: 0
+   }
+   
+   static propTypes = {
+        initCount: ReactTypes.number  //定义initCount为number类型，当传入的值不是number类型是，控制台会有警告
+   }
+   
+   render () {
+   }
+}
+```
