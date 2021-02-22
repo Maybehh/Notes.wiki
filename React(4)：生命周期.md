@@ -24,12 +24,31 @@ class Count extends React.Component {
 ##### 2.2、componentWillMount
 + 组件Dom元素将要被挂载在页面上
 + 此时，虚拟DOM还未被创建，也没有挂载在页面上
++ 可以访问this.props
++ 可以访问this.state
++ 可以访问组件中的实例方法
++ 等同于vue中的created
+```
+class Per ... {
+    render () {
+    }
+    
+    componentWillMount () {
+        this.myFunc()
+    }
+    
+    myFunc () {
+    }
+}
+```
 ##### 2.3、render
 + 进入render开始创建DOM元素
++ return前虚拟DOM还没有开始创建
 + render执行完，虚拟DOM元素创建完毕，但还未挂载在页面上
 ##### 2.4、componentDidMount
 + 组件已完成挂载，此时state上的数据、内存中的虚拟DOM以及浏览器中的页面已经完全保持一致了
 + 组件创建阶段结束，页面第一次渲染好
++ 最早可操作dom元素的阶段
 #### 3、组件运行阶段
 ##### 3.1 两种情况：
 + props更新
@@ -81,5 +100,35 @@ class Count extends React.Component {
    
    render () {
    }
+}
+```
+### 三、事件绑定
++ 组件内的render函数、生命周期函数、constructor函数里面的this都是指向组件实例
++ 组件内的render函数this指向组件实例
+```
+render () {
+    return <div>
+       <input type="button" onClick={this.myFunc}>
+    </div>
+}
+```
++ 组件内调用实例方法的this指向注意
+```
+render () {
+    return <div>
+       <input type="button" onClick={this.myFunc}>
+    </div>
+}
+
+myFunc () {   //当按钮点击时调用该函数，此时函数内部的this指向input元素
+    this.setState({
+        count: this.state.count++;
+    })
+}
+想正常改变组件内state，改用箭头函数
+myFunc = () => {   //当按钮点击时调用该函数，此时函数内部的this指向组件实例
+    this.setState({
+        count: this.state.count++;
+    })
 }
 ```
