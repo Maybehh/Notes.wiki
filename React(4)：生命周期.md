@@ -57,6 +57,11 @@ class Per ... {
 + **3.2.1 componentWillReceiveProps** 
     - props值已经更新，组件准备接收新的props值
     - 子组件第一次被渲染到页面上的时候，不会触发这个函数
+    - 在函数中使用this.props.pmsg获取的是上一次的值而不是最新的值
+        * 要获得最新的值使用nextProps
+          ```
+          componentWillReceiveProps(nextProps)
+          ```
 + **3.2.2 shouldComponentUpdate** 
     - 组件是否需要被更新，返回true则进入下一步，返回false则取消，组件回到正常运行阶段
 + **3.2.3 componentWillUpdate** 
@@ -105,6 +110,20 @@ class Per ... {
 #### 4、组件卸载阶段（一个组件的生命中只执行一次）
 + componentWillUnmount
     - 这个函数中，组件仍然可以使用，还没有开始卸载
+#### 5、组件生命周期的执行顺序：
++ Mounting: 
+    - constructor()
+    - componentWillMount()
+    - render()
+    - componentDidMount()
++ Updating:
+    - componentWillReceiveProps(nextProps)  //获取旧的用this.props
+    - shouldComponentUpdate(nextProps, nextState)  //获取旧的用this.props/state
+    - componentWillUpdate(nextProps, nextState)  //获取旧的用this.props/state
+    - render()
+    - componentDidUpdate(prevProps, prevState)
++ Unmounting:
+    - componentWillUnmount()
 ### 二、static propTypes = {}
 + react v.15.*之前，prop-types还和react包在一起，v.15.*之后，官方就把类型校验模块prop-types单独抽取为一个包
 ```
@@ -145,13 +164,47 @@ render () {
     </div>
 }
 
-myFunc () {   //当按钮点击时调用该函数，此时函数内部的this指向input元素
+myFunc () {   //普通方法，函数内部的this是undefined
     this.setState({
         count: this.state.count++;
     })
 }
 想正常改变组件内state，改用箭头函数
 myFunc = () => {   //当按钮点击时调用该函数，此时函数内部的this指向组件实例
+    this.setState({
+        count: this.state.count++;
+    })
+}
+```
+### 四、绑定this
++ 写在组件里的普通方法中的this指向undefined
++ onClick绑定，在点击时触发函数，但没有给其绑定this指向
+#### 1、上面的箭头函数
+#### 2、onClick里bind
++ call和apply修改完this后会立即调用，bind修改完this后不会立即调用
++ bind的第2个参数（包含第2个参数）开始都是传入函数的参数
+```
+<input onClick={this.myFunc.bind(this)}>
+myFunc () {   //普通方法，函数内部的this是undefined
+    this.setState({
+        count: this.state.count++;
+    })
+}
+```
+#### 3、constructor里bind
++ bind函数调用结果有一个返回值，是被改变了this指向的函数的拷贝
++ bind不会改变原函数的this指向
+```
+<input onClick={this.myFunc}>
+constructor () {
+    this.state = {}
+    this.myFunc = this.myFunc.bind(this)
+}
+```
+#### 4、箭头函数里调用
+```
+<input onClick={() => {this.myFunc('a', 'b')}}>
+myFunc (a, b) {   //普通方法，函数内部的this是undefined
     this.setState({
         count: this.state.count++;
     })
