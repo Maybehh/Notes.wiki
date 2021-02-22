@@ -177,7 +177,7 @@ myFunc = () => {   //当按钮点击时调用该函数，此时函数内部的th
 }
 ```
 ### 四、绑定this
-+ onClick={this.myFunc()}  不能加括号，加了就是立即执行
++ onClick={this.myFunc()}  不能加括号，加了就是立即执行，因此要传参就必须加个函数包裹一下，vue中加不加括号都不会立即执行
 + jsx中写在组件里的普通方法中的this指向undefined，且只要没绑定就会一直是undefined
 + 尽管是作为onClick的回调函数，只要没有显示绑定(call/apply/bind)或在箭头函数里绑定就一直是undefined
 + 注意以下两种区别：
