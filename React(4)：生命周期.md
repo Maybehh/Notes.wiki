@@ -43,7 +43,7 @@ class Per ... {
 ```
 ##### 2.3、render
 + 进入render开始创建DOM元素
-+ return前虚拟DOM还没有开始创建
++ render在return前虚拟DOM还没有开始创建
 + render执行完，虚拟DOM元素创建完毕，但还未挂载在页面上
 ##### 2.4、componentDidMount
 + 组件已完成挂载，此时state上的数据、内存中的虚拟DOM以及浏览器中的页面已经完全保持一致了
@@ -56,6 +56,7 @@ class Per ... {
 ##### 3.2 props更新
 + **3.2.1 componentWillReceiveProps** 
     - props值已经更新，组件准备接收新的props值
+    - 子组件第一次被渲染到页面上的时候，不会触发这个函数
 + **3.2.2 shouldComponentUpdate** 
     - 组件是否需要被更新，返回true则进入下一步，返回false则取消，组件回到正常运行阶段
 + **3.2.3 componentWillUpdate** 
@@ -69,9 +70,33 @@ class Per ... {
 ##### 3.3 state更新
 + **3.3.1 shouldComponentUpdate** 
     - 组件是否需要被更新，返回true则进入下一步，返回false则取消，组件回到正常运行阶段
+    - 通过this.state/this.props获取的状态是上一次的值而不是最新的值
+    - 获取最新的值
+    ```
+    class Per ... {
+      render () {
+      }
+    
+      shouldComponentUpdate(nextProps, nextState) {
+          //nextProps是最新的props值
+          //nextState是最新的state值
+      }
+    }
+    ``` 
 + **3.3.2 componentWillUpdate** 
     - 在shouldComponentUpdate的返回结果是true的情况下执行
-    - 组件将要被更新，此时组件还没有被更新
+    - 组件将要被更新，此时组件还没有被更新，内存中的虚拟DOM和页面上的DOM都是旧的
+    - 通过this.refs获取dom元素
+    ```
+    render () {
+       return <div>
+          <h3 ref="h3Title"></h3>
+       </div>
+    }
+    componentWillUpdate () {
+       console.log(this.refs.h3Title.innerHTML)
+    }
+    ```
 + **3.3.3 render** 
     - 重新渲染内存中的虚拟DOM对象
     - 当render调用完毕，虚拟DOM树已经和组件的state、props等保持一致，都是最新的，但是页面还是旧的
