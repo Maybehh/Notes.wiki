@@ -177,8 +177,12 @@ myFunc = () => {   //当按钮点击时调用该函数，此时函数内部的th
 }
 ```
 ### 四、绑定this
-+ 写在组件里的普通方法中的this指向undefined
-+ onClick绑定，在点击时触发函数，但没有给其绑定this指向
++ onClick={this.myFunc()}  不能加括号，加了就是立即执行
++ jsx中写在组件里的普通方法中的this指向undefined，且只要没绑定就会一直是undefined
++ 尽管是作为onClick的回调函数，只要没有显示绑定(call/apply/bind)或在箭头函数里绑定就一直是undefined
++ 注意以下两种区别：
+    - onClick={this.myFunc} 这里this指向组件实例，只是把组件实例里的方法暴露给onClick引用，并没有给myFunc函数里的this绑定，仍然是undefined
+    - onClick={() => {this.myFunc('a', 'b')}} 这里给myFunc函数里的this绑定上了组件实例，这里的方法是组件实例去调用的
 #### 1、上面的箭头函数
 #### 2、onClick里bind
 + call和apply修改完this后会立即调用，bind修改完this后不会立即调用
@@ -204,7 +208,7 @@ constructor () {
 #### 4、箭头函数里调用
 ```
 <input onClick={() => {this.myFunc('a', 'b')}}>
-myFunc (a, b) {   //普通方法，函数内部的this是undefined
+myFunc (a, b) {
     this.setState({
         count: this.state.count++;
     })
