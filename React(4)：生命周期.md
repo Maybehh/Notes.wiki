@@ -214,3 +214,23 @@ myFunc (a, b) {
     })
 }
 ```
+### 五、数据传输
++ react中并没有实现双向绑定，仅仅实现M层向V层的数据传输
++ 在使用文本框时，如果有写value属性但没有绑定onChange事件或写上readOnly则会有警告，此时的文本框是只读的
++ 这里的onChange效果有点像oninput事件
++ 写上readOnly警告会消失，此刻就显式设置上了只读（之前是隐式默认只读）
++ 写上onChange警告会消失且文本框可读可写，但是因为value已经绑定死了，因此可以输入，会触发onChange事件，文本框内容会变，但是一会就又变回去了，以肉眼看到的效果就是文本框内容一直不变
++ 获取文本框中最新文本的3种方式：
+    - document.getElementById
+    - ref
+    - 事件对象的参数e
++ 模拟双向绑定：
+```
+<input type="text" value={this.state.msg} onChange={this.txtChanged} ref="txt"/>
+
+txtChange = (e) => {
+   this.setState({
+       msg: e.target.value
+   })
+}
+```
