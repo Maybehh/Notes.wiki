@@ -43,7 +43,17 @@ ReactDOM.render(<div>
      <Hello {...person}></Hello>
 </div>, document.getElementById('app'));
 ```
-#### 3、分离组件
+#### 3、父组件向子组件传递方法
++ 一样使用props传递
+```
+//父组件
+<Son reload={this.load}></Son>
+
+//Son组件中
+this.props.reload()
+//注意里面的this指向，如果在父组件中已绑定了this或者未绑定是undefined，那么在子组件中使用时的this也是指向父组件中已经绑定好的或者未绑定是undefined（除非在子组件中子组件自己重新绑定）
+```
+#### 4、分离组件
 ```
 //Hello.js中：
 import React from 'react';
@@ -65,7 +75,7 @@ export default Hello
    exclude: /node_modules/
 }.
 ```
-#### 4、class
+#### 5、class
 **1. class基本使用**
 ```
 class Per {
