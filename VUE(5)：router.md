@@ -167,7 +167,8 @@ var router = new VueRouter({  匹配根
 在匹配的时候，因为匹配后续哪一个都会先匹配到/，因此结果根和具体的位置都会匹配（都会加上class等，因为页面只能有一个（不管写了多少个router-view标签，匹配的结果是对应router-view标签的），所以渲染页面会是具体的位置那个）
 
 <router-link to="/" active-class="cac" tag="li" exact>
-加上exact就会精确匹配到目的位置那一个而不匹配根
+<router-link to="/image" active-class="cac" tag="li" exact>
+加上exact就会精确匹配到目的位置，当访问/image时，因为/是精准匹配，因此不会激活<router-link to="/" active-class="cac" tag="li" exact>
 ```
 ### 五、`<router-link to="/" active-class="cac" tag="li" event="mouseover">`
 mouseover的时候就会开始跳转to，路由开始监听匹配
