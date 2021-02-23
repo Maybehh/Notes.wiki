@@ -64,3 +64,48 @@ $styleKey: 'idth';
 }
 ```
 ### 六、变量作用域
+#### 1、可在内部定义变量
+```
+.div {
+    $styleKey: 100px;
+    width: $styleKey;
+}
+```
+#### 2、内部定义的变量只有在当前选择器内可以被访问到
+```
+.div {  //即使外部有全局$styleKey，这里还是会引用内部定义的
+    $styleKey: 100px;
+    width: $styleKey;
+}
+
+.div2 {
+    width: $styleKey;   //访问不到
+}
+```
+#### 3、@import
++ 在scss中@import可不加后缀，会默认引入scss后缀的文件
++ 以下四种情况的@import到scss中不会以scss的语法解析后编译，而是保留其原有的css语法（其他情况不是sass或scss文件的话尝试找到文件名.sass或.scss的文件后import）
+    - @import 'foo.css';   //css文件
+    - @import 'http://foo.com/bar';   //文件名以http://开头
+    - @import 'foo' screen;   //媒体查询
+    - @import url(foo);   //url()
+    - 即以上四种情况还是会在编译生成的css文件中@import，而不像less或scss文件会被解析后变成样式写在该scss文件中后再一起编译
++ sass会把import变成css样式内容后再转换成css，因此生成的css文件中就不会有@import，就不会去请求less或scss文件等，提高响应速度（这种情况仅仅是对导入scss文件或less文件来说，如果导入的是css文件，则在生成的css文件中还是会有@import url(....css)）
++ 部分文件partials
+    - 以_开头的sass文件不会被单独编译生成css文件
+    - @import的时候可以去掉后缀和_引入
+    ```
+    引入_base.scss
+    @import 'base';  //假设有base.scss文件的话，就引入base.scss文件而不引入_base.scss
+    ```
+    - 注意import位置，假设有相同的变量，则后写的覆盖先写的
+    ```
+    @import 'base';   //base.scss中有$color: #000;
+    $color: #fff;
+    这个时候$color: #fff;
+
+    $color: #fff;
+    @import 'base';   //base.scss中有$color: #000;
+    这个时候$color: #000;
+    ```
+    - 设置为!default
