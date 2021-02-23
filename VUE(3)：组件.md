@@ -498,11 +498,11 @@ import m222, {title as title123, content} from 'test.js';
 provide () {
    return {
       color: #fff,
-      number: 2
+      number: this.number
    }
 }
 ```
-+ inject
++ inject  
 `inject: ["color", "number"]`
-+ 非响应式的
++ 非响应式的  
 provide中的值改变，并不会引起inject中的值更改
