@@ -215,3 +215,30 @@ return <div style={boxStyle}>
     这样子这个.box就不会被重新生成类名，itemStyle对象中就没有该键名
     就会对页面中其他带有box类名的元素设置样式 color: #fff;
     ```
+### 四、context
++ 父组件设置context，所有子组件包括以及层层嵌套的所有子组件都可以获得
+```
+//父组件中
+1、在父组件中定义一个function，名为getChildContext（固定的），内部必须返回一个对象，这个对象是要共享给所有子孙组件的数据
+getChildContext () {
+   return {
+       color: this.state.color
+   }
+}
+
+2、使用属性校验，规定一下传递给子组件的数据类型，需要定义一个静态的childContextTypes（固定的）
+import ReactTypes from 'prop-types'
+
+static childContextTypes = {
+   color: ReactTypes.string
+}
+
+//子孙组件中使用
+3、先做属性校验，校验父组件传递过来的参数类型（固定名称，一定要先做）
+static contextTypes = {
+    color: ReactTypes.string
+}
+
+4、子孙组件中使用
+<h5 style={{color: this.context.color}}></h5>
+```
