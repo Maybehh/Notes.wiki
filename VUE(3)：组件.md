@@ -492,3 +492,17 @@ import m222, {title as title123, content} from 'test.js';
 ```
 ### 十二、scoped原理（css属性选择器）
 + 给相关元素加上data-xxx类似的属性，`<div data-v-34d3d245></div>`，样式表中div[data-v-34d3d245]来设置样式
+### 十三、依赖注入
++ provide
+```
+provide () {
+   return {
+      color: #fff,
+      number: 2
+   }
+}
+```
++ inject
+`inject: ["color", "number"]`
++ 非响应式的
+provide中的值改变，并不会引起inject中的值更改
