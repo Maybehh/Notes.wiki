@@ -140,10 +140,16 @@ h4 {
     };
 
     color: red;
+    @include helloMixin2(green, 10px)
+}
+
+@mixin helloMixin2($color, $padding) {
+    padding: $padding;
+    color: $color;
 }
 
 .div {
-    @include helloMixin();  // @include helloMixin; 也可以
+    @include helloMixin;
 }
 结果是
 .div {
@@ -151,5 +157,7 @@ h4 {
   font-size: 20px;
   font-weight: 500;
   color: red;
+  padding: 10px;
+  color: green;
 }
 ```
