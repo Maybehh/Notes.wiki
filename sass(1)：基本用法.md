@@ -83,7 +83,28 @@ $styleKey: 'idth';
     width: $styleKey;   //访问不到
 }
 ```
-#### 3、@import
+#### 3、
+```
+$px: 100px;   //全局
+$px: $px / 2;  //全局
+.div {
+    $px: $px / 2;   //声明一个局部$px，其值是全局$px / 2
+    width: $px;   //用局部$px
+}
+
+p {
+    width: $px;
+}
+结果是
+.div {
+  width: 25px;
+}
+
+p {
+  width: 50px;
+}
+```
+#### 4、@import
 + 在scss中@import可不加后缀，会默认引入scss后缀的文件
 + 以下四种情况的@import到scss中不会以scss的语法解析后编译，而是保留其原有的css语法（其他情况不是sass或scss文件的话尝试找到文件名.sass或.scss的文件后import）
     - @import 'foo.css';   //css文件
