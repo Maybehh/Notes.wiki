@@ -99,5 +99,41 @@ $list: (1, 2, 3);
 ```
 ### 三、@while
 ```
+$i: 6;
+
+@while $i > 0 {
+    .item#{$i} {
+        width: 1px * $i;
+    }
+    $i: $i - 2;
+}
+结果是
+.item6 {
+  width: 6px;
+}
+
+.item4 {
+  width: 4px;
+}
+
+.item2 {
+  width: 2px;
+}
 ```
 ### 四、@each
+```
+$map: (top: 1px, left: 2px, bottom: 3px, right: 4px);
+
+.div {
+    @each $key, $value in $map {
+        #{$key}: $value
+    }
+}
+结果是
+.div {
+  top: 1px;
+  left: 2px;
+  bottom: 3px;
+  right: 4px;
+}
+```
