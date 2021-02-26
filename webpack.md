@@ -7,7 +7,7 @@
 + css独立打包会出现图片位置不一的情况，因此要打包到服务器，注意rules的改变./[name].[ext]
 + webpack、less去看官方文档以及上传的ppt
 + webpack是基于node构建的，node的所有语法在webpack中都是支持的
-+ webpack打包生成的bundle.js默认是严格模式的
++ webpack打包生成的bundle.js默认是严格模式的（导入mui.js等第三方js中有用到在严格模式中被禁用的东西时会报错）
     - 移除严格模式
     ```
     npm install babel-plugin-transform-remove-strict-mode
@@ -17,6 +17,7 @@
     }
     //其他方法见具体github文档
     ```
++ touch-action：谷歌在移动端的优化的类名，可以查mdn看具体用法（可以去除谷歌中的控制台警告问题）
 ### 二、nrm
 + nrm的作用是切换下载包的源地址
 + 切换后使用命令还是使用npm
