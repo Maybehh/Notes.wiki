@@ -64,3 +64,83 @@
 #### 六、排序
 + 英文排序超过Z就用AA
 + start属性写第几个就可以了，都写阿拉伯，从117开始就写start="117"（不管是英文还是罗马还是阿拉伯数字格式）
+#### 七、辅助应用程序（helper application）是可由浏览器启动的程序。辅助应用程序也称为插件
++ 辅助程序是使用 <object> 标签来加载的
++ 具体见HTML knowledge2 媒体
+#### 八、embed
++ `<embed>` 标签定义外部（非 HTML）内容的容器。（这是一个 HTML5 标签，在 HTML4 中是非法的，但是所有浏览器中都有效）
+`<embed height="100" width="100" src="song.mp3" />`
+#### 九、object
++ `<object>`标签也可以定义外部（非 HTML）内容的容器
+`<object height="100" width="100" data="song.mp3"></object>`
++ 如果未显示 object 元素，就会执行位于 <object> 和 </object> 之间的代码。通过这种方式，我们能够嵌套多个 object 元素（每个对应一个浏览器）
++ 不要对图像使用 <object> 标签，请使用 <img> 标签代替
++ archive 属性的值是一个用引号括起来的 URL 列表，其中每个 URL 都指向一个在显示或执行对象之前浏览器需要加载的档案文件
+#### 十、audio的preload属性规定是否在页面加载后载入音频,如果设置了 autoplay 属性，则忽略该属性
+`<audio preload="load" />`
++ load	规定是否预加载音频
++ auto  当页面加载后载入整个音频
++ meta  当页面加载后只载入元数据
++ none  当页面加载后不载入音频
+#### 十一、<source>的media属性
++ 可能的运算符：
+    - and 规定 AND 运算符
+    - not 规定 NOT 运算符
+    - ,	规定 OR 运算符
++ orientation规定目标显示器/纸张的方向，可能的值："portrait" 或 "landscape"。  
+  例子：`media="all and (orientation: landscape)"`
++ aspect-ratio规定目标显示区域的宽度/高度比
++ device-aspect-ratio	规定目标显示器/纸张的 device-width/device-height 比率
++ color-index规定目标显示器可以处理的颜色数
++ monochrome规定单色帧缓冲中的 bits/pixel（位/像素）
++ resolution	规定目标显示器/纸张的像素密度 (dpi 或 dpcm)
++ scan	规定电视显示器的扫描方式。可能的值："progressive" 和 "interlace"
++ grid 规定输出设备是网格还是位图。可能的值："1" 为网格，否则为 "0"  
+  例子格式：`media="handheld and (grid:0)"`
++ 任何浏览器都不支持 <source> 标签的 media 属性
+#### 十二、最好的 HTML音频 解决方法
+```
+<audio controls="controls" height="100" width="100">
+    <source src="song.mp3" type="audio/mp3" />
+    <source src="song.ogg" type="audio/ogg" />
+    <embed height="100" width="100" src="song.mp3" />
+</audio
+```
+上面的例子使用了两个不同的音频格式。HTML5 <audio> 元素会尝试以 mp3 或 ogg 来播放音频。如果失败，代码将回退尝试 <embed> 元素
+#### 十三、雅虎——最简单的播放
+```
+<a href="song.mp3">Play Sound</a>
+<script type="text/javascript" src="http://mediaplayer.yahoo.com/js"></script>
+```
+雅虎媒体播放器为您的用户提供的是一个小型的播放按钮，而不是完整的播放器。不过，当您点击该按钮，会弹出完整的播放器。  
+请注意，这个播放器始终停靠在窗框底部。只需点击它，就可将其滑出
+#### 十四、使用 getCurrentPosition() 方法来获得用户的位置
+若成功，则 getCurrentPosition() 方法返回对象。始终会返回 latitude、longitude 以及 accuracy 属性。如果可用，则会返回其他下面的属性
++ coords.latitude	十进制数的纬度
++ coords.longitude	十进制数的经度
++ coords.accuracy	位置精度
++ coords.altitude	海拔，海平面以上以米计
++ coords.altitudeAccuracy	位置的海拔精度
++ coords.heading	方向，从正北开始以度计
++ coords.speed	速度，以米/每秒计
++ timestamp	响应的日期/时间
++ 具体见HTML knowledge2 媒体 213行
++ 其他相关东西见HTML knowledge2 媒体 213-243
+#### 十五、拖放见HTML knowledge2 媒体 245
+#### 十六、存储见HTML knowledge2 媒体 281
+#### 十七、web worker见HTML knowledge2 媒体 378 w3c
++ `typeof worker`  结果是function
++ 变量不一定要undefined才能new Worker
+```
+var w = 123;
+w = new Worker()
+是成功的
+```
++ 可以把同一个变量重新定义一个worker，两个worker都会生效
++ 取消worker的唯一路径是terminate()，设置为w=undefined仍然存在且继续运行
++ 在new Worker指定的js中全部报错，xxx is not defined
+```
+console.log(document)
+console.log(window)
+console.log(parent)
+```
