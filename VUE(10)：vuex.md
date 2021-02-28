@@ -127,7 +127,11 @@ var store = new Vue.Store({
 + 注意方法调用和属性调用的区别（缓存与否）
 + 方法调用需要使用()，不然无法调用
 + v-model与getters：
-    - 只能是store赋值给v-model指定的value，v-model指定的value无法改变store
+    - 只能是store赋值给v-model指定的value，v-model指定的value无法改变store，而仅仅是改变store赋的值
+    - 当通过操作使v-model指定的值改变了，该value最后的结果就是操作所改变的值，而store不会有任何改变，但store赋给value的值也会被相继改变
+    - store相当于起到了一个给v-model赋初值的效果
+    - 当通过一系列的操作如$store.getters.getId()[id]得到的值才是与v-model绑定的，而不是这一系列操作与v-model绑定
+    - 当通过属性调用读取时，该操作结果得到的值与v-model绑定，会出现缓存，下一次再读取这一系列操作读取的值就是从缓存读出来的，而不是从store刚获取的值
 ```
 store文件下的index.js
 var store = new Vue.Store({
