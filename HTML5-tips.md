@@ -82,7 +82,7 @@
 + auto  当页面加载后载入整个音频
 + meta  当页面加载后只载入元数据
 + none  当页面加载后不载入音频
-#### 十一、<source>的media属性
+#### 十一、`<source>`的media属性
 + 可能的运算符：
     - and 规定 AND 运算符
     - not 规定 NOT 运算符
