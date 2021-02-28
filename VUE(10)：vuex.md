@@ -124,6 +124,10 @@ var store = new Vue.Store({
 })
 ```
 #### 7、getters
++ 注意方法调用和属性调用的区别（缓存与否）
++ 方法调用需要使用()，不然无法调用
++ v-model与getters：
+    - 只能是store赋值给v-model指定的value，v-model指定的value无法改变store
 ```
 store文件下的index.js
 var store = new Vue.Store({
