@@ -144,3 +144,4 @@ console.log(document)
 console.log(window)
 console.log(parent)
 ```
+#### 十八、data-*自定义属性具体见HTML knowledge2 媒体 436
