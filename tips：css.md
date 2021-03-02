@@ -63,3 +63,65 @@
 + 定位元素会始终覆盖在浮动元素上
 + 左右都清除浮动的元素的上边框会紧靠浮动元素的外边距
 + 两个都float: left;的紧靠的浮动元素：靠右的浮动元素的左外边距碰到靠左的浮动元素的右外边距就停
+#### 三十、不管是absolute还是relative，默认覆盖顺序是按照在文档中书写的顺序，后写覆盖先写的
+```
+    <div style="position: relative; background-color: red;">
+        <div id="div1">div1</div>
+        <div id="div2">div2</div>
+        <div id="div3">div3</div>
+    </div>
+    #div1 {
+        position: absolute;
+        background-color: rgb(100, 151, 134);
+        top:0;
+        width: 100px;
+        height: 100px;
+    }
+    #div2 {
+        position: relative;
+        background-color: blueviolet;
+        width: 50px;
+        height: 50px;
+        top: 0;
+    }
+    #div3 {
+        position: absolute;
+        background-color: coral;
+        top: 0;
+        width: 25px;
+        height: 25px;
+    }
+    //结果是3覆盖2覆盖1
+```
++ 当父元素设置为opacity: 0或者display: none或visibility: hidden时，所有子元素都不可见，包括已定位的子元素
+#### 三十一、z-index
++ 每个元素层叠顺序由所属的层叠上下文和元素本身的层叠级别决定（每个元素仅属于一个层叠上下文）
++ 同一层叠上下文
+    - 层叠级别大的显示在上面，级别小的显示在下面
+    - 层叠级别相同的两个元素，依据它们在HTML文档流中的顺序，写在后面的会覆盖写在前面的
++ 不同层叠上下文
+    - 元素的显示顺序依据祖先的层叠顺序来决定，与自身的层叠级别无关
++ 是否生成新的堆叠上下文
+    - auto的情况下，除非是根元素，否则不会生成新的堆叠上下文
+    - 数值（包括0）：生成一个新的堆叠上下文
+    - 继承：看从父元素继承过来的z-index，
++ 可能的值
+    - auto	默认。堆叠顺序与父元素相等。
+    - number	设置元素的堆叠顺序。
+    - inherit	规定应该从父元素继承 z-index 属性的值。
++ 设置为-1可以变到非定位元素的后面
++ z-index值相同按照在文档中的书写顺序进行位置覆盖
++ 无法变到父元素的后面
++ ie 6 7定位元素未设置z-index是0，其他浏览器默认是auto
++ 可以认为未定位元素的层级的是0
++ 同一层级中，定位元素永远覆盖未定位元素
++ 当定位元素没有设置z-index时，默认为auto，此时的堆叠顺序覆盖在未定位元素上，不参与z-index的比较（可以把未设置z-index定位元素看成与未定位元素同一层级，但是会覆盖在未定位元素上），默认值是0参与比较
+    - 如当未设置z-index定位元素div2覆盖在未定位元素div3上时，有设置z-index定位元素div1，当z-index是1时，顺序是div1覆盖div2覆盖div3，当z-index是-1时，顺序是div2覆盖div3覆盖div1，当z-index是0时，相当于与未定位元素在同一层级，未定位元素被定位元素覆盖，定位元素之间的顺序按照文档中的书写顺序覆盖，顺序是div2覆盖div1覆盖div3
+    ```
+    <div style="position: relative; background-color: red;">
+        <div id="div1">div1</div>
+        <div id="div2">div2</div>
+        <div id="div3">div3</div>
+    </div>
+    ```
++ 其他规则见css knowledge 658
