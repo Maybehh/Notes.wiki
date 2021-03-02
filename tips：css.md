@@ -173,3 +173,12 @@
 #### 四十三、padding只可以加样式（包括背景图片）不能加内容（内容是加在内容区的）
 #### 四十四、网速不好时会舍弃css和js，优先加载html,好的企业会做到只有html时也能把功能完善（如没有图片就用文字代替等手法）
 + 当淘宝网的淘宝logo不能加载图片的样式（没有css时），就会显示出在html中的文字，还是可以点击的（见css knowledge 1205）
+#### 四十五、居中
++ 定位：top....
++ translate
++ text-align
++ vertical-align
++ margin
++ display: inline-block、inline、block、table-cell
++ 见css knowledge 1240
+#### 四十六、文本对齐 见css knowledge 1293
