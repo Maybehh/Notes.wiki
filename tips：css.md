@@ -165,3 +165,5 @@
 #### 三十七、vertical-align仅适用于行内元素或者行内块级元素
 #### 三十八、line-height和vertical-align的关系和相关案例
 + [链接地址](https://www.zhangxinxu.com/wordpress/?p=4925)
+#### 三十九、css计数器
++ [链接地址](https://blog.csdn.net/weixin_45761317/article/details/103865207?utm_source=app&app_version=4.5)
