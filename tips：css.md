@@ -167,3 +167,7 @@
 + [链接地址](https://www.zhangxinxu.com/wordpress/?p=4925)
 #### 三十九、css计数器
 + [链接地址](https://blog.csdn.net/weixin_45761317/article/details/103865207?utm_source=app&app_version=4.5)
+#### 四十、contain boxes、content boxes、inline boxes、line boxes
+#### 四十一、当宽高限定后，如果有溢出的文字，只会在高度上溢出，宽度的限定范围内是不会有任何溢出的
+#### 四十二、overflow: hidden; 是对溢出border的内容裁剪
+#### 四十三、padding只可以加样式（包括背景图片）不能加内容（内容是加在内容区的）
