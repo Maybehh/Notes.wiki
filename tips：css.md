@@ -127,3 +127,41 @@
 + 其他规则见css knowledge 658
 + 层叠上下文在最底层
 + 其他具体内容见csdn收藏 彻底搞懂CSS层叠上下文、层叠等级、层叠顺序。。。（IT新时代），里面有具体的各种类型元素的层叠顺序图以及css3对层叠顺序的影响
+#### 三十二、ID 属性不允许有以空格分隔的词列表
++ id属性只能有一个属性值，中间有空格会被认为是该属性值的一部分，而不是分隔词列表
++ 写了不会报错
+```
+<style>
+        div {
+            width: 100px;
+            height: 100px;
+        }
+        #container1 {
+            background-color: olivedrab;
+        }
+        #container2 {
+            background-color: orangered;
+        }
+        #container1#container2 {
+            background-color: palegreen;
+        }
+        //样式全部设置不上
+</style>
+<body>
+<div id="container1 container2"></div>   //这样子写相当于这个div的id是“container1 container2”这一个字符串
+<script>
+    console.log(document.getElementById('container1'))  //null
+    console.log(document.getElementById('container2'))  //null
+    console.log(document.getElementById('container1 container2'))  //获取到div了
+</script>
+</body>
+```
+#### 三十三、伪类见css knowledge 801
+#### 三十四、max-height等见css knowledge 921
+#### 三十五、ie的opacity写法：filter: alpha(opacity=100)
+#### 三十六、行内元素可以使用line-height
++ 一个span元素的内容较多，放到多行显示，则line-height就是span的行高，在这里会体现成每一行的行高
++ line-height和padding等互不干扰
+#### 三十七、vertical-align仅适用于行内元素或者行内块级元素
+#### 三十八、line-height和vertical-align的关系和相关案例
++ [链接地址](https://www.zhangxinxu.com/wordpress/?p=4925)
