@@ -224,3 +224,7 @@ console.log(parent)
 #### 三十三、scale原理见 canvas knowledge 322
 #### 三十四、transform见 canvas knowledge 329
 #### 三十五、clip见 canvas knowledge 380
+#### 三十六、requestAnimationFrame见canvas knowledge 396
+#### 三十七、save()的是画布的状态，不包括画布上所已绘制上去的路径
++ 当restore()时，当前画布的状态变成之前save()的，然后以这个状态继续进行绘制，其他的画布上已有的图案等之类的是不会有变化的
++ 当栈中没有内容时，restore()写了不会报错，只是保持当前画布状态
