@@ -240,3 +240,4 @@ console.log(parent)
     
     而textContent返回的是nihsdskndks...
     ```
++ 当对元素的innerText和textContent设置时，都是清空元素原有的子节点，最终结果元素内只剩下设置的文本节点
