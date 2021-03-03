@@ -163,9 +163,53 @@ console.log(parent)
 #### 二十四、strokeRect()和fillRect()
 + x, y, dx, dy
 + 这两个方法同样不会开启新路径
-+ 这两个方法只是移笔到x，y，画一个矩形，画完后回到画之前的点位置（上一条线或rect()的终点，而不是该矩形的起点x, y）
++ 这两个方法只是移笔到x，y，画一个矩形，画完后回到画之前的点位置（上一条线或rect()的终点，而不是该矩形的起点x, y），如果没有上一个点位置，则画完矩形后当前路径下还是没有点位置，如果接着使用lineTo就相当于moveTo
 + 不会有线把上一条线或rect()的终点和x, y连接
 + 画完后，下个子路径的起点是上一条线或rect()的终点
 #### 二十五、closePath()
 + 不会开启新的路径
 + 在当前点连接到路径起点，只要stroke()就会画出来
+#### 二十六、渐变
++ 设置渐变后，相当于画布上的背景色就是根据渐变来的了，只是路径还没有选择使用
++ 
+   ```
+   var g = ctx.createLinearGradient(10, 10, 50, 50)
+   g.addColorStop(0, 'red')
+   g.addColorStop(1, 'blue')
+   ```
+    - 画布上(10, 10)到(50, 50)之间的颜色是红色到蓝色的渐变，(10, 10)之前的颜色是红色，(50, 50)之后的颜色是蓝色
++ 当后续路径设置了绘制颜色为该渐变时，根据路径位置渲染所在位置的画布的颜色
++ shadowColor的值仅可以是字符串，因此不能使用渐变
++ stroke或fill想要使用渐变，就必须设置strokeStyle和fillStyle，不设置或设置成其他的就会按照默认或所设置的去渲染
+#### 二十七、shadowOffset不管坐标系的变化，只认元素
++ 当坐标系通过scale反转后，shadowOffset还是不变，正数就是在元素的右下，负数就是在元素的左上，注意这里的位置是不管元素的左右手是怎么变化的，见下面的案例
++ 如：
+    ```
+    canvas {
+        border: 1px solid red;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: auto;
+    }
+            
+    <canvas height="200" width="200" id="canvas"></canvas>
+    
+    var ctx = canvas.getContext('2d');
+    var g = ctx.createLinearGradient(0, 0, 100, 100)
+    g.addColorStop(0, 'red')
+    g.addColorStop(0.5, 'blue')
+    ctx.translate(100, 100)
+    // ctx.scale(-1, 1)
+    ctx.shadowOffsetX = 10;
+    ctx.shadowColor = 'red'
+    ctx.fillStyle = g
+    ctx.fillRect(0, 0, 50, 50)
+    ```
+    - ctx.scale(-1, 1)是注释的情况下，画布情况是这样的：
+    画布在页面中的位置不变，画布的坐标系原点变成（100，100），即画布中心点，从(0,0)画一个50*50的矩形，画布中（0，0）位置是红色，（100，100）位置是蓝色，（0，0）到（100，100）之间是渐变，（100，100）之后全是蓝色，此时shadow在（10，0）（110，0）（10，100）（110，100）区域内
+    - ctx.scale(-1, 1)生效，画布的情况是这样的：
+    画布在页面中的位置不变，画布的坐标系原点变成（100，100），即画布中心点，但此时画布的x轴正方向水平指向左边，y轴正方向仍然向下，画布中（0，0）位置是红色，（100，100）位置是蓝色，（0，0）到（100，100）之间是渐变，（100，100）之后全是蓝色，此时shadow在（90，0）（-10，0）（90，100）（-10，100）区域内
++ 可以理解成先画完元素后，最后再画shadow，此时shadow不管坐标系的正负向位置，值负的指向左上，正的指向右下
