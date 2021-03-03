@@ -228,3 +228,15 @@ console.log(parent)
 #### 三十七、save()的是画布的状态，不包括画布上所已绘制上去的路径
 + 当restore()时，当前画布的状态变成之前save()的，然后以这个状态继续进行绘制，其他的画布上已有的图案等之类的是不会有变化的
 + 当栈中没有内容时，restore()写了不会报错，只是保持当前画布状态
+#### 三十八、textContent与innerText
++ textContent只是简单地把所有的文本拼接在一行后返回(获取html文档里写的内容的文本)
++ innerText返回的文本考虑样式以及在html中的格式特性(获取html中最终的显示效果)
+    - `<div id="ggg">nih<p>sdskndks</p><span display="none">....</span></div>`  
+    返回的内容是
+    ```
+    nih
+    sdskndks
+    //因为p是块级元素，因此其中的文本要独占一行，因为...被设置了display:none，因此不显示，无法获取到
+    
+    而textContent返回的是nihsdskndks...
+    ```
