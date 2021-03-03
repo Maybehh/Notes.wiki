@@ -213,3 +213,14 @@ console.log(parent)
     - ctx.scale(-1, 1)生效，画布的情况是这样的：
     画布在页面中的位置不变，画布的坐标系原点变成（100，100），即画布中心点，但此时画布的x轴正方向水平指向左边，y轴正方向仍然向下，画布中（0，0）位置是红色，（100，100）位置是蓝色，（0，0）到（100，100）之间是渐变，（100，100）之后全是蓝色，此时shadow在（90，0）（-10，0）（90，100）（-10，100）区域内
 + 可以理解成先画完元素后，最后再画shadow，此时shadow不管坐标系的正负向位置，值负的指向左上，正的指向右下
+#### 二十八、填充规则
+[链接地址](https://www.cnblogs.com/ssen/p/9767957.html)
+#### 二十九、文字fillText()见 canvas knowledge 234
+#### 三十、获取页面内的图片可以使用document.images集合
+#### 三十一、base64编码的图片缺点
++ 图像没法缓存
++ url有可能过长
+#### 三十二、mozImageSmoothingEnabled 见 canvas knowledge 300
+#### 三十三、scale原理见 canvas knowledge 322
+#### 三十四、transform见 canvas knowledge 329
+#### 三十五、clip见 canvas knowledge 380
