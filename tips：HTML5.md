@@ -215,7 +215,7 @@ console.log(parent)
 + 可以理解成先画完元素后，最后再画shadow，此时shadow不管坐标系的正负向位置，值负的指向左上，正的指向右下
 #### 二十八、填充规则
 [链接地址](https://www.cnblogs.com/ssen/p/9767957.html)
-#### 二十九、文字fillText()见 canvas knowledge 234
+#### 二十九、文字fillText()见canvas knowledge 234
 #### 三十、获取页面内的图片可以使用document.images集合
 #### 三十一、base64编码的图片缺点
 + 图像没法缓存
@@ -241,3 +241,5 @@ console.log(parent)
     而textContent返回的是nihsdskndks...
     ```
 + 当对元素的innerText和textContent设置时，都是清空元素原有的子节点，最终结果元素内只剩下设置的文本节点
+#### 三十九、ImageData对象见canvas knowledge 429
+#### 四十、toDataURL见canvas knowledge 479
