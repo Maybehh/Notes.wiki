@@ -86,3 +86,24 @@
 + . [^\r\n] 除了行结束符和换行符外都可以匹配
 + [^ab] 除了ab 
 + [(^\d)0]，0和非数字可以
+#### 四十二、正则变换
++ 
+```
+var str = "100000000000"; -> 100.000.000.000
+var reg = /(?=(\B)(\d{3})+$)/g;   
+str.replace(reg, ".");(空替换成.)
+```
++ 
+```
+字符串去重：str = "aaaaaaaaaaaaabbbbbbbbbbbbbbbbbccccccccccccc" -> "abc"
+reg = /(\w)\1*/g; str.replace(reg, "$1");
+```
++ 
+```
+the-first-name->theFirstName:
+reg = /-(\w)/g;
+str.replace(reg, function($, $1) {   function可能会执行多次（全局的话）
+     return $1.toUpperCase();
+});
+```
++ [链接地址](https://blog.csdn.net/weixin_34144450/article/details/87941336?utm_source=app&app_version=4.5.2)
