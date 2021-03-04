@@ -10,3 +10,13 @@
 + addEventListener 见 JavaScript HTML DOM 125
      - 见 JavaScript HTML DOM 144
 + 事件对象e传递以及向调用函数传参 见 JavaScript HTML DOM 157-200
++ addEventListener this指向是dom元素本身
++ attachEvent this指向是window，使this指向元素使用call绑定 见 JavaScript HTML DOM 222
++ 跨浏览器解决方法 见 JavaScript HTML DOM 230
++ 二者的绑定次数问题
++ 冒泡捕获：见 JavaScript HTML DOM 258
++ 事件委托：见 JavaScript HTML DOM 298
++ 默认事件：见 JavaScript HTML DOM 317
+#### 五、节点 见 JavaScript HTML DOM 352
++ 节点属性： 见 JavaScript HTML DOM 395
+    - typeof div  结果object  (div是获取的一个html元素)
