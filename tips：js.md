@@ -76,3 +76,13 @@
 + 尚未赋值的已定义变量的数据类型也是 undefined
 + undefined的数据类型是undefined
 + typeof()返回的是6种值全是string类型的，typeof(typeof())得到的结果是string
+#### 四十一、正则 见js knowledge 1063
++ 有g就不会有相关信息
++ 无g都只匹配一个，都会有相关信息
++ \d 数字
++ \b 单词边界
++ \s [\t\v\r\n\f ]
++ \w [0-9A-z_]
++ . [^\r\n] 除了行结束符和换行符外都可以匹配
++ [^ab] 除了ab 
++ [(^\d)0]，0和非数字可以
