@@ -107,3 +107,83 @@ str.replace(reg, function($, $1) {   function可能会执行多次（全局的�
 });
 ```
 + [链接地址](https://blog.csdn.net/weixin_34144450/article/details/87941336?utm_source=app&app_version=4.5.2)
+#### 四十三、严格模式
++ 在 JavaScript 中，对象和函数也是变量，如果您为尚未声明的变量赋值，此变量会自动成为全局变量，但在严格模式中不会自动创建全局变量
++ es3.0和es5.0产生冲突的地方，如果有声明严格模式就用es5.0的，否则使用es3.0的
++ "use strict"; 定义 JavaScript 代码应该以“严格模式”执行，它不算一条语句，而是一段文字表达式
++ this问题见js knowledge 1474-1481
++ 严格模式下全局的this指向window，函数里的this没有绑定指向就指向undefined
++ 在 HTML 事件处理程序中，this 指的是接收此事件的 HTML 元素:  
+`<button onclick="this.style.display='none'">点击来删除我！</button>`
+#### 四十四、提升
++ 用 let 或 const 声明的变量和常量不会被提升
++ JavaScript 只提升声明（var x;)，而非初始化（var x = 7;)(使用一个值前必须得有初始化，即赋值）
++ 严格模式中的 JavaScript 不允许在未被声明的情况下使用变量
++ 
+```
+// 这里是提升
+// 如果没有声明var a，给a直接赋值，a也会变成全局变量
+// 如果直接没声明a也没有给a赋值，直接console.log(a)，那就是报错，a未定义
+a = 2;
+console.log(a)
+var a = 1;
+console.log(a)
+结果是
+2
+1
+```
+#### 四十五、with 见js knowledge 1458
+#### 四十六、let等见js knowledge 1546
++ 通过 let const 关键词定义的全局变量不属于 window 对象
++ 关键字 const 有一定的误导性。它没有定义常量值。它定义了对值的常量引用。因此，我们不能更改常量原始值，但我们可以更改常量对象的属性和数组的元素
+#### 四十七、在一行的结尾自动关闭语句是默认的 JavaScript 行为。JavaScript 会在行末关闭 return 语句，因为它本身就是一条完整的语句。所以，绝不要对 return 语句进行换行（一行中完整语句会自动加分号，var不是完整语句，JavaScript 将通过读取下一行来完成这条语句，因此可以换行）
+#### 四十八、各种特殊值的比较以及存在与否的判断
++ 见js knowledge 1752
++ 空的 JavaScript 对象的值可以为 null(也可以是undefined)
++ 不存在的对象的判断方式：typeof obj == 'undefined'
++ 比较字符串，先比第一个字符的ASCII，再比第二个（两个字符的第二个，即第一个和第一个比，第二个和第二个比，ASCII值大的大，60>59，无法转换成数字的字符串逐字符比较的时候中包含的字符数字也是看ASCII）
++ undefined == undefined  true
++ Infinity == Infinity  true
++ Infinity == Infinity + 1  true
++ NaN == NaN  false(NaN不等于任何，包括自己）
++ 
+```
+console.log(undefined == null)
+console.log(undefined === null)
+console.log('' == null)
+console.log(Infinity == Infinity + 2)
+console.log(Infinity === Infinity + 2)
+console.log(Infinity < Infinity + 2)
+console.log(-Infinity == -Infinity - 1)
+console.log(-Infinity > -Infinity - 1)
+结果是
+true
+false
+false
+true
+true
+false
+true
+false
+```
+#### 四十九、优化页面加载见js knowledge 1790
+#### 五十、Number对象方法见js knowledge 1822
++ isFinite()
++ isInteger()
++ isSafeInteger()  安全整数
++ isNaN()
+#### 五十一、特殊计算
++ var a = 1; a = a-- + --a; 则a = 0;  执行顺序如下：
+    - a--：--在后，a--表达式的值是1，a的值变成0
+    - --a：--在前，a的值是0，--a表达式的值变成-1
+    - +：变成1 + -1 = 0
+#### 五十二、`var i = 0; while(1){document.write(i);i++;}`结果是什么都不打印，一直在加载页面那里转圈，浏览器会先算一下要输出什么，然后再进行渲染，结果一直算不出来，就一直在加载
+#### 五十三、js天生是浮点型的，var i = 1/3输出是0.33333333
+#### 五十四、判断质数：从2开始到根号下自己（包括2和根号下自己），能被整除的次数只有一次（即自己）
+#### 五十五、可以同一个switch中的case写不同类型
+#### 五十六、隐式转换 见js knowledge 1920-1963
++ " "转化成布尔值是true, ""转化成布尔值是false
+#### 五十七、arguments.callee 和 func.caller 1999
+#### 五十八、预编译 见js knowledge 2052
+#### 五十九、type方法自定义 见js knowledge 2059
+#### 六十、数组去重方法 见js knowledge 2079-2094
