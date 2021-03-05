@@ -24,3 +24,4 @@
 [链接地址](https://blog.csdn.net/weixin_42472040/article/details/89052884)
 + node.cloneNode() false浅克隆，true深克隆
 #### 七、HTMLCollection NodeList 见 JavaScript HTML DOM 528
+#### 八、相关案例 见 JavaScript HTML DOM 577
