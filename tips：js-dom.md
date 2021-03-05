@@ -7,6 +7,7 @@
 #### 四、事件 见 JavaScript HTML DOM 95
 + <div onclick = "console.log(1)"></div>在行间不能写function () {console.log(1)}这个格式，格式不通过，只能直接写函数内容（function () {console.log(1)}()也不行）
 + <div onclick = "func()"></div>  func在js中定义，必须加()，不加()没有绑定上
++ <span id='hhhh' onclick="'console.log(1)'">ddd</span>  不可以在函数内容加上""，无效，onclick=""，必须得有""，并且中间再加引号都是无效的
 + addEventListener 见 JavaScript HTML DOM 125
      - 见 JavaScript HTML DOM 144
 + 事件对象e传递以及向调用函数传参 见 JavaScript HTML DOM 157-200
