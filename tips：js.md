@@ -10,10 +10,14 @@
 ```
 #### 四、setTimeout或setInterval第一个参数不能直接写函数内容，必须拿一个函数包裹，不然定时器失效，所写函数直接执行一次
 `setTimeout(console.log(123), 3000)` 马上打印123，不会再打印了  
-`setTimeout(function () {console.log(123)}, 3000)` 3秒后打印
+`setTimeout(function () {console.log(123)}, 3000)` 3秒后打印  
+其他情况同下面的setInterval
 #### 五、setInterval第一次执行是规定时间后
 `setInterval(console.log(123), 3000)` 马上打印123，不会打印了  
-`setInterval(function () {console.log(123)}, 3000)` 第一次在3秒后打印，然后每隔3秒打印一次
+`setInterval(function () {console.log(123)}, 3000)` 第一次在3秒后打印，然后每隔3秒打印一次  
+`setInterval('console.log(123)', 3000)` 第一次在3秒后打印，然后每隔3秒打印一次  
+`setInterval('function hh() {console.log(123)}', 3000)` 不会打印任何东西  
+`setInterval('function () {console.log(123)}', 3000)` 报错，function后需要一个函数名
 #### 六、数据类型见js knowledge 41
 #### 七、JavaScript 中不能使用连字符。它是为减法预留的（下划线或驼峰）
 #### 八、见js knowledge 117
