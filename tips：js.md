@@ -18,6 +18,7 @@
 `setInterval('console.log(123)', 3000)` 第一次在3秒后打印，然后每隔3秒打印一次  
 `setInterval('function hh() {console.log(123)}', 3000)` 不会打印任何东西  
 `setInterval('function () {console.log(123)}', 3000)` 报错，function后需要一个函数名
++ ""的意思就是执行里面的内容（onclick=""的引号意思也是一样）
 #### 六、数据类型见js knowledge 41
 #### 七、JavaScript 中不能使用连字符。它是为减法预留的（下划线或驼峰）
 #### 八、见js knowledge 117
