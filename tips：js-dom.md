@@ -20,3 +20,7 @@
 #### 五、节点 见 JavaScript HTML DOM 352
 + 节点属性： 见 JavaScript HTML DOM 395
     - typeof div  结果object  (div是获取的一个html元素)
+#### 六、dom继承树 见 JavaScript HTML DOM 443
+[链接地址](https://blog.csdn.net/weixin_42472040/article/details/89052884)
++ node.cloneNode() false浅克隆，true深克隆
+#### 七、HTMLCollection NodeList 见 JavaScript HTML DOM 528
