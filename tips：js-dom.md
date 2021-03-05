@@ -25,3 +25,5 @@
 + node.cloneNode() false浅克隆，true深克隆
 #### 七、HTMLCollection NodeList 见 JavaScript HTML DOM 528
 #### 八、相关案例 见 JavaScript HTML DOM 577
+#### 九、key、mouse等事件见 JavaScript HTML DOM 723
++ mouse四个区别见JavaScript HTML DOM 776
