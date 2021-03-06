@@ -10,10 +10,9 @@
 + window.innerHeight/Width 见 JS bom 19
 + screen.availWidth/Height等 见 JS bom 79
 + window.pageXOffset/pageYOffset 见 JS bom 239
-+ document.getBoundingClientRect()等  见 JS bom 260
++ element.getBoundingClientRect()等  见 JS bom 260
 + 给行内元素设置border-box无效
 + 多行文本的跨行且有padding-left，则行内元素的width是从行内文本的第一个字符开始到第一行的padding-right前面（也就是内容区，每一行都有padding-top/bottom，但只有第一个字符前和最后一个字符后才有padding-left/right），其它行的因为没有padding-left所以内容会显示在padding里，但实际并不是存在于padding中，而是因为浏览器为了显示一个元素的各个区域，只好这么显示而已，height是包含文本的上下边界（有设置上line-height也会包裹，但是第一行上顶部和最后一行下底部是没有多包裹的，是紧贴文字的）
 + 多行文本的整个行内元素的盒子就是在上一条内容区的情况下，往外加上padding和border
 + 行内元素设置line-height，宽高仍然是由内容撑开，是紧贴文字的上下边界的，因此在单行的情况下，宽高不变，文字在每一行中会垂直居中，但是在多行的情况下，元素的高度就被撑的很大，由文本的第一行紧贴文字的上边到文本的最后一行紧贴文字的下边（第一行文字上顶部和最后一行文字下底部的line-height是没有被height包裹的）
-#### 八、弹框 见 JS bom 149
-
++ element.offsetLeft等 见 JS bom 264
