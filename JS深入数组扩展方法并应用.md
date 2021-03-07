@@ -1,47 +1,57 @@
-一、forEach 循环遍历数组
-不改变原数组
-用法：arr.forEach(function(ele, index, array) { });  //array表示循环遍历哪一个数组
-源码：Array.prototype.myForEach = function (func) {
-           for(var i = 0; i < this.length; i++) {
-               func(this[i], i);
-           }
+#### 一、forEach 循环遍历数组
++ 不改变原数组
++ 用法：`arr.forEach(function(ele, index, array) { });`  //array表示循环遍历哪一个数组
++ 源码：
+```
+Array.prototype.myForEach = function (func) {
+     for(var i = 0; i < this.length; i++) {
+         func(this[i], i);
      }
+}
 forEach的function(ele,index){}中写break、return都对源码中的for循环无效，因为在function(ele,index){}中写break、return只是在源码中的func函数内，无法对for循环起作用
 写break只是对函数内的循环break，如果函数内没有循环可供break就会报错，同理函数内的return，只会不执行函数内return后的代码
-
-二、filter 筛选
-返回true（或者返回其他可隐式转化成true）的元素组成新数组
-用法：var newArr = personArr.filter(function(ele, index) {
-        if(ele.sex == "f") {
-           return true;
-        } else {
-           return false;
-        }
+```
+#### 二、filter 筛选
++ 返回true（或者返回其他可隐式转化成true）的元素组成新数组
++ 用法：
+```
+var newArr = personArr.filter(function(ele, index) {
+     if(ele.sex == "f") {
+        return true;
+     } else {
+        return false;
      }
-源码：Array.prototype.myFilter = function (func) {
-         var arr = [];
-         for(var i = 0; i < this.length; i++) {
-             if(func(this[i], i)) {
-                 arr.push(this[i]);  //浅克隆
-             }
+}
+```
++ 源码：
+```
+Array.prototype.myFilter = function (func) {
+     var arr = [];
+     for(var i = 0; i < this.length; i++) {
+         if(func(this[i], i)) {
+             arr.push(this[i]);  //浅克隆
          }
-         return arr;
      }
-
-三、map 筛选(默认下是浅拷贝的)
-返回的是return的内容组成的新数组
-用法：var newArr = personArr.map(function(ele, index) {
-           if(ele.sex == "f") {
-               ele.bF = true;
-           } else {
-               ele.gF = true;
-           }
-           return ele;
-     }
-如果引用值：改变newArr中元素，则personArr也会变，即是同一地址
-如果原始值：改变newArr中元素，则personArr不会变，即不是同一地址
-
-浅拷贝源码：Array.prototype.myMap = function (func) {
+     return arr;
+}
+```
+#### 三、map 筛选(默认下是浅拷贝的)
++ 返回的是return的内容组成的新数组
++ 用法：
+```
+var newArr = personArr.map(function(ele, index) {
+    if(ele.sex == "f") {
+       ele.bF = true;
+    } else {
+       ele.gF = true;
+    }
+    return ele;
+}
+```
++ 如果引用值：改变newArr中元素，则personArr也会变，即是同一地址
++ 如果原始值：改变newArr中元素，则personArr不会变，即不是同一地址
++ 浅拷贝源码：
+Array.prototype.myMap = function (func) {
               var arr = [];
               for(var i = 0; i < this.length; i++) {
                  arr.push(func(this[i], i));
