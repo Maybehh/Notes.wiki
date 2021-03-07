@@ -109,7 +109,7 @@ oDiv.onmousedown = function (e) {
       var newLeft = e.clientX - disX;
       var newTop = e.clientY - disY;
       
-      iSpeedX = newLeft - lastLX;
+      iSpeedX = newLeft - lastX;
       iSpeedY = newTop - lastY;
 
       lastX = newLeft;   //根据该点上一点的距离确定速度
@@ -160,7 +160,7 @@ function startMove(obj, iSpeedX, iSpeedY) {
       if(Math.abs(iSpeedX) < 1) {
          iSpeedX = 0;     //速度太小直接置0
       }
-      if(Math.abs(iSpeedY) < 1 {
+      if(Math.abs(iSpeedY) < 1) {
          iSpeedY = 0;
       }
       if(iSpeedX == 0 && iSpeedY == 0 && newTop == document.documentElement.clientHeight - obj.offsetHeight) {
