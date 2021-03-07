@@ -5,7 +5,7 @@ var timer = null;
 var targetObj = {     //目的样式
     width: 400px,
     height: 400px,
-    opacity: 50,
+    opacity: 50,   //opacity：<0都是0，>1都是1
     left: 300px,
     top: 200px
 }
@@ -32,7 +32,7 @@ function startMove(obj, json, callback) {
         var bStop = true;
         for(var attr in json) {
            if(attr == "opacity") {
-               iCur = parseFloat(getStyle(obj, attr)) * 100;    //为了出现0.的数据，而不是一直+1或者-1，这样就一直在0或1切换了
+               iCur = parseFloat(getStyle(obj, attr)) * 100;   //获取的当前状态的计算属性的opacity是小数或0或1
            }else {
                iCur = parseInt(getStyle(obj, attr));
            }
