@@ -71,7 +71,7 @@
            if(!direction || direction == "left—>right") {
                 index++;
                 startMove(sliderPage, {left: sliderPage.offsetLeft - moveWidth}, function () {
-                     if(sliderPage.offsetLeft == - num * moveWidth) {   //移完后在第5张，即要显示的是第1张
+                     if(sliderPage.offsetLeft == - num * moveWidth) {   //一共轮播5张，从第5张移动到第6张，即现在显示的是第1张图片（位置是第6张）之后的处理
                          index = 0;
                          sliderPage.style.left = "0px";
                      }
