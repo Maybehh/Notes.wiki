@@ -7,7 +7,7 @@ Function.prototype.apply = function (ctx, arr) {
      } else {
          var args = [];
          for(var i = 0; i < arr.length; i++) { 
-              args.push('arguments[' + i + ']');
+              args.push('arr[' + i + ']');
          }
          var result = eval('ctx.fn(' + args.join(',') + ')');
      }
