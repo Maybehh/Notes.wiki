@@ -1,3 +1,4 @@
+```
 function bindEvent(ele, wrap) {
     var X,
         Y,
@@ -30,3 +31,4 @@ function bindEvent(ele, wrap) {
         drag = false;
     }
 }
+```
