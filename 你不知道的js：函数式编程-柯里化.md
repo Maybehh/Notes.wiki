@@ -1,5 +1,6 @@
-柯里化是一种将使用多个参数的一个函数转换成一系列使用一个参数的函数的技术
-主要优点是简化代码
+#### 柯里化是一种将使用多个参数的一个函数转换成一系列使用一个参数的函数的技术
++ 主要优点是简化代码
+```
 function add(a, b, c, d) {
     return a + b + c + d;
 }
@@ -25,8 +26,9 @@ function Curry(fn, length) {
         }
     }
 }
-
-实际应用：
+```
++ 实际应用：
+```
 function ajax (methid, url, data) {}
 ajax('POST', 'www.test.com', 'name = kevin');
 ajax('POST', 'www.test1.com', 'name = kevin');
@@ -39,3 +41,4 @@ ajaxCurry('www.test.com', 'name = kevin');
 ajaxCurry('www.test1.com', 'name = kevin');
 ajaxCurry('www.test2.com', 'name = kevin');
 就可以避免重复传参POST
+```
