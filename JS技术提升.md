@@ -20,6 +20,7 @@ function getElementPosition(ele) {
 2. 盒子属性
 3. 排版
 4. 装饰属性
++ [重排重绘](https://blog.csdn.net/dong281500748/article/details/113879052?utm_source=app&app_version=4.5.2)
 #### 三、document获取的元素一般变量名为oXX
 #### 四、button可以通过在html中的元素的id直接在js中进行事件绑定
 + 如<button id="Btn"> 在js中可以Btn.onclick = function() {} 但是不建议这么写，还是建议用获取的方式
