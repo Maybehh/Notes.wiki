@@ -1,4 +1,5 @@
-一、多物体多值链式运动框架
+#### 一、多物体多值链式运动框架
+```
 var oDivArray = document.getElementsByTagName("div");
 var timer = null;
 var targetObj = {     //目的样式
@@ -13,8 +14,9 @@ oDivArray[0].onclick = function () {
         startMove(oDivArray[1], targetObj);
     });
 }
-
-多物体多值链式运动框架
+```
++ 多物体多值链式运动框架
+```
 function getStyle (obj, attr) {     //封装获取属性的函数
     if(obj.currentStyle) {
         return obj.currentStyle[attr];
@@ -51,8 +53,9 @@ function startMove(obj, json, callback) {
         }
     }, 30);
 }
-
-二、选项卡块根据具体选项滑动缓冲
+```
+#### 二、选项卡块根据具体选项滑动缓冲
+```
 <ul> 
   <li class = "nav"></li>
   <li class = "nav"></li>
@@ -88,8 +91,9 @@ function startMove (obj, target) {
        }
     }, 30);
 }
-              
-三、重力场
+```           
+#### 三、重力场
+```
 var oDiv = document.getElementsByTagName("div")[0];
 var lastX = oDiv.offsetLeft;
 var lastY = oDiv.offsetTop;
@@ -167,3 +171,4 @@ function startMove(obj, iSpeedX, iSpeedY) {
       obj.style.top = newTop + "px";
    }, 30);
 }
+```
