@@ -1,6 +1,7 @@
-position: absolute会把提到一个更高的层次，所以绝对定位后的图片会遮盖未绝对定位的按钮
-因为是让移完后再执行setTimeout的，因此不会矛盾
-如果不想要缓冲就把startMove的缓冲去掉
++ position: absolute会把提到一个更高的层次，所以绝对定位后的图片会遮盖未绝对定位的按钮
++ 因为是让移完后再执行setTimeout的，因此不会矛盾
++ 如果不想要缓冲就把startMove的缓冲去掉
+```
 <div class = "wrapper">
      <ul class = "sliderPage">
           <li>
@@ -102,3 +103,4 @@ position: absolute会把提到一个更高的层次，所以绝对定位后的�
    
    timer = setTimeout(autoMove, 1500);
 </script>
+```
