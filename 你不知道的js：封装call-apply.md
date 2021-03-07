@@ -1,3 +1,4 @@
+```
 Function.prototype.apply = function (ctx, arr) {
      var ctx = ctx || window;
      ctx.fn = this;   //this指向要调用的方法，即在ctx加上该方法属性
@@ -13,7 +14,8 @@ Function.prototype.apply = function (ctx, arr) {
      delete ctx.fn;
      return result;    //函数执行没有需要返回内容的话会返回undefined
 }
-         
+```
+```   
 Function.prototype.call = function() {
      var ctx = arguments[0] || window;    //null的话指向的是window
      ctx.fn = this;
@@ -25,3 +27,4 @@ Function.prototype.call = function() {
      delete ctx.fn;
      return result;
 }
+```
