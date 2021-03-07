@@ -1,12 +1,16 @@
+#### 一、
+```
 console.time('first');
 console.log(f(5));
 console.timeEnd('first');
+
 可以计算出运行f(5)所用的时间
 结果是：
 f(5)的结果
 first: 执行f(5)所用的时间
-
-通过闭包实现，节省开销
+```
+#### 二、通过闭包实现，节省开销
+```
 function factorial(n) {
    if(n == 0 || n == 1) {
        return 1;
@@ -29,3 +33,4 @@ function memorize(fn) {
 
 var newF = memorize(factorial);
 newF(5);
+```
