@@ -188,4 +188,4 @@ requestNode.onsuccess = funcion () {
 ##### 1.4 存储容量大
 #### 2、缺点
 ##### 1.1 兼容
-##### 1.2 跨域存储限制（localstorage没有跨域问题， sessionstorage、indexedDB有）
+##### 1.2 跨域存储限制（localstorage、sessionstorage、indexedDB都需要同源）
