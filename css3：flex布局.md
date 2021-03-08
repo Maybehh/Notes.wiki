@@ -57,3 +57,4 @@
 + flex-start | flex-end | center | stretch | space-around | space-between
 + stretch: 轴线占满整个交叉轴
 #### 十四、transparent透明是可以透明看到底部的，而白色会遮挡
+#### 十五、[多行时的对齐问题](https://blog.csdn.net/zSY_snake/article/details/80200089?utm_source=app&app_version=4.5.2)
