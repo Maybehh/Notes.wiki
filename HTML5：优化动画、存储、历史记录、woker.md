@@ -69,21 +69,21 @@ sessionStorage 存储容量不一，部分浏览器不设限
 **2.** 单个item中尽可能多的存储数据  
 #### 三、管理历史记录
 通过修改hash和hashchange事件来实现历史纪录管理 //这两种方法是不刷新页面的，只是地址栏换了
-##### 1、pushState
+##### 1、pushState  //调用后地址栏会变，不刷新页面
 history.pushState(state, title, url); 添加一条历史记录
-##### 2、replaceState
+##### 2、replaceState  //调用后地址栏会变，不刷新页面
 history.replaceState(state, title, url); 替换当前的历史记录  
 参数：  
 state：一个与指定网址相关的状态对象，popstate事件触发时，该对象会传入回调函数中。如果不需要这个对象，此处可以填null。   
 title：新页面的标题，但是所有浏览器目前都忽略这个值，因此这里可以填null  
 url：新的网址，必须与当前页面处在同一个域。浏览器的地址栏将显示这个网址。
-##### 3、popstate 事件
+##### 3、popstate 事件  //调用后地址栏会变，不刷新页面
 历史记录发生改变时触发（前进或后退等）  
 调用history.pushState()或者history.replaceState()不会触发popstate事件
-##### 4、hashchange事件
+##### 4、hashchange事件  //调用后地址栏会变，不刷新页面
 当页面的hash值改变的时候触发，常用于构建单页面应用(SPA)  
   
-借助popstate以及管理历史记录实现ajax回退到上次访问的位置（不仅仅是回退到上次访问的页面，还具体到位置）
+借助popstate以及管理历史记录实现ajax回退到上次访问的位置（不仅仅是回退到上次访问的页面，还具体到位置）  [示例](https://www.codetd.com/article/6966306)
 #### 四、woker
 ##### 1、var worker = new Worker('worker.js');  
 worker文件必须和主文件满足同源策略
@@ -97,8 +97,8 @@ terminate() 在worker对象上调用(在主进程的worker对象上 worker.termi
 ###### 4.1、importScripts('./math1.js','./math2.js')  
 worker只是window的子集，只能实现部分功能，不能获取到window, document，所以这里不要引juery zepto。可以引入一些计算类的库。
 ###### 4.2、作用域 globalWorkerScope
-可以继续生成worker对象 (暂时还不支持)（在woker对象中再调用woker对象） 
- 
-navigator  
-XMLHttpRequest  
-setTimeout/serInterval
++ 可以继续生成worker对象 (暂时还不支持)（在woker对象中再调用woker对象） 
++ 获取不到window，因此以下的也获取不到
+    - navigator  
+    - XMLHttpRequest  
+    - setTimeout/serInterval
