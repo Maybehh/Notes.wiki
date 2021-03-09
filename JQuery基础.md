@@ -8,7 +8,7 @@ $(oDiv) 是类数组[div#demo, div.demo]（叫jquery对象）
 $('div').attr()会默认找获取的第一个(索引0)div的attr(..)
 ```
 + $(null/undefined)返回的是空的jquery对象
-+ $(function(){})会执行函数
++ $(function(){})会执行函数（在文档解析完后执行）
 + $('p, div, span')将每一个选择器匹配到的元素合并后一起返回，顺序是按照html里的元素顺序依次选取而不是按照$()里写的选取顺序 多项选择器
 + $('p', '#demo')找#demo下的p
 + 
@@ -427,8 +427,10 @@ var timer = setInterval(function () {
 }, 500)
 ```
 ### 三十三、get()
-+ 获取dom元素
++ 获取dom元素  
 $('div').get(0)获取jquery对象（类数组）中的0索引，并返回该dom元素
++ eq(0)  
+eq(0)返回的还是jq对象，只不过只有一个元素，该元素是dom元素
 ### 三十四、pushStack()
 + $('li').pushStack($('li:eq(0)'))把li:eq(0)压入到栈中，然后返回li:eq(0)这个jQuery对象
 ```
@@ -442,7 +444,8 @@ return ret;
 $(document).ready(function () {
     $('div').addClass('div');
 });
-在document准备好时执行函数
+在document准备好时执行函数（加载解析完后）（比window.onload先执行）  
+$(document).ready(function () {})与$(window).ready(function () {}) 好像就没有区别，谁先写谁先执行
 ```
 2. 
 ```
@@ -487,7 +490,7 @@ $('div').scroll(function () {}) 在div上滚动（不一定滚轮，拖动滚动
 ### 四十四、submit()
 1. form表单里的input type='button' 没有提交功能，而<button>和input type='submit'有
 ```
-$('form').submit(function () {return false;}); //返回假值就无法提交了
+$('form').submit(function () {return false;}); //返回假值就无法提交了  e.preventDefault()也提交不了
 $('input[type=button]').click(function () {$('form').submit();}); //这样子input type='button' 就有提交功能
 ```
 ### 四十五、live()现已删除，性能消耗大
