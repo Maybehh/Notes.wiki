@@ -47,7 +47,7 @@ $('<li>', {html: 123, dg: ds});  对象里的参数：若是方法存在就执�
 $($()) 参数可以是jquery对象
 ```
 + context就是执行期上下文  $('li', 'ul'/dom/$()); 'ul'/dom/$()这部分就是执行期上下文，默认传window
-+ ?:是忽略此子表达式（?:写在该子表达式里的前面）的意思
++ ?:是忽略此子表达式（?:写在该子表达式里的前面）的意思 [正则表达式](https://blog.csdn.net/csm0912/article/details/81206848?utm_source=app&app_version=4.5.2)
 + id的情况不能传context
 + rootjQuery = jQuery(document);
 + 
