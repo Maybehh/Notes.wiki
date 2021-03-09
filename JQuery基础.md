@@ -205,7 +205,7 @@ $('<div class="item">div3</div>').appendTo($('.wrapper'));
 $('<div class="item">div3</div>')创建了一个div元素
 事件都是事先绑好的：
 事件绑定在.wrapper上，因此动态添加的div点击也可以执行
-但如果绑定在单独.item上，则新增加的div无法执行点击事件
+但如果绑定在单独.item上，则新增加的div无法执行点击事件（看在代码中的书写顺序，添加后再绑定，则新添加的也会绑定上，先绑定再添加，则新添加的就不会绑定上）
 
 可一次绑定多个事件：
 $('div').on({mouseout: function(){}},{mouseover: function(){}}, 'a');
@@ -214,6 +214,7 @@ $('div').on({mouseout: function(){}},{mouseover: function(){}}, 'a');
 2. 解除绑定off()
 ```
 $('.item').off('click');
+
 $('.wrapper').on('click', '.item', function(e) {})
 事件是绑定在.wrapper上的，而不是.item上的，因此$('.item').off('click');解绑是无效的
 $('.wrapper').off('click'); 才正确
