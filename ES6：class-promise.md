@@ -43,7 +43,7 @@ class A {
 
 var a = new A();
 //a.name => 'xm'
-+ 实例访问没有自行添加或实例化的变量或方法等其实是原型上的，只是实例后从原型拿
+//实例访问没有自行添加或实例变量其实是原型上的，只是实例后从原型拿
 ```
 #### 3、this指向 
 ```
@@ -65,8 +65,7 @@ showName()的结果是my name is undefined  //分析一下this指向window
 解决：
 (1)constructor () {
         this.name = 'xm';
-        this.showName = this.showName.bind(this);  //绑定了this给p，因此showName得到的是 
-                                                     this指向p的showName函数
+        this.showName = this.showName.bind(this);  //绑定了this给p，因此showName得到的this指向p的showName函数
    }
 
 (2)箭头函数（本身就有绑定this即bind的功能）
@@ -99,7 +98,7 @@ class A {
 A.fn = function () {}  //这样子的写法只有类能调用，实例无法调用
 A.abc = 123;  //这样子的写法只有类能调用，实例无法调用
 ```
-+ 静态方法静态属性是添加在Person类上的，和Person类的prototype是平级的，所以实例访问不到
++ 静态方法静态属性是添加在Person类上的，没有在Person类的prototype，所以实例访问不到
 + 静态方法静态属性只能通过类名调用，不可以使用实例对象调用
 #### 5、继承
 ##### (1)super当函数
@@ -129,6 +128,7 @@ B.fn()
 ```
 ##### (2)super当对象
 ```
+super当对象用有点像new了父类的一个实例，但是有限制，即该对象使用方法、变量等都是在原型上面找
 class A {
    constructor (name='dengxuming') {
         this.name = name;
@@ -146,7 +146,7 @@ class B extends A {  //super将this绑定到子类
        console.log(super.name);   //undefined   只能找父级类原型上的 A.prototype.name的就可以
    }
 }
-var b = new B ();
+var b = new B ('dengxiaobao');
 ```
 #### 6、
 ```
