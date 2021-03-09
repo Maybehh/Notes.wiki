@@ -1,16 +1,16 @@
-一、实例方法（定义在原型上的）
-实例方法：$('div').html()等 选取了一个具体的jquery对象
-工具方法：$.type();等$.的方法
-
-二、工具方法（定义在jQuery函数上的方法）
-function jQuery() {}   //函数也是一个对象，因此可以jQuery.type()
-$.type()/jQuery.type()
-.type()判断数据类型是挺准的   .type(arr)结果是"array"    .type(obj)结果是"obj"
-
-三、trim()去除字符串两边的空格（中间是去不了的）
-$.trim(str);
-
-四、$.proxy()改变this指向，返回的是函数
+#### 一、实例方法（定义在原型上的）
++ 实例方法：$('div').html()等 选取了一个具体的jquery对象
++ 工具方法：$.type();等$.的方法
+#### 二、工具方法（定义在jQuery函数上的方法）
++ function jQuery() {}   //函数也是一个对象，因此可以jQuery.type()
++ $.type()/jQuery.type()
+    - .type()判断数据类型是挺准的   
+        * .type(arr)结果是"array"    
+        * .type(obj)结果是"obj"
+#### 三、trim()去除字符串两边的空格（中间是去不了的）
+`$.trim(str);`
+#### 四、$.proxy()改变this指向，返回的是函数
+```
 function show(a, b) {
    console.log(this);
    console.log(a + ' ' + b);
@@ -22,8 +22,9 @@ $.proxy(show, obj)();   //执行返回的函数
 $.proxy(show, obj)(1, 2);   //传参
 $.proxy(show, obj, 1, 2)();  //传参
 $.proxy(show, obj, 1)(2);   //传参
-
-柯里化
+```
++ 柯里化
+```
 var fn = $.proxy(show, obj, 2014);
 fn(201401010101); 
 
@@ -39,15 +40,16 @@ var obj = {
    }
 }
 obj.init();
-
-五、$.noConflict()防止冲突，把$转让出去（$已失去作用）
+```
+#### 五、$.noConflict()防止冲突，把$转让出去（$已失去作用）
+```
 var wquery = $.noConflict();
 wquery('div').css();
 在很多js库使用$作为一个函数或变量名，如果我们需要同时使用jQuery和其他JavaScript库，我们可以使用$.noConflict()
 把$控制权交给其他库
-
-六、$.parseJSON()
-字符串转变成JSON   $.parseJSON(str);
+```
+#### 六、$.parseJSON()
++ 字符串转变成JSON   $.parseJSON(str);
 
 七、$.makeArray() 把类数组转换成数组
 如果有数字属性和非数字属性：数字属性对应数组元素，前面的是undefined，length是 最大数字属性的数字+1
