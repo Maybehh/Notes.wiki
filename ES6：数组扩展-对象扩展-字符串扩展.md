@@ -79,6 +79,7 @@ var a = arr.keys();
 for(item of arr.keys()) {
     console.log(item);
 }
+结果是0 1 2 3 4
 
 手动获取：a.next().value;
 ```
@@ -183,7 +184,15 @@ var newObj = Object.assign(obj); 此时obj ==/=== newObj 是true
 var newObj = Object.assign(2); 有一个隐式转换的过程，会先转成number对象
 
 var newObj = Object.assign('123'); 有一个隐式转换的过程，会先转成string对象
-[[PrimitiveValue]]: "123"是在内部属性_proto_上的是不可枚举的，string对象的0:"1"等外部属性是可枚举的
+0: "1"
+1: "2"
+2: "3"
+length: 3
+__proto__: String
+[[PrimitiveValue]]: "123"
+
+for in 后只有 0 1 2这三个属性
+[[PrimitiveValue]]: "123"是不可枚举的，string对象的0:"1"等外部属性是可枚举的
 
 null,undefined就不会转，就会报错
 
