@@ -230,6 +230,8 @@ $('.wrapper').off('click', '.item1', a);
 3. jq事件绑定都是dom2级
 + 绑定执行顺序：自身绑定的优先于事件源绑定
 + on('click')绑定和click()绑定优先级一样，谁先绑定谁先执行
++ jq中没有捕获
++ jq中大部分事件都是冒泡的
 4. 匿名绑定函数无法解绑该函数，只能通过全部解绑来解绑该函数
 ### 十四、one()
 $('.wrapper').one('click', '.item1', a); 绑定后只监听一次后就解绑
@@ -329,9 +331,12 @@ var a = $('li:eq(3)').clone(true);
 ```
 ### 二十七、wrap()、wrapInner()、wrapAll()、unwrap()
 + wrap()：`$('li:eq(0)').wrap($('<div>'));` 在li:eq(0)外包裹一个div
-+ wrapInner()：`$('li:eq(0)').wrapInner('<p>'); ` 在li:eq(0)内包裹一个p标签，并且li:eq(0)内的文本也会被写进<p>中  
-即把li:eq(0)的innerHTML包裹在<p>中
++ wrapInner()：`$('li:eq(0)').wrapInner('<p>'); ` 在li:eq(0)内包裹一个p标签，并且li:eq(0)内的文本也会被写进`<p>`中  
+即把li:eq(0)的innerHTML包裹在`<p>`中
 + 参数写法有多种.wrap($('div'))、.wrap('div')：是在当前元素下包裹原html结构中的 第一个div元素 的innerHTML
+    - 会把当前元素包裹在指定元素的最深层的元素内（如果有多个最深层元素，就放在第一个里面）
+    - 最深层元素如果有文本，则该元素放置在文本的后面
+    - $('li').wrap($('div'))，如果li有多个，则第1个li包裹完后，html的结构变了，会根据最新的html结构获取指定元素再去包裹第2个li，以此类推
 + `.wrap($('<div>'))、.wrap('<div>')`：是仅在当前元素下包裹一个新的div
 + .wrapInner()同.wrap()
 + wrap()和wrapInner()可以传函数：
@@ -348,8 +353,7 @@ $('li').wrapInner(function(index) {
 ```
 + $('li').wrapAll('div');  把所有的li包裹在一个div里， 位置不同的会被移到第一个li出现的位置，然后包裹（仅包裹li，不会包裹其他元素，中间有夹杂其他元素则后续的li会进行移位，因此移位的过程中会破坏html结构）
 wrap()是对每一个li逐一进行包裹
-+ $('li:eq(0)').unwrap()解除包裹，返回的是$('li:eq(0)')，解除其上一层包裹它的元素，其他和li:eq(0)在同一元素下  
-兄弟元素也会被解除包裹，会破坏html结构
++ $('li:eq(0)').unwrap()解除包裹，返回的是$('li:eq(0)')，解除其上一层包裹它的元素，其他和li:eq(0)在同一元素下的兄弟元素也会被解除包裹，会破坏html结构
 + .unwrap().unwrap()解除两次，body和html等结构化元素不能被解除
 + $('li').unwrap()是对每一个li逐一进行解除的
 ### 二十八、add()
