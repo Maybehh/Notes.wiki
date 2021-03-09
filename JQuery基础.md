@@ -20,7 +20,7 @@ $('ul>li:only-child')
 $('ul>li:first-child') ul下的第一个li
 $('ul>li:last-child') ul下的最后一个li
 $('ul>li:eq(2)') ul下的第三个li（索引从0开始） $('li').eq(1) li中第二个li
-$('ul>li:odd') ul下的奇数索引li  $('li').odd() 无这种方法
+$('ul>li:odd') ul下的奇数索引li  1（即第2个元素）开始  $('li').odd() 无这种方法
 $('ul>li:even') ul下的偶数索引li
 
 $('ul:first-of-type')
@@ -78,7 +78,7 @@ $(':text') 匹配所有的单行文本框，和input[type='text']一样
 ```
 $(':enabled')
 $(':disabled')
-$(':checked') 也会把selected选中，如果是select中的只会选中option
+$(':checked') 会把被选中的元素选中，如果是select中的只会选中option
 $(':selected') 只会选中option
 ```
 + 返回的至少是一个空的对象，不会返回undefined或null
@@ -108,14 +108,26 @@ $('li').eq(1).click(function () {
 .html()获取html内容（字符串形式）
 ```
 ### 五、prop()和attr()
-+ prop()就是设置和获取特性（即原来html元素和dom元素可以一一映射的）
-+ attr()设取能/不能一一映射的
++ prop()就是设置和获取属性（即原来html元素和dom元素可以一一映射的）（属性：element.propertyName）
++ attr()设取能/不能一一映射的（特性：getAttribute()等）
 +
 ```
-checked = "checked"
-attr('checked')中获取的直接是在标签里设置的，有设置就返回设置的值，没有设置就返回undefined（不论实际是否被选中）
-prop('checked')中获取的是根据是否被选中，选中就是true，未选中就是false
+checked = "checked"（只写checked值就是"checked"）   
+element.checked = true/false（无论是否checked写在标签里都可以获取和设置）
+attr('checked')中获取的直接是在标签里设置的checked，有设置就返回设置的值，没有设置就返回undefined（不论实际是否被选中）
+prop('checked')中获取的是根据是否被选中，选中就是true，未选中就是false（checked属性不一定要写在标签里）
 ```
++ 补充：（是在普通dom元素情况下的，没有使用jq）
+    - element.propertyName
+        * 设置的都是写在行间样式里
+        * 读取的只要可以通过element.propertyName的就可以获取，不管行间样式有无写
+        * width等是出现在element.style里的，直接element.width是获取不到的
+        * style标签或者外部写的样式并不会存储到element.style里，只有行间写的才能存储到element.style里
+    - setAttribute
+        * 设置的都是写在行间样式里
+        * 读取的都是必须写在行间样式的，不管是不是setAttribute设置的，只要行间样式有设置，就可以获取，行间没有设置的就是null
+        * 读取不到style标签或外部css写的
+        * 行内写style="" 获取到的style就是空，不管外部css或者style标签怎么写的
 ### 六、next()、prev()、index()
 + next(): 下一个兄弟节点
 + prev(): 上一个兄弟节点
