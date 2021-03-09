@@ -24,8 +24,9 @@ ${}会把{}中的内容、变量等执行变成字符串
 ```
 #### 4、函数调用
 ```
-   function show (str) {}
+   function show (str) {console.log(str)}
    show`hello world!`;
+   结果是：["hello world!", raw: Array(1)]
 
    function show() {
         console.log(arguments)
@@ -57,7 +58,6 @@ function Person (name, age = 18) {}
 //先看传给age的参数，如果不是undefined的话age=传入的参数，如果是undefined就是age=18(传null的话age=null，传false的话age=false)
 ```
 #### 2、如果参数等写的形式有es6语法的，那么全部就得按es6解析，如上，就是let name, let age = 18 而不是var name, var age = 18;
-
 #### 3、
 ```
    function fn({x, y=5}) {  //参数是一个对象
@@ -71,7 +71,7 @@ function Person (name, age = 18) {}
    undefined 5
    1 5
    1 2
-   报错 //相当于传了一个undefined，但又没有默认值，不构成解构赋值，x y没有值，因此报错
+   报错 //相当于传了一个undefined，但又没有默认值，不构成解构赋值，因此报错
 ```
 #### 4、
 ```
@@ -153,7 +153,7 @@ foo.call({num: 1});
 ```
 + nodejs中没有window，他有自己的全局环境（可以去全局下console.log(this)看看）
 + 箭头函数不可以new  //直接报错
-#### 8、有arguments，但不是表示实参数组了
+#### 8、有arguments，但不是表示实参数组了（测试的结果是报错，arguments is undefined）
 #### 9、可以用rest参数来获取实参数组  
 `let fb = (...arg) => {}`
 #### 10、可嵌套
@@ -161,6 +161,8 @@ foo.call({num: 1});
 #### 1、padStart padEnd
 ``` 
 //maxLength是填充后的字符串的总长度，fillString是要填充的字符串，padStart是在开头填充，padEnd是在结尾填充
+//长度设置不够，就会从fillString中从开头截掉一部分
+//拼接后长度不够，短了，就会重复fillString
 String.prototype.padStart(maxLength, fillString='')
 String.prototype.padEnd(maxLength, fillString='')
 ```
