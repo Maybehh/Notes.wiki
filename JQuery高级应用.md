@@ -49,14 +49,13 @@ wquery('div').css();
 把$控制权交给其他库
 ```
 #### 六、$.parseJSON()
-+ 字符串转变成JSON   $.parseJSON(str);
-
-七、$.makeArray() 把类数组转换成数组
-如果有数字属性和非数字属性：数字属性对应数组元素，前面的是undefined，length是 最大数字属性的数字+1
-如果是非类数组的对象：整个非类数组对象会变成数组[0]
-
-八、$.extend()是在函数上的，是工具方法  $.fn.extend()是在原型上的，是实例方法
-扩展作用：
++ 接受一个JSON字符串，返回解析后的对象   $.parseJSON(str);
+#### 七、$.makeArray() 把类数组转换成数组
++ 如果有数字属性和非数字属性：数字属性对应数组元素，前面的是undefined，length是 最大数字属性的数字+1
++ 如果是非类数组的对象：整个非类数组对象会变成数组[0]
+#### 八、$.extend()是在函数上的，是工具方法  $.fn.extend()是在原型上的，是实例方法
++ 扩展作用：
+```
 $.extend({    //把aa变成工具方法
    aa: function () {
       console.log(888);
@@ -70,8 +69,9 @@ $.extend({
       return str.replace(reg, '');
    }
 })
-
-例：
+```
++ 合并
+```
 var obj1 = {
    person1: {
       name: 'dg',
@@ -108,9 +108,10 @@ var obj = {
 }
 $.extend(obj);
 $.fn.extend(obj);
-即把aa属性添加到$函数对象或$.fn原型上，则可以$.aa()或者$.fn.aa()
-
-九、$.Callbacks() 创建回调函数队列
+即把aa属性添加到$函数对象或$.fn原型上，则可以$.aa()或者$.fn.aa()(如$('div').aa())
+```
+#### 九、$.Callbacks() 创建回调函数队列
+```
 function fn1() {}
 function fn2() {}
 function fn3() {}
@@ -141,8 +142,9 @@ cb.fire();
 只执行fn1,    fn2的return false前的语句    在fn2执行完后因为return false了，会断在return false那里停止执行
 
 参数可混合：$.Callbacks('memory stopOnFalse');
-
-十、$.Deferred()返回的是延迟对象 相当于有状态的Callbacks();
+```
+#### 十、$.Deferred()返回的是延迟对象 相当于有状态的Callbacks();
+```
 var dtd = $.Deferred();
 返回的状态成功或失败就不再往下执行了，进行中就会继续往下执行
 function aa() {
@@ -162,8 +164,9 @@ dtd
 .progress(function () {
    console.log('doing');
 })
-
-模拟网络请求：
+```
++ 模拟网络请求：
+```
 function aa() {
    var dtd = $.Deferred();
    setInterval(function () {dtd.notify()}, 500);
@@ -184,10 +187,10 @@ cb
 .progress(function () {
    console.log('doing');
 })
-
-十一、$.when()返回的是延迟对象 参数也是延迟对象 
+```
+#### 十一、$.when()返回的是延迟对象 参数也是延迟对象 
 当参数延迟对象全部触发done的时候最后会触发$.when()返回延迟对象的done函数
-
+```
 function aa() {
   var dtd = $.Deferred();
   dtd.resolve();
@@ -214,6 +217,6 @@ $.when(cb1, cb2)
 当cb1和cb2均为resolve()才会触发done执行
 出现reject()触发fail
 出现notify()不触发
-
-十二、轻级js库：zepto.js
+```
+#### 十二、轻级js库：zepto.js
 touch.js：click事件有300ms延时、touch事件支持多点触摸、手势操作
