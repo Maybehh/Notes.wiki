@@ -376,6 +376,37 @@ $('input:eq(2)').click(function (e) {
    $('form').serialize();/serializeArray();
 }) //username=aimee&age=18/变成一个类数组，每一个数组元素有name和value
 ```
++ 多个表单 $('form') 会把所有表单的拼接在一起再返回
+```
+<form action=''>
+    <input type="text" name="username">
+    <input type="text" name="age">
+    <input type="submit">
+ </form>
+
+ <form action=''>
+    <input type="text" name="username">
+    <input type="text" name="age">
+    <input type="submit">
+ </form>
+<script>
+$('input:eq(2)').click(function (e) {
+    e.preventDefault();
+    console.log($('form').serialize());
+})
+</script>
+结果是username=1&age=2&username=3&age=4
+
+serializeArray的结果：
+[{…}, {…}, {…}, {…}]
+0: {name: "username", value: "1"}
+1: {name: "age", value: "2"}
+2: {name: "username", value: "3"}
+3: {name: "age", value: "4"}
+length: 4
+__proto__: Array(0)
+```
++ 纯读取的操作只会对第一个，其他操作会对每一个
 ### 三十二、自定义事件
 + trigger()主动触发自定义或者系统的事件，可以为事件传参
 + trigger()触发事件是会事件冒泡 触发li会冒泡到ul
