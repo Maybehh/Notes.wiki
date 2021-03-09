@@ -437,6 +437,7 @@ eq(0)返回的还是jq对象，只不过只有一个元素，该元素是dom元�
 ret.prevObject = this;
 return ret;
 ```
++ [链接地址](https://blog.csdn.net/qiqingjin/article/details/50756763)
 ### 三十五、原始书写格式
 即window.onload = function () {}
 1. 
