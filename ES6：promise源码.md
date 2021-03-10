@@ -35,32 +35,32 @@ function myPromise(fn) {
 
 myPromise.prototype.then = function (onResolved, onRejected) {
      var self = this;
-     if(this.status == 'resolved') {   //实现连续调用，因此必须返回一个promise对象
-            return new myPromise(function (resolved, rejected) {  //有new所以是执行后返回，执行完function(resolved, rejected)再return这个新的promise
-                                                                  //这里的参数(resolved, rejected)是这个return的新的promise的
-                  var res = onResolved(self.data);   //这里的执行是.then的promise的回调函数
-                  if(res instanceof myPromise) {  //最后得到一个promise对象
-                       res.then(resolved, rejected);  //这里的参数(resolved, rejected)是这个return的新的promise的
-                                                      //执行后改变了当前return的new myPromise的status，这样子才可以决定后续.then的回调函数
-                                                      //假设.then1(data => new Promise(function () {resolved(123)})).then2()，具体的执行情况就是：
-                                                      //.then2的状态取决于.then1的状态，而.then1的状态在这里取决于这个返回的new Promise的状态
-                                                      //这样子写res的返回结果（包括状态和值）其实就传递给了resolved，而resolved其实是这个return的promise（.then1）的，因此.then1就得到它的结果状态和返回值，供给.then2做判断
-                  } else {
-                       resolved(res);
-                  }
-            })
-     }
+//     if(this.status == 'resolved') {   //实现连续调用，因此必须返回一个promise对象
+//            return new myPromise(function (resolved, rejected) {  //有new所以是执行后返回，执行完function(resolved, rejected)再return这个新的promise
+//                                                                  //这里的参数(resolved, rejected)是这个return的新的promise的
+//                  var res = onResolved(self.data);   //这里的执行是.then的promise的回调函数
+//                  if(res instanceof myPromise) {  //最后得到一个promise对象
+//                       res.then(resolved, rejected);  //这里的参数(resolved, rejected)是这个return的新的promise的
+//                                                      //执行后改变了当前return的new myPromise的status，这样子才可以决定后续.then的回调函数
+//                                                     //假设.then1(data => new Promise(function () {resolved(123)})).then2()，具体的执行情况就是：
+//                                                     //.then2的状态取决于.then1的状态，而.then1的状态在这里取决于这个返回的new Promise的状态
+//                                                     //这样子写res的返回结果（包括状态和值）其实就传递给了resolved，而resolved其实是这个return的promise////（.then1）的，因此.then1就得到它的结果状态和返回值，供给.then2做判断
+//                  } else {
+//                       resolved(res);
+//                  }
+//            })
+//     }
 
-     if(this.status == 'rejected') {
-            return new myPromise(function (resolved, rejected) {
-                  var res = onRejectd(self.data);
-                  if(res instanceof myPromise) {
-                       res.then(resolved, rejected);
-                  } else {
-                       resolved(res);
-                  }
-            })
-     }
+//     if(this.status == 'rejected') {
+//            return new myPromise(function (resolved, rejected) {
+//                  var res = onRejectd(self.data);
+//                  if(res instanceof myPromise) {
+//                       res.then(resolved, rejected);
+//                  } else {
+//                       resolved(res);
+//                  }
+//           })
+//     }
 
      if(this.status == 'pending') {
             return new myPromise(function (resolved, rejected) {
@@ -91,8 +91,18 @@ myPromise.prototype.then = function (onResolved, onRejected) {
      }
 }
 
-var mp = new myPromise(function (resolved, rejected) {
-     rejected(123);  //setTimeout时因为执行机制问题会放在最后，异步处理先处理后面的then，这时的状态 
+var mp = new myPromise1(function (resolved, rejected) {
+     resolved(123);  //setTimeout时因为执行机制问题会放在最后，异步处理先处理后面的then，这时的状态 
                        是pending
 })
+mp.then1(data => new myPromise2(function (resolved, rejected) {resolved(456)}))
+  .then2(data=>console.log(data))
 ```
++ promise的执行过程：
+    - new myPromise1(fn)，执行函数fn
+    - 碰到resolved(123)，执行，但因resolved(123)函数内部是setTimeout，因此等主线程执行完后再执行
+    - 继续执行mp.then1，此时的状态是pending
+    - 在then1中，myPromise1的resolvedArr中加入了回调函数，返回then1Promise
+    - 返回后，继续执行then2，then1Promise的resolvedArr中加入了回调函数，返回then2Promise
+    - 无主线程代码，执行myPromise1的函数的resolved(123)中的setTimeout，myPromise1的resolvedArr执行回调函数
+    - myPromise1的resolvedArr回调函数中
