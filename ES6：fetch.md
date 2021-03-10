@@ -1,11 +1,13 @@
-一、GET
+#### 一、GET
+```
 fetch('http://127.0.0.1:8888/?name=xm&age=18', {
      method: 'GET'
 })
 .then(data => data.text())
 .then(data => console.log(data))
-
-二、POST
+```
+#### 二、POST
+```
 fetch('http://127.0.0.1:8888/', {
      method: 'POST',
      headers: new Headers({
@@ -16,4 +18,4 @@ fetch('http://127.0.0.1:8888/', {
 }) 
 .then(data => data.text())
 .then(data => console.log(data))
-     
+```
