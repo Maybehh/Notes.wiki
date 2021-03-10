@@ -13,7 +13,7 @@ function myPromise(fn) {
 
      function resolved(data) {  //异步的，因此会放最后
         setTimeout(function () {
-           if(self.status == 'pending') {
+           if(self.status == 'pending') {   //只有pending才可以变成resolved
               self.status = 'resolved';
               self.data = data;
               self.resolvedArr.forEach(fn => fn());
@@ -22,7 +22,7 @@ function myPromise(fn) {
      }
      function rejected(err) {   //异步的，因此会放最后
         setTimeout(function () {
-           if(self.status == 'pending') {
+           if(self.status == 'pending') {   //只有pending才可以变成rejected
               self.status = 'rejected';
               self.data = err;
               self.rejectedArr.forEach(fn => fn());
@@ -36,11 +36,15 @@ function myPromise(fn) {
 myPromise.prototype.then = function (onResolved, onRejected) {
      var self = this;
      if(this.status == 'resolved') {   //实现连续调用，因此必须返回一个promise对象
-            return new myPromise(function (resolved, rejected) {  //有new所以是执行后返回
-                  var res = onResolved(self.data);
+            return new myPromise(function (resolved, rejected) {  //有new所以是执行后返回，执行完function(resolved, rejected)再return这个新的promise
+                                                                  //这里的参数(resolved, rejected)是这个return的新的promise的
+                  var res = onResolved(self.data);   //这里的执行是.then的promise的回调函数
                   if(res instanceof myPromise) {  //最后得到一个promise对象
-                       res.then(resolved, rejected);  //传的是当前promise的resolved等参数，self指向的是该promise，因此
-                                                        执行后改变了当前return的new myPromise的status
+                       res.then(resolved, rejected);  //这里的参数(resolved, rejected)是这个return的新的promise的
+                                                      //执行后改变了当前return的new myPromise的status，这样子才可以决定后续.then的回调函数
+                                                      //假设.then1(data => new Promise(function () {resolved(123)})).then2()，具体的执行情况就是：
+                                                      //.then2的状态取决于.then1的状态，而.then1的状态在这里取决于这个返回的new Promise的状态
+                                                      //这样子写res的返回结果（包括状态和值）其实就传递给了resolved，而resolved其实是这个return的promise（.then1）的，因此.then1就得到它的结果状态和返回值，供给.then2做判断
                   } else {
                        resolved(res);
                   }
