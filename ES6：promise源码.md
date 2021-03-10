@@ -104,5 +104,7 @@ mp.then1(data => new myPromise2(function (resolved, rejected) {resolved(456)}))
     - 继续执行mp.then1，此时的状态是pending
     - 在then1中，myPromise1的resolvedArr中加入了回调函数，返回then1Promise
     - 返回后，继续执行then2，then1Promise的resolvedArr中加入了回调函数，返回then2Promise
-    - 无主线程代码，执行myPromise1的函数的resolved(123)中的setTimeout，myPromise1的resolvedArr执行回调函数
-    - myPromise1的resolvedArr回调函数中
+    - 无主线程代码，执行myPromise1的函数的resolved(123)中的setTimeout，确定状态是resolved，myPromise1的resolvedArr执行回调函数
+    - myPromise1的resolvedArr回调函数中，onResolved是.then1的第一个参数，self指向myPromise1
+    - 返回结果，myPromise2，因此执行res.then(resolved, rejected); 其中resolved, rejected是属于then2Promise的
+    - myPromise2
