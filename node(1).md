@@ -35,7 +35,6 @@ exports：
 一个文件夹中由多个js等其他类型文件和package.json组成  
 它就是一个包，package.json写明这个包的信息
 + 全局安装的包位于node.js环境的node_modules目录下，全局安装的包一般用于命令行工具
-+ 
 ### 四、package.json
 1. main字段：这个字段的值是你程序主入口模块的id，如果其他用户需要你的包，当用户调用require()方法时，返回的就是这个模块的导出(exports)
 2. dependencies：指定了项目运行所依赖的模块
@@ -122,4 +121,4 @@ npm config set registry url
 yarn config set registry url  
 ```
 + yarn install 安装所有依赖
-+ yarn run 执行命令 
++ yarn run 执行命令
