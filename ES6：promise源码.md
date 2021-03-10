@@ -102,13 +102,25 @@ mp.then1(data => new myPromise2(function (resolved, rejected) {resolved(456)}))
     - new myPromise1(fn)，执行函数fn
     - 碰到resolved(123)，执行，但因resolved(123)函数内部是setTimeout，因此等主线程执行完后再执行
     - 继续执行mp.then1，此时的状态是pending
-    - 在then1中，myPromise1的resolvedArr中加入了回调函数，返回then1Promise
-    - 返回后，继续执行then2，then1Promise的resolvedArr中加入了回调函数，返回then2Promise
+    - 在then1中，myPromise1的resolvedArr和rejectedArr中加入了回调函数
+        * 回调函数中onResolved和onRejected是传入then1的参数
+        * self指向myPromise1
+        * resolved, rejected是返回的then1Promise的
+    - 返回then1Promise
+    - 返回后，继续执行then2，then1Promise的resolvedArr和rejectedArr中加入了回调函数
+        * 回调函数中onResolved和onRejected是传入then2的参数
+        * self指向then1Promise
+        * resolved, rejected是返回的then2Promise的
+    - 返回then2Promise
     - 无主线程代码，执行myPromise1的函数的resolved(123)中的setTimeout，确定状态是resolved，myPromise1的resolvedArr执行回调函数
-    - myPromise1的resolvedArr回调函数中，onResolved是.then1的第一个参数，self指向myPromise1
-    - 返回结果，myPromise2，因此执行res.then(resolved, rejected); 其中resolved, rejected是属于then1Promise的
-    - 即执行myPromise2.then(resolved, rejected)，myPromise2的resolved(456)同样等主线程执行完后再执行，执行myPromise2.then()，myPromise2的resolvedArr中加入了回调函数resolved，myPromise2的rejectedArr中加入了回调函数rejected，返回thenmyPromise2
+    - 返回结果，myPromise2，因此执行res.then(resolved, rejected)，此刻resolved, rejected是返回的then1Promise的
+    - 即执行myPromise2.then(resolved, rejected)，myPromise2的resolved(456)同样等主线程执行完后再执行
+    - 执行myPromise2.then()，myPromise2的resolvedArr和rejectedArr中加入了回调函数
+        * 回调函数中onResolved和onRejected是传入myPromise2.then()的参数，这两个作为myPromise2.then()的参数的resolved, rejected是返回的then1Promise的
+        * self指向myPromise2
+        * 非回调函数resolved, rejected是返回的thenmyPromise2的
+    - 返回thenmyPromise2
     - 无主线程代码，执行myPromise2的函数的resolved(456)中的setTimeout，确定状态是resolved，myPromise2的resolvedArr执行回调函数
-    - myPromise2的resolvedArr回调函数中，onResolved是myPromise2.then的第一个参数resolved，self指向myPromise2
-    - 执行resolved函数，又函数内部的self指向then1Promise，此时then1Promise的状态以及数据就改变了，then1Promise的resolvedArr执行回调函数
-    - then1Promise的resolvedArr回调函数中，onResolved是.then2的第一个参数，self指向then1Promise
+    - 执行resolved回调函数，又这个resolved是属于then1Promise，此时then1Promise的状态以及数据就改变了，then1Promise的resolvedArr执行回调函数
+    - 结果是执行resolved(undefined)，resolved是then2Promise的
+    - then2Promise的状态以及数据改变，无回调函数，结束
