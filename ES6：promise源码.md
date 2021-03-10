@@ -64,8 +64,8 @@ myPromise.prototype.then = function (onResolved, onRejected) {
 
      if(this.status == 'pending') {
             return new myPromise(function (resolved, rejected) {
-                  self.resolvedArr.push((function (onResolved) {  //存储函数，因为是新的promise
-                                                                    对象，因此不会在数组中累加
+                  self.resolvedArr.push((function (onResolved) {  //存储函数到self.resolvedArr中，但因为每次.then时都是一个新的promise
+                                                                    对象，会存储在这个.then的promise的resolvedArr中，因此每个promise的resolvedArr中只会有一个函数
                           return function () {
                                var res = onResolved(self.data);
                                if(res instanceof myPromise) {
@@ -76,8 +76,8 @@ myPromise.prototype.then = function (onResolved, onRejected) {
                           }
                   })(onResolved))
 
-                  self.rejectedArr.push((function (onRejected) {  //存储函数，因为是新的promise
-                                                                    对象，因此不会在数组中累加
+                  self.rejectedArr.push((function (onRejected) {  //存储函数到self.rejectedArr中，但因为每次.then时都是一个新的promise
+                                                                    对象，会存储在这个.then的promise的rejectedArr中，因此每个promise的rejectedArr中只会有一个函数
                           return function () {
                                var res = onRejected(self.data);
                                if(res instanceof myPromise) {
