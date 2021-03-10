@@ -149,7 +149,7 @@ function serverStatic(req, res) {
     });
 }
 
-不使用流：读取会占内存，文件过大时会占用内存（流的话读取一块后就会释放内存再去读）
+使用流：读取会占内存，文件过大时会占用内存（流的话读取一块后就会释放内存再去读）
 var rs = fs.createReadStream(path.join(__dirname, 'static', req.pathName));
 rs.pipe(res); //res继承了writeStream
 ```
@@ -160,7 +160,7 @@ function delay(ms) {
    return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-var lsit = [{
+var list = [{
    user: 'llw',
    pd: '123456'
 }, {
@@ -183,7 +183,7 @@ user.ifAccount = function (account) {
 var user = require('../aql/user');
 function apiRoute(req, res) {
     var query = req.query || {};
-    user.ifAccount(query, user).then(function (password) {
+    user.ifAccount(query.user).then(function (password) {
         if(password === query.pd) {
              res.setHeader('location', '/index');
              res.statusCode = 302;
@@ -220,7 +220,7 @@ function indexRoute(req, res) {
     res.end();   //记得要end()，不end()的话在请求其他路由时会一直加载无法请求（url不会变，因此也就请求不到）
 }
 
-user.ifAccount(query, user).then(function (password) {
+user.ifAccount(query.user).then(function (password) {
         if(password === query.pd) {
              res.setHeader('location', '/index');
              res.setHeader('Set-Cookie', 'duyi=123456');
@@ -257,5 +257,5 @@ req.on('end', () => {
 ```
 ### 五、模板引擎
 - npm官网有所有的包
-#### 1、art-template
+- 1、art-template
 见官方文档
