@@ -82,3 +82,12 @@ app.delete('/login', (req, res) => {
    res.end('delete');
 });
 ```
+#### 四、express.static()见官方文档
+#### 五、path.resolve()见官方文档
+#### 六、[链接地址](http://javascript.ruanyifeng.com/nodejs/express.html)
++ var app = express()
+    - app实际上是一个函数
+    - http.createServer(app)
++ next()带有参数，看具体参数的解释后执行
++ 如果要指定HTTP头信息，回调函数就必须使用setHeader和end，其他情况下end或send都可以
++ 发送文件使用sendFile
