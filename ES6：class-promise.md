@@ -46,6 +46,39 @@ var a = new A();
 //实例访问没有自行添加或实例变量其实是原型上的，只是实例后从原型拿
 ```
 #### 3、this指向 
++ es6 class中的普通和静态方法中的this都是指向undefined的，且只要没绑定就会一直是undefined
+```
+class Person {
+     constructor() {
+        this.name = 'hh'
+     }
+     static print () {
+        console.log(this)
+     }
+}
+var {print} = Person; 
+print();  //这里的this不会绑给window
+结果是undefined
+Person.print()
+结果是打印Person类
+
+class Person {
+     constructor() {
+        this.name = 'hh'
+     }
+     print () {
+        console.log(this)
+     }
+}
+var per = new Person();
+per.print()
+结果是打印per（即Person实例）
+var {print} = per;
+print()  //这里的this不会绑给window
+结果是undefined
+```
++ es6 class中使用 p.print()（即实例.方法()）调用的话，this就绑定给实例了（也可以类.静态方法，this就绑定给类了）
++ 
 ```
 class Person {
     constructor () {
@@ -61,7 +94,7 @@ class Person {
 var p = new Person();
 var {showName} = p;  //解构
 
-showName()的结果是my name is undefined  //分析一下this指向window
+showName()的结果是报错，this指向的是undefined
 解决：
 (1)constructor () {
         this.name = 'xm';
