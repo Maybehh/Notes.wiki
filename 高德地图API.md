@@ -276,8 +276,8 @@ new AMap.Walking({
 });
 </script>
 ```
-坐标格式同驾车，两个点的格式为[], []  
-多个点的格式：[[], [], []]  
+坐标格式同驾车，两个点的格式为`[], []`  
+多个点的格式：`[[], [], []]`  
 （可new AMap.Pixel()也可[]）  
 多个点的格式：
 ```
@@ -352,8 +352,8 @@ new AMap.Transfer({
 });
 ```
 ##### 7、总结
-可以有中间路径的格式[{lnglat: []}, {lnglat: []}, {lnglat: []}]或[[], [], []]  
-不可以的：[], []或new AMap.Pixel(), new AMap.Pixel()
+可以有中间路径的格式`[{lnglat: []}, {lnglat: []}, {lnglat: []}]或[[], [], []]`  
+不可以的：`[], []或new AMap.Pixel(), new AMap.Pixel()`
 #### 八、控件
 ##### 1、MapType
 ```
