@@ -180,9 +180,38 @@ myFunc = () => {   //当按钮点击时调用该函数，此时函数内部的th
 + 在react或vue中，onclick引用定义在组件里的方法，当点击时触发的方法里，this仍是按照组件内部规定的this指向，而不会像原生js一样指向目标元素
 + onClick={this.myFunc()}  不能加括号，加了就是立即执行，因此要传参就必须加个函数包裹一下，vue中加不加括号都不会立即执行
 + jsx中写在组件里的普通方法中的this指向undefined，且只要没绑定就会一直是undefined
-+ es6 class中的普通方法中的this都是指向undefined的
-+ es6 class中使用 p.print()（即实例.方法()）调用的话，this就绑定给实例了，当然组件不能这么用
-+ 尽管是作为onClick的回调函数，只要没有显示绑定(call/apply/bind)或在箭头函数里绑定就一直是undefined
++ es6 class中的普通和静态方法中的this都是指向undefined的，且只要没绑定就会一直是undefined
+```
+class Person {
+     constructor() {
+        this.name = 'hh'
+     }
+     static print () {
+        console.log(this)
+     }
+}
+var {print} = Person; 
+print();  //这里的this不会绑给window
+结果是undefined
+Person.print()
+结果是打印Person类
+
+class Person {
+     constructor() {
+        this.name = 'hh'
+     }
+     print () {
+        console.log(this)
+     }
+}
+var per = new Person();
+per.print()
+结果是打印per（即Person实例）
+var {print} = per;
+print()  //这里的this不会绑给window
+结果是undefined
+```
++ es6 class中使用 p.print()（即实例.方法()）调用的话，this就绑定给实例了（也可以类.静态方法，this就绑定给类了），当然组件不能这么用
 + 注意以下两种区别：
     - onClick={this.myFunc} 这里this指向组件实例，只是把组件实例里的方法暴露给onClick引用，并没有给myFunc函数里的this绑定，仍然是undefined
     - onClick={() => {this.myFunc('a', 'b')}} 这里给myFunc函数里的this绑定上了组件实例，这里的方法是组件实例去调用的
