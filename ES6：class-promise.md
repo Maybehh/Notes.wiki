@@ -128,7 +128,7 @@ B.fn()
 ```
 ##### (2)super当对象
 ```
-super当对象用有点像new了父类的一个实例，但是有限制，即该对象使用方法、变量等都是在原型上面找
+super当对象用有点像new了父类的一个实例，但是有限制，即该对象使用方法、变量等都是在原型上面找，使用方法时，方法内部的this指向子类实例
 class A {
    constructor (name='dengxuming') {
         this.name = name;
