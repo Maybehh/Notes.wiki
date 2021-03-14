@@ -80,13 +80,13 @@ for(item of arr.keys()) {
     console.log(item);
 }
 结果是0 1 2 3 4
-
+for in 没有任何输出结果
 手动获取：a.next().value;
 ```
 #### (2)values()同上
 #### (3)entries()既可以遍历属性又可以遍历值
 ```
-for([item, index] of arr.entries()) {
+for([index, item] of arr.entries()) {
     console.log(item, index);
 }
 ```
@@ -172,7 +172,7 @@ console.log(Object.getOwnPropertyDescriptor(obj, 'age')); // 返回对obj的age�
 (1)Object.is()  判断两个是否是绝对等于
 Object.is('foo', 'foo') true
 Object.is(NaN, NaN) true   //可判断NaN
-Object.is(-0, +0) false   //符号不同
+Object.is(-0, +0) false   //符号不同  0 ==/=== -0  true
 
 (2)Object.assign() 将若干个对象的可枚举属性放到一个对象中
 var obj = {}
