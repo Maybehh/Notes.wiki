@@ -80,10 +80,11 @@ url：新的网址，必须与当前页面处在同一个域。浏览器的地�
 ##### 3、popstate 事件  //调用后地址栏会变，不刷新页面
 历史记录发生改变时触发（前进或后退等）  
 调用history.pushState()或者history.replaceState()不会触发popstate事件
-##### 4、hashchange事件  //调用后地址栏会变，不刷新页面
-当页面的hash值改变的时候触发，常用于构建单页面应用(SPA)  
-  
-借助popstate以及管理历史记录实现ajax回退到上次访问的位置（不仅仅是回退到上次访问的页面，还具体到位置）  [示例](https://www.codetd.com/article/6966306)
+##### 4、hashchange事件  //hash值变调用，不刷新页面
++ 当页面的hash值改变的时候触发，常用于构建单页面应用(SPA)  
++ 必须是同一个页面内，如baidu.com/index.html变成baidu.com/index.html#123会触发，而baidu.com/index.html#123变到wangyi.com就不会触发
++ pushState和replaceState指定url同一页面内改变hash值不会触发
+##### 5、借助popstate以及管理历史记录实现ajax回退到上次访问的位置（不仅仅是回退到上次访问的页面，还具体到位置）  [示例](https://www.codetd.com/article/6966306)
 #### 四、woker
 ##### 1、var worker = new Worker('worker.js');  
 worker文件必须和主文件满足同源策略
