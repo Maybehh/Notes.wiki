@@ -506,3 +506,8 @@ provide () {
 `inject: ["color", "number"]`
 + 非响应式的  
 provide中的值改变，并不会引起inject中的值更改
+### 十四、自定义指令
++ bind能获取window和document但是无法获取其他dom元素，因为此时还未插入到dom树中（获取的window等中也没有相关dom元素，是获取不到的）
++ inserted就可以获取其他dom元素
++ update第一次渲染时不会触发
++ css是在script后写的就获取不到相关样式
