@@ -9,7 +9,7 @@
 + github只是一个网站，提供上传代码的功能
 + git是服务器，两者不同
 + 可以把github当作git服务器来用，因此可以向它上传代码
-#### 1、在~目录下
+#### 1、在桌面下git
 ```
 $ ssh-Keygen：生成密钥
 $ ls
@@ -65,7 +65,7 @@ New SSH key
 #### 2、把远程仓库与本地仓库建立联系  git remote add <name>(服务端仓库名) <remote>(服务端仓库地址)
 + <name>(服务端仓库名)是自己起的在本地可以使用的服务端仓库地址的别名
 + 即在本地可以用<name>来代替<remote>(服务端仓库地址)
-#### 3、远程仓库重命名   git remote rename  old  new
+#### 3、远程仓库重命名   git remote rename  old  new (修改远程仓库在本地的命名）
 #### 4、查看当前文件的状态 git status
 #### 5、提交到暂存区   git add <pathspec>（提交的文件名  .代表当前目录下的所有文件，有修改过的就会add）
 #### 6、提交到本地仓库  git commit -m "..."（…是备注信息）
@@ -78,16 +78,19 @@ git push <remote>（远程仓库名） <branch>（远程仓库分支）:<branch>
 远端拉到本地：git pull <remote>（远程仓库名） <branch>（远程仓库分支）:<branch>（本地仓库分支）
 master分支一般不允许pull，有权限，只能拉自己的分支
 ```
-#### 8、撤销工作区修改  git checkout -- <file>（-- 文件名）
-#### 9、暂存区文件撤销(不覆盖工作区) git reset HEAD <file>(HEAD^1回到上一次add之前的状态）
+#### 8、撤销工作区修改  git checkout -- `<file>`（-- 文件名，中间有空格）
+#### 9、暂存区文件撤销(加入暂存区前的工作区还在，会重新回到这个状态，即执行git add之前的状态) git reset HEAD `<file>`(HEAD^1回到file上一次add之前的状态）
+直接使用git reset回退的话git add之后，git add之前工作区的内容就被恢复了，会和git add之后的状态合并，想要清除工作区的话就要先git checkout --文件名（要先git checkout -- 文件名后再git reset，不然先git reset，则git add之前和之后的工作区都合并在一起，这时候git checkout -- 文件名就一起清除了）
+[参考：https://blog.csdn.net/tbluhongxuan/article/details/107302352](https://blog.csdn.net/tbluhongxuan/article/details/107302352)
+[参考：https://blog.csdn.net/kikajack/article/details/79846098](https://blog.csdn.net/kikajack/article/details/79846098)
 #### 10、版本回退
 + HEAD指针指向当前最新版本
 + 回退后，指定版本之后的版本并未被删除，仅仅是移动head指针而已
 ```
 git reset --(soft | mixed | hard)  <HEAD~(num)>  | <commit ID>
-git reset --hard HEAD~1（回退全部即回退一个版本）
-git reset --soft HEAD~1（回退部分到当前版本commit之前）
-git reset --mixed HEAD~1（回退部分到当前版本add之前）
+git reset --hard HEAD~1（回退全部即回退一个版本，回到上一次commit状态，工作区不保留的，暂存区也无内容）
+git reset --soft HEAD~1（回退部分到当前版本commit之前，add之后commit之前的状态，因此暂存区中是有内容的）
+git reset --mixed HEAD~1（回退部分到当前版本add之前，当前版本回到add之前的工作区的状态，同时add之后的工作区也保存，因此会合并在一起）默认是--mixed
 
 git reset --hard 版本号  //这样就可以前进和后退版本
 ```
