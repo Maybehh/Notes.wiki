@@ -79,8 +79,7 @@ git push <remote>（远程仓库名） <branch>（远程仓库分支）:<branch>
 master分支一般不允许pull，有权限，只能拉自己的分支
 ```
 #### 8、撤销工作区修改  git checkout -- `<file>`（-- 文件名，中间有空格）
-#### 9、暂存区文件撤销(加入暂存区前的工作区还在，会重新回到这个状态，即执行git add之前的状态) git reset HEAD `<file>`(HEAD^1回到file上一次add之前的状态）
-直接使用git reset回退的话git add之后，git add之前工作区的内容就被恢复了，会和git add之后的状态合并，想要清除工作区的话就要先git checkout --文件名（要先git checkout -- 文件名后再git reset，不然先git reset，则git add之前和之后的工作区都合并在一起，这时候git checkout -- 文件名就一起清除了）
+#### 9、暂存区文件撤销 git reset HEAD `<file>`
 [参考：https://blog.csdn.net/tbluhongxuan/article/details/107302352](https://blog.csdn.net/tbluhongxuan/article/details/107302352)
 [参考：https://blog.csdn.net/kikajack/article/details/79846098](https://blog.csdn.net/kikajack/article/details/79846098)
 #### 10、版本回退
@@ -91,7 +90,7 @@ git reset --(soft | mixed | hard)  <HEAD~(num)>  | <commit ID>
 git reset --hard HEAD~1（回退全部即回退一个版本，回到上一次commit状态，工作区不保留的，暂存区也无内容）
 git reset --soft HEAD~1（回退部分到当前版本commit之前，add之后commit之前的状态，因此暂存区中是有内容的）
 git reset --mixed HEAD~1（回退部分到当前版本add之前，当前版本回到add之前的工作区的状态，同时add之后的工作区也保存，因此会合并在一起）默认是--mixed
-
+[参考](https://jianshu.com/p/c2ec5f06cf1a)
 git reset --hard 版本号  //这样就可以前进和后退版本
 ```
 #### 11、查看历史commit的日志  git log <fileName>（可不加文件名）
@@ -107,6 +106,7 @@ git reset --hard 版本号  //这样就可以前进和后退版本
 ```
 git diff <commit-id> <commit-id>
 git diff master../...demo01 比较master和demo01两个分支的不同
+git diff [first-branch]...[second-branch]   ...或者是..
 ```
 #### 17、查看分支 git branch（本地）
 #### 18、创建新分支 git branch <name> （该新分支和当前所在分支具有相同的内容）
