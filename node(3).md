@@ -123,7 +123,7 @@ function render(fileName, res) {
     })
 }
 ```
-#### 12、<a href="/taobao"></a>  //    /taobao是该项目根目录下的taobao  目录结构是web/view/index....等html文件，即会变成web/taobao，在web开启了node服务器，就变成了localhost:3000/taobao，再经过解析
+#### 12、`<a href="/taobao"></a>`  //    /taobao是该项目根目录下的taobao  目录结构是web/view/index....等html文件，即会变成web/taobao，在web开启了node服务器，就变成了localhost:3000/taobao，再经过解析
 #### 13、引入静态文件（css，js等）
 在node中引入css等文件也是发一个请求的（也是一个路由，在html中写link时会发请求，没有请求到就不会引入）
 ```
